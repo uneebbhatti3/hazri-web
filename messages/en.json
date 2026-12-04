@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "title": "Hazri",
+    "description": "School management made simple: attendance, fees, results and parent communication in one place."
+  },
+  "Common": {
+    "language": "Language",
+    "english": "English",
+    "urdu": "اردو",
+    "login": "Log in",
+    "signup": "Sign up"
+  },
+  "Marketing": {
+    "title": "Run your whole school from one place",
+    "subtitle": "Attendance, fees, results and parent communication on a single platform."
+  },
+  "Auth": {
+    "loginTitle": "Welcome back",
+    "signupTitle": "Create your school account"
+  },
+  "Dashboard": {
+    "title": "Dashboard"
+  }
+}

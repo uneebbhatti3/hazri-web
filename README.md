@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hazri Web
 
-## Getting Started
+Next.js frontend for Hazri, a multi-tenant school management platform. The API lives in the separate `hazri-api` repository.
 
-First, run the development server:
+**Stack:** Next.js (App Router), TypeScript (strict), Tailwind CSS, shadcn/ui, next-intl (English default, Urdu with RTL), TanStack Query, Axios, Zod and react-hook-form.
+
+## Quick start
 
 ```bash
+npm install
+cp .env.example .env.local   # then adjust the API URL
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 (English) and http://localhost:3000/ur (Urdu).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### First commit gotcha
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The pre-commit hook blocks commits on `main`. For the very first commit of a new repository, bypass the hooks once:
 
-## Learn More
+```bash
+git init -b main
+git add -A
+HUSKY=0 git commit -m "chore: initial commit"
+git switch -c integration && git switch main   # create integration from main
+git switch -c feat/first-task
+```
 
-To learn more about Next.js, take a look at the following resources:
+After that, every change goes through a `feat/*` branch.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command                | What it does                                      |
+| ---------------------- | ------------------------------------------------- |
+| `npm run dev`          | Start the dev server                              |
+| `npm run build`        | Production build                                  |
+| `npm run lint`         | ESLint, zero warnings allowed                     |
+| `npm run format`       | Prettier, write                                   |
+| `npm run format:check` | Prettier, check only (used in CI)                 |
+| `npm run typecheck`    | Generate route types, then `tsc --noEmit`         |
+| `npm run api:types`    | Generate API types from the running API's OpenAPI |
 
-## Deploy on Vercel
+## Documentation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Start at [`docs/README.md`](docs/README.md). Highlights:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [`docs/prd.md`](docs/prd.md): product requirements and open decisions
+- [`docs/trd.md`](docs/trd.md): architecture, tenancy, API and non-functional requirements
+- [`docs/architecture.md`](docs/architecture.md): web folders, layering rule, Urdu/RTL rules
+- [`docs/design-system.md`](docs/design-system.md), [`docs/accessibility.md`](docs/accessibility.md), [`docs/security.md`](docs/security.md), [`docs/deployment.md`](docs/deployment.md)
+- [`docs/git-workflow.md`](docs/git-workflow.md): branches, merge strategy, hooks
+
+## One-time GitHub setup
+
+The repository is public, so rulesets are available on the free plan.
+
+1. **Settings → Rules → Rulesets → New branch ruleset** for `integration`:
+   - Target: `integration`
+   - Restrict deletions, block force pushes
+   - Require a pull request before merging (0 approvals is fine while you work solo)
+   - Allowed merge methods: **Squash** only
+   - Require status checks to pass: add **Quality** and **Branch flow**, and require branches to be up to date
+2. A second ruleset for `main` with the same settings, but allowed merge method **Merge** only.
+3. Merge the first PR before adding the required checks, so the check names exist (GitHub only lists checks that have run at least once).
+
+## Vercel setup
+
+1. Import the `hazri-web` repository. Production branch: `main`.
+2. Domains: `hazri.io` -> production. Assign `staging.hazri.io` to the `integration` branch.
+3. Environment variables (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_APP_URL`): set **Production** values for the live API and **Preview** values for the staging API. Preview must never point at the production database or API, and previews should stay private (see `docs/deployment.md`).
+4. Deployments are gated by the merge rules: only code that passed the CI checks can reach `integration` or `main`.
+5. Vercel's Hobby plan is for non-commercial use. A commercial product needs a paid plan.
+
+## Not set up yet (add when needed)
+
+shadcn components (`npx shadcn@latest init`, then add components), Framer Motion (`motion`) for the landing page, Playwright tests in `e2e/`, the 21st.dev and Playwright MCP servers, and the auth guard in `src/app/[locale]/(app)/layout.tsx`.
