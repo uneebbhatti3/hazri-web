@@ -1,18 +1,15 @@
 {
   "Metadata": {
-    "title": "Hazri",
-    "description": "School management made simple: attendance, fees, results and parent communication in one place."
+    "title": "{name}: school management that starts with attendance",
+    "description": "Attendance first, then fees, notices and informed parents. Being built with pilot schools, in English and Urdu."
   },
   "Common": {
     "language": "Language",
     "english": "English",
     "urdu": "اردو",
     "login": "Log in",
-    "signup": "Sign up"
-  },
-  "Marketing": {
-    "title": "Run your whole school from one place",
-    "subtitle": "Attendance, fees, results and parent communication on a single platform."
+    "signup": "Sign up",
+    "skipToContent": "Skip to content"
   },
   "Auth": {
     "loginTitle": "Welcome back",
@@ -20,5 +17,44 @@
   },
   "Dashboard": {
     "title": "Dashboard"
+  },
+  "Nav": {
+    "mainLabel": "Main",
+    "menuTitle": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "product": "Product",
+    "audiences": "Who it's for",
+    "company": "Company",
+    "legal": "Legal",
+    "attendance": "Attendance",
+    "fees": "Fees",
+    "allFeatures": "All features",
+    "principals": "Principals",
+    "teachers": "Teachers",
+    "parents": "Parents",
+    "security": "Security",
+    "about": "About",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "login": "Log in",
+    "joinPilot": "Join the pilot"
+  },
+  "Footer": {
+    "status": "{name} is being built with pilot schools.",
+    "contact": "Say hello",
+    "securityContact": "Report a security problem"
+  },
+  "Status": {
+    "building": "Building now",
+    "next": "Next",
+    "later": "Later"
+  },
+  "Preview": {
+    "caption": "Design preview, sample data"
+  },
+  "Home": {
+    "title": "Roll call, without the register.",
+    "lead": "School management that starts where the school day starts: attendance. Then fees you can trust, notices, and parents who are informed."
   }
 }

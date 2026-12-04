@@ -7,3 +7,5 @@ package-lock.json
 next-env.d.ts
 src/lib/api/generated
 public
+.claude
+marketing-site.md
