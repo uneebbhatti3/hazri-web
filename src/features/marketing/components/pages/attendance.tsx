@@ -1,3 +1,5 @@
+import { Entrance } from "@/components/motion/entrance";
+import { Reveal } from "@/components/motion/reveal";
 import { useTranslations } from "next-intl";
 
 import { ATTENDANCE_STATUSES } from "../../fixtures/register";
@@ -23,7 +25,9 @@ export function AttendancePage() {
 
       <Section className="pt-0 sm:pt-0">
         <PageContainer width="reading">
-          <LiveRegister showHints />
+          <Entrance order={2}>
+            <LiveRegister showHints />
+          </Entrance>
         </PageContainer>
       </Section>
 
@@ -32,7 +36,11 @@ export function AttendancePage() {
           <h2 id="statuses-title" className="title-heading mb-8">
             {t("statusesTitle")}
           </h2>
-          <dl className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal
+            as="dl"
+            group
+            className="grid gap-px sm:grid-cols-2 lg:grid-cols-4"
+          >
             {ATTENDANCE_STATUSES.map((status) => (
               <div key={status} className="border-t pe-4 pt-4 pb-6">
                 <dt className="flex items-center gap-2 text-lg font-semibold">
@@ -42,7 +50,7 @@ export function AttendancePage() {
                 <dd className="mt-2">{t(`meanings.${status}`)}</dd>
               </div>
             ))}
-          </dl>
+          </Reveal>
         </PageContainer>
       </Section>
 

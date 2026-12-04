@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { useTranslations } from "next-intl";
 
 import { ClosingInvite } from "../closing-invite";
@@ -34,11 +35,13 @@ export function TeachersPage() {
               {t("register.link")}
             </ArrowLink>
           </div>
-          <PhoneFrame>
-            <div className="p-2">
-              <LiveRegister />
-            </div>
-          </PhoneFrame>
+          <Reveal effect="zoom">
+            <PhoneFrame>
+              <div className="p-2">
+                <LiveRegister />
+              </div>
+            </PhoneFrame>
+          </Reveal>
         </PageContainer>
       </Section>
 

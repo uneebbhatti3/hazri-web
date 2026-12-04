@@ -1,5 +1,6 @@
 "use client";
 
+import * as m from "motion/react-m";
 import { useTranslations } from "next-intl";
 import { useId, useState, type CSSProperties } from "react";
 
@@ -122,12 +123,26 @@ export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
                                 : "text-muted-foreground peer-hover:bg-muted",
                             )}
                           >
-                            <StatusMark
-                              status={status}
-                              className={
-                                checked ? undefined : "text-muted-foreground"
+                            <m.span
+                              key={checked ? "chosen" : "other"}
+                              initial={
+                                touched && checked ? { scale: 0.2 } : false
                               }
-                            />
+                              animate={{ scale: 1 }}
+                              transition={{
+                                type: "spring",
+                                stiffness: 500,
+                                damping: 15,
+                              }}
+                              className="flex"
+                            >
+                              <StatusMark
+                                status={status}
+                                className={
+                                  checked ? undefined : "text-muted-foreground"
+                                }
+                              />
+                            </m.span>
                             {t(`statuses.${status}`)}
                           </span>
                         </label>
@@ -141,7 +156,14 @@ export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
         </ul>
 
         <p className="bg-muted rounded-b-lg border-t px-4 py-3 font-medium">
-          {summary}
+          <m.span
+            key={summary}
+            className="block"
+            initial={touched ? { opacity: 0, y: 8 } : false}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            {summary}
+          </m.span>
         </p>
       </div>
       <p aria-live="polite" className="sr-only">

@@ -1,6 +1,6 @@
 "use client";
 
-import { LazyMotion, domAnimation, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -60,68 +60,66 @@ export function LedgerTable({
               </th>
             </tr>
           </thead>
-          <LazyMotion features={domAnimation} strict>
-            <tbody>
-              {rows.map((row, index) => {
-                const appended = index >= SAMPLE_ENTRIES.length;
-                return (
-                  <m.tr
-                    key={row.id}
-                    initial={
-                      interactive && appended && !reduceMotion
-                        ? { opacity: 0, y: -8 }
-                        : false
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.3,
-                      delay: (index - SAMPLE_ENTRIES.length) * 0.25,
-                    }}
+          <tbody>
+            {rows.map((row, index) => {
+              const appended = index >= SAMPLE_ENTRIES.length;
+              return (
+                <m.tr
+                  key={row.id}
+                  initial={
+                    interactive && appended && !reduceMotion
+                      ? { opacity: 0, y: -8 }
+                      : false
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: (index - SAMPLE_ENTRIES.length) * 0.25,
+                  }}
+                  className={cn(
+                    "border-b last:border-b-0",
+                    row.kind === "reversal" && "bg-muted",
+                  )}
+                >
+                  <th
+                    scope="row"
+                    className={cn(CELL, "text-start font-medium")}
+                  >
+                    {t(`kinds.${row.kind}`)}
+                    <span className="text-muted-foreground block font-normal">
+                      {t(`notes.${row.note}`)}
+                    </span>
+                  </th>
+                  <td className={cn(CELL, "whitespace-nowrap")}>
+                    {format.dateTime(new Date(row.date), {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                      timeZone: "UTC",
+                    })}
+                  </td>
+                  <td
                     className={cn(
-                      "border-b last:border-b-0",
-                      row.kind === "reversal" && "bg-muted",
+                      CELL,
+                      "text-end whitespace-nowrap tabular-nums",
                     )}
                   >
-                    <th
-                      scope="row"
-                      className={cn(CELL, "text-start font-medium")}
-                    >
-                      {t(`kinds.${row.kind}`)}
-                      <span className="text-muted-foreground block font-normal">
-                        {t(`notes.${row.note}`)}
-                      </span>
-                    </th>
-                    <td className={cn(CELL, "whitespace-nowrap")}>
-                      {format.dateTime(new Date(row.date), {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                        timeZone: "UTC",
-                      })}
-                    </td>
-                    <td
-                      className={cn(
-                        CELL,
-                        "text-end whitespace-nowrap tabular-nums",
-                      )}
-                    >
-                      <bdi dir="ltr">
-                        {row.paisa > 0 ? "+" : "−"} {money(Math.abs(row.paisa))}
-                      </bdi>
-                    </td>
-                    <td
-                      className={cn(
-                        CELL,
-                        "text-end font-semibold whitespace-nowrap tabular-nums",
-                      )}
-                    >
-                      <bdi dir="ltr">{money(row.balancePaisa)}</bdi>
-                    </td>
-                  </m.tr>
-                );
-              })}
-            </tbody>
-          </LazyMotion>
+                    <bdi dir="ltr">
+                      {row.paisa > 0 ? "+" : "−"} {money(Math.abs(row.paisa))}
+                    </bdi>
+                  </td>
+                  <td
+                    className={cn(
+                      CELL,
+                      "text-end font-semibold whitespace-nowrap tabular-nums",
+                    )}
+                  >
+                    <bdi dir="ltr">{money(row.balancePaisa)}</bdi>
+                  </td>
+                </m.tr>
+              );
+            })}
+          </tbody>
         </table>
       </div>
       {interactive ? (

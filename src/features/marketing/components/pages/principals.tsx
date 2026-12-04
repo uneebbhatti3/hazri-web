@@ -1,3 +1,4 @@
+import { Entrance } from "@/components/motion/entrance";
 import { useTranslations } from "next-intl";
 
 import { ClosingInvite } from "../closing-invite";
@@ -18,7 +19,9 @@ export function PrincipalsPage() {
       <PageIntro title={t("title")} lead={t("lead")} />
       <Section className="pt-0 sm:pt-0">
         <PageContainer>
-          <MorningView />
+          <Entrance order={2}>
+            <MorningView />
+          </Entrance>
         </PageContainer>
       </Section>
       <Section surface="sheet">

@@ -1,3 +1,4 @@
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -21,7 +22,7 @@ export default async function MarketingLayout({
   setRequestLocale(locale);
 
   return (
-    <>
+    <MotionProvider>
       <SkipLink targetId={MAIN_ID} />
       <SiteHeader />
       <main id={MAIN_ID} tabIndex={-1} className="flex-1">
@@ -47,6 +48,6 @@ export default async function MarketingLayout({
           ],
         }}
       />
-    </>
+    </MotionProvider>
   );
 }

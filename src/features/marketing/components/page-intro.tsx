@@ -1,3 +1,4 @@
+import { Entrance } from "@/components/motion/entrance";
 import type { ReactNode } from "react";
 
 import { PageContainer } from "./page-container";
@@ -16,8 +17,12 @@ export function PageIntro({
   return (
     <Section className="pb-10 sm:pb-12">
       <PageContainer className="flex flex-col items-start gap-6">
-        <h1 className="display-heading max-w-4xl">{title}</h1>
-        <p className="text-lead text-muted-foreground max-w-2xl">{lead}</p>
+        <Entrance>
+          <h1 className="display-heading max-w-4xl">{title}</h1>
+        </Entrance>
+        <Entrance order={1}>
+          <p className="text-lead text-muted-foreground max-w-2xl">{lead}</p>
+        </Entrance>
         {children}
       </PageContainer>
     </Section>

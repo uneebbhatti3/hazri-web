@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { useTranslations } from "next-intl";
 
 import { ClosingInvite } from "../closing-invite";
@@ -50,28 +51,30 @@ export function FeaturesPage() {
               <h2 id={`group-${group}`} className="title-heading">
                 {t(`groups.${group}`)}
               </h2>
-              <ul>
-                {GROUPS[group].map((module) => (
-                  <li
-                    key={module.id}
-                    className="border-t py-4 first:border-t-0"
-                  >
-                    <div>
-                      <h3 className="font-semibold">
-                        {t(`modules.${module.id}.name`)}
-                      </h3>
-                      <p className="text-muted-foreground">
-                        {t(`modules.${module.id}.line`)}
-                      </p>
-                      {"href" in module ? (
-                        <ArrowLink href={module.href}>
-                          {t(`links.${module.link}`)}
-                        </ArrowLink>
-                      ) : null}
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <Reveal>
+                <ul>
+                  {GROUPS[group].map((module) => (
+                    <li
+                      key={module.id}
+                      className="border-t py-4 first:border-t-0"
+                    >
+                      <div>
+                        <h3 className="font-semibold">
+                          {t(`modules.${module.id}.name`)}
+                        </h3>
+                        <p className="text-muted-foreground">
+                          {t(`modules.${module.id}.line`)}
+                        </p>
+                        {"href" in module ? (
+                          <ArrowLink href={module.href}>
+                            {t(`links.${module.link}`)}
+                          </ArrowLink>
+                        ) : null}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
             </section>
           ))}
         </PageContainer>

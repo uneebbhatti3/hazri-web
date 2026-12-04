@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Tick } from "@/components/shared/tick";
@@ -20,59 +21,62 @@ export function MorningView() {
               total: SAMPLE_CLASSES.length,
             })}
           </p>
-          <table className="w-full">
-            <caption className="text-muted-foreground pb-2 text-start">
-              {t("caption")}
-            </caption>
-            <thead>
-              <tr className="border-b">
-                <th scope="col" className="py-2 pe-3 text-start font-medium">
-                  {t("class")}
-                </th>
-                <th scope="col" className="py-2 text-start font-medium">
-                  {t("present")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {SAMPLE_CLASSES.map((row) => (
-                <tr key={row.name} className="h-14 border-b last:border-b-0">
-                  <th scope="row" className="pe-3 text-start font-semibold">
-                    <bdi dir="ltr">{row.name}</bdi>
+          <Reveal effect="grow">
+            <table className="w-full">
+              <caption className="text-muted-foreground pb-2 text-start">
+                {t("caption")}
+              </caption>
+              <thead>
+                <tr className="border-b">
+                  <th scope="col" className="py-2 pe-3 text-start font-medium">
+                    {t("class")}
                   </th>
-                  <td>
-                    {row.present === null ? (
-                      <span className="text-warning font-medium">
-                        {t("notMarked")}
-                      </span>
-                    ) : (
-                      <div className="flex flex-col gap-1">
-                        <span className="flex items-center gap-2">
-                          <Tick className="text-success size-4" />
-                          {t("count", {
-                            present: row.present,
-                            total: row.total,
-                          })}
-                        </span>
-                        <svg
-                          aria-hidden="true"
-                          viewBox={`0 0 ${row.total} 1`}
-                          preserveAspectRatio="none"
-                          className="bg-muted h-1.5 w-full rtl:-scale-x-100"
-                        >
-                          <rect
-                            width={row.present}
-                            height="1"
-                            className="fill-primary"
-                          />
-                        </svg>
-                      </div>
-                    )}
-                  </td>
+                  <th scope="col" className="py-2 text-start font-medium">
+                    {t("present")}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {SAMPLE_CLASSES.map((row) => (
+                  <tr key={row.name} className="h-14 border-b last:border-b-0">
+                    <th scope="row" className="pe-3 text-start font-semibold">
+                      <bdi dir="ltr">{row.name}</bdi>
+                    </th>
+                    <td>
+                      {row.present === null ? (
+                        <span className="text-warning font-medium">
+                          {t("notMarked")}
+                        </span>
+                      ) : (
+                        <div className="flex flex-col gap-1">
+                          <span className="flex items-center gap-2">
+                            <Tick className="text-success size-4" />
+                            {t("count", {
+                              present: row.present,
+                              total: row.total,
+                            })}
+                          </span>
+                          <svg
+                            aria-hidden="true"
+                            viewBox={`0 0 ${row.total} 1`}
+                            preserveAspectRatio="none"
+                            className="bg-muted h-1.5 w-full rtl:-scale-x-100"
+                          >
+                            <rect
+                              data-grow=""
+                              width={row.present}
+                              height="1"
+                              className="fill-primary"
+                            />
+                          </svg>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Reveal>
         </div>
         <div className="bg-muted flex flex-col gap-6 border-t p-5 lg:border-s lg:border-t-0">
           <div>

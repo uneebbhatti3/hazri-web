@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { useTranslations } from "next-intl";
 
 import { ClosingInvite } from "../closing-invite";
@@ -24,7 +25,9 @@ export function ParentsPage() {
       <PageIntro title={t("title")} lead={t("lead")} />
       <Section surface="sheet">
         <PageContainer className="grid items-start gap-12 lg:grid-cols-[24rem_1fr]">
-          <ParentView />
+          <Reveal effect="zoom">
+            <ParentView />
+          </Reveal>
           <div>
             <h2 className="title-heading mb-6">{t("topicsTitle")}</h2>
             <Entries

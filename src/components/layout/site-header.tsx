@@ -1,3 +1,4 @@
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { useTranslations } from "next-intl";
 
 import { ContactLink } from "@/components/shared/contact-link";
@@ -48,6 +49,7 @@ export function SiteHeader() {
           <MobileMenu />
         </div>
       </div>
+      <ScrollProgress />
     </header>
   );
 }

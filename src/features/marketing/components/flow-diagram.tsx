@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { useTranslations } from "next-intl";
 
 const NODES = ["setup", "people", "daily", "views"] as const;
@@ -8,7 +9,7 @@ export function FlowDiagram() {
 
   return (
     <figure>
-      <ol className="flex flex-col items-stretch lg:flex-row">
+      <Reveal as="ol" group className="flex flex-col items-stretch lg:flex-row">
         {NODES.map((node, index) => (
           <li
             key={node}
@@ -34,7 +35,7 @@ export function FlowDiagram() {
             </div>
           </li>
         ))}
-      </ol>
+      </Reveal>
       <figcaption className="mt-4">{t("caption")}</figcaption>
     </figure>
   );

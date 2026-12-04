@@ -170,7 +170,7 @@ Mobile first, using Tailwind's default breakpoints (`sm` 640, `md` 768, `lg` 102
 ### 2.5 Motion
 
 - Durations: 150 ms (hover, small), 200 ms (menus, dialogs), 300 ms (page and panel transitions). Easing `ease-out` for enter, `ease-in` for exit.
-- Motion explains change. It never decorates the logged-in app. Richer animation (Motion) is for the landing page only.
+- Motion explains change. It never decorates the logged-in app. Richer animation (Motion) is for the marketing site only.
 - All motion respects `prefers-reduced-motion`. Horizontal motion mirrors in RTL.
 
 ### 2.6 Iconography

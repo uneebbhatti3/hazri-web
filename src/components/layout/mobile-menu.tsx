@@ -1,5 +1,6 @@
 "use client";
 
+import * as m from "motion/react-m";
 import { Dialog } from "@base-ui/react/dialog";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -41,7 +42,13 @@ export function MobileMenu() {
             </Dialog.Close>
           </div>
 
-          <nav aria-label={t("mainLabel")} className="flex flex-col gap-6">
+          <m.nav
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            aria-label={t("mainLabel")}
+            className="flex flex-col gap-6"
+          >
             {navMenus.map((menu) => (
               <div key={menu.label} className="border-t pt-4">
                 <h2 className="text-muted-foreground text-sm font-medium">
@@ -74,7 +81,7 @@ export function MobileMenu() {
                 </Link>
               </li>
             </ul>
-          </nav>
+          </m.nav>
 
           <div className="mt-auto flex flex-col gap-4 border-t pt-5">
             <LanguageSwitcher />

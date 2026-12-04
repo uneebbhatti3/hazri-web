@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 export type Entry = { title: string; body: string };
@@ -17,12 +18,12 @@ export function Entries({
   layout?: keyof typeof LAYOUTS;
 }) {
   return (
-    <dl className={LAYOUTS[layout]}>
+    <Reveal as="dl" group className={LAYOUTS[layout]}>
       {items.map((item) => (
         <div
           key={item.title}
           className={cn(
-            "reveal py-6",
+            "py-6",
             layout === "rows"
               ? "grid gap-2 border-b md:grid-cols-[1fr_2fr] md:gap-8"
               : "border-foreground border-t-2",
@@ -34,6 +35,6 @@ export function Entries({
           </dd>
         </div>
       ))}
-    </dl>
+    </Reveal>
   );
 }
