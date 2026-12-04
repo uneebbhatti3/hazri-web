@@ -13,7 +13,6 @@ export type PageKey =
   | "principals"
   | "teachers"
   | "parents"
-  | "pilot"
   | "security"
   | "about"
   | "pricing"

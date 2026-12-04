@@ -6,7 +6,7 @@ import { PageContainer } from "../page-container";
 import { PageIntro } from "../page-intro";
 import { Section } from "../section";
 
-const IDEAS = ["start", "together"] as const;
+const IDEAS = ["start", "simple"] as const;
 // TODO(owner): add a team section once names, roles and short bios are agreed.
 
 export function AboutPage() {

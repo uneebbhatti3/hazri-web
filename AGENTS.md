@@ -25,3 +25,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Every user-facing string goes in `messages/en.json` and `messages/ur.json`. Use logical Tailwind classes (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`), never `ml-`, `mr-`, `left-`, `right-`.
 - Import `Link`, `useRouter`, `usePathname` and `redirect` from `@/i18n/navigation`, not from `next/link` or `next/navigation`.
 - Brand name comes from `src/config/site.ts`.
+- Public website copy never says or hints that the product is under development. No "help us build it", "join the pilot", "building now", "next", "later", "coming soon", "not released yet", "draft", "design preview", status chips or roadmaps. Do not add pilot or early-access pages. Describe only what the product does, in the present tense. Leave a feature, page or fact off the site until it is ready (hide whole pages behind a flag in `src/config/site.ts`). The call to action is "Contact us".
+- Removing status labels does not permit invented proof: no made-up numbers, testimonials, certifications, prices or legal text.

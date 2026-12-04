@@ -17,4 +17,6 @@ export const siteFlags = {
   // Pricing is undecided. While false the page stays out of the navigation and
   // the sitemap, and is not indexed.
   pricingPublished: false as boolean,
+  // TODO(owner): set to true once the privacy policy and terms are written.
+  legalPublished: false as boolean,
 } as const;

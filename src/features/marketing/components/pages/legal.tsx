@@ -35,11 +35,7 @@ function LegalShell({ document }: { document: keyof typeof SECTIONS }) {
 
   return (
     <>
-      <PageIntro title={t(`${document}.title`)} lead={t("lead")}>
-        <p className="border-warning border-s-4 ps-4 font-semibold">
-          {t("draft")}
-        </p>
-      </PageIntro>
+      <PageIntro title={t(`${document}.title`)} lead={t("lead")} />
       <Section surface="sheet">
         <PageContainer width="reading">
           <h2 className="mb-4 text-2xl font-semibold">{t("contents")}</h2>

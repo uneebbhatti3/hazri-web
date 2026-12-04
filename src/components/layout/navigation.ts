@@ -1,3 +1,5 @@
+import { siteFlags } from "@/config/site";
+
 // Navigation structure. Labels are keys in the "Nav" message namespace.
 export const productLinks = [
   { href: "/features/attendance", label: "attendance" },
@@ -14,13 +16,14 @@ export const audienceLinks = [
 export const companyLinks = [
   { href: "/about", label: "about" },
   { href: "/security", label: "security" },
-  { href: "/pilot", label: "joinPilot" },
 ] as const;
 
-export const legalLinks = [
-  { href: "/privacy", label: "privacy" },
-  { href: "/terms", label: "terms" },
-] as const;
+export const legalLinks = siteFlags.legalPublished
+  ? ([
+      { href: "/privacy", label: "privacy" },
+      { href: "/terms", label: "terms" },
+    ] as const)
+  : [];
 
 export const navMenus = [
   { label: "product", links: productLinks },

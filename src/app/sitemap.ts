@@ -12,12 +12,10 @@ const PATHS = [
   "/for/principals",
   "/for/teachers",
   "/for/parents",
-  "/pilot",
   "/security",
   "/about",
-  "/privacy",
-  "/terms",
   ...(siteFlags.pricingPublished ? ["/pricing"] : []),
+  ...(siteFlags.legalPublished ? ["/privacy", "/terms"] : []),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

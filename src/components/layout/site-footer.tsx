@@ -39,25 +39,27 @@ export function SiteFooter() {
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-            {COLUMNS.map((column) => (
-              <nav key={column.title} aria-label={nav(column.title)}>
-                <h2 className="text-muted-foreground border-b pb-2 text-sm font-medium">
-                  {nav(column.title)}
-                </h2>
-                <ul className="pt-2">
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="inline-flex min-h-11 items-center hover:underline"
-                      >
-                        {nav(link.label)}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
+            {COLUMNS.filter((column) => column.links.length > 0).map(
+              (column) => (
+                <nav key={column.title} aria-label={nav(column.title)}>
+                  <h2 className="text-muted-foreground border-b pb-2 text-sm font-medium">
+                    {nav(column.title)}
+                  </h2>
+                  <ul className="pt-2">
+                    {column.links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="inline-flex min-h-11 items-center hover:underline"
+                        >
+                          {nav(link.label)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ),
+            )}
           </div>
         </div>
 

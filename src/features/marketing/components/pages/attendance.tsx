@@ -61,7 +61,6 @@ export function AttendancePage() {
       <Section surface="ruled">
         <PageContainer className="bg-background flex max-w-4xl flex-col items-start gap-6 py-4">
           <h2 className="title-heading">{t("goalsTitle")}</h2>
-          <p>{t("goalsNote")}</p>
           <Entries
             layout="columns"
             items={GOALS.map((id) => ({

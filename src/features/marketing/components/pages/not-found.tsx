@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 
+import { ContactLink } from "@/components/shared/contact-link";
 import { AbsentMark } from "@/components/shared/tick";
 
 import { ArrowLink, ButtonLink } from "../links";
@@ -18,7 +19,7 @@ export function NotFoundPage() {
         <ButtonLink href="/">{t("home")}</ButtonLink>
         <div className="flex flex-wrap gap-6">
           <ArrowLink href="/features">{t("features")}</ArrowLink>
-          <ArrowLink href="/pilot">{t("pilot")}</ArrowLink>
+          <ContactLink>{t("contact")}</ContactLink>
         </div>
       </PageContainer>
     </Section>

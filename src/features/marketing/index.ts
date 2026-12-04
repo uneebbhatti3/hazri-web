@@ -11,6 +11,5 @@ export { Section } from "./components/section";
 export { AboutPage } from "./components/pages/about";
 export { PrivacyPage, TermsPage } from "./components/pages/legal";
 export { NotFoundPage } from "./components/pages/not-found";
-export { PilotPage } from "./components/pages/pilot";
 export { PricingPage } from "./components/pages/pricing";
 export { SecurityPage } from "./components/pages/security";

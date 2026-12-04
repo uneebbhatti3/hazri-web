@@ -5,7 +5,8 @@ import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { Button, buttonVariants } from "@/components/ui/button";
+import { ContactLink } from "@/components/shared/contact-link";
+import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 
 import { LanguageSwitcher } from "./language-switcher";
@@ -77,13 +78,7 @@ export function MobileMenu() {
 
           <div className="mt-auto flex flex-col gap-4 border-t pt-5">
             <LanguageSwitcher />
-            <Link
-              href="/pilot"
-              onClick={close}
-              className={buttonVariants({ size: "touch" })}
-            >
-              {t("joinPilot")}
-            </Link>
+            <ContactLink onClick={close}>{t("contact")}</ContactLink>
           </div>
         </Dialog.Popup>
       </Dialog.Portal>

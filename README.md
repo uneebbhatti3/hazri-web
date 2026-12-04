@@ -30,11 +30,10 @@ After that, every change goes through a `feat/*` branch.
 
 ### Environment variables
 
-| Variable                    | Purpose                                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `NEXT_PUBLIC_API_URL`       | Base URL of hazri-api                                                                                  |
-| `NEXT_PUBLIC_APP_URL`       | This site's own URL. Only `https://hazri.io` is indexed by search engines                              |
-| `NEXT_PUBLIC_LEADS_ENABLED` | `true` makes the pilot form post to `POST /v1/leads`. Off by default: the form offers an email instead |
+| Variable              | Purpose                                                                   |
+| --------------------- | ------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL` | Base URL of hazri-api                                                     |
+| `NEXT_PUBLIC_APP_URL` | This site's own URL. Only `https://hazri.io` is indexed by search engines |
 
 ## Scripts
 

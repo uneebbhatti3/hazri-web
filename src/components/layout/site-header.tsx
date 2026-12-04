@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 
+import { ContactLink } from "@/components/shared/contact-link";
 import { Logo } from "@/components/shared/logo";
-import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 
 import { LanguageSwitcher } from "./language-switcher";
@@ -42,12 +42,9 @@ export function SiteHeader() {
           <Link href="/login" className={`${LINK_CLASS} max-lg:hidden`}>
             {t("login")}
           </Link>
-          <Link
-            href="/pilot"
-            className={`${buttonVariants({ size: "touch" })} max-[22.5rem]:hidden`}
-          >
-            {t("joinPilot")}
-          </Link>
+          <ContactLink className="max-[22.5rem]:hidden">
+            {t("contact")}
+          </ContactLink>
           <MobileMenu />
         </div>
       </div>

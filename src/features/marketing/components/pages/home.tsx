@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 
+import { ContactLink } from "@/components/shared/contact-link";
 import { JsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/config/site";
 
@@ -14,7 +15,6 @@ import { Section } from "../section";
 import { TickList } from "../tick-list";
 
 const DAY = ["bell", "lessons", "office", "evening"] as const;
-const STEPS = ["talk", "setup", "use"] as const;
 export const FAQ_IDS = [
   "separate",
   "urdu",
@@ -45,7 +45,7 @@ export function HomePage() {
               {t("lead", { name })}
             </p>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/pilot">{t("join")}</ButtonLink>
+              <ContactLink>{t("contact")}</ContactLink>
               <ButtonLink href="/#day" variant="outline">
                 {t("seeDay")}
               </ButtonLink>
@@ -160,33 +160,7 @@ export function HomePage() {
           <BilingualRegister />
         </PageContainer>
       </Section>
-
       <Section>
-        <PageContainer className="flex flex-col gap-10">
-          <div className="reveal ms-auto max-w-2xl">
-            <h2 className="title-heading">{t("pilot.title")}</h2>
-            <p className="mt-4">{t("pilot.body")}</p>
-          </div>
-          {/* TODO(owner): confirm the real pilot steps and terms. */}
-          <ol className="grid gap-8 md:grid-cols-3">
-            {STEPS.map((step, index) => (
-              <li
-                key={step}
-                className="reveal border-foreground border-t-2 pt-4 md:[&:nth-child(2)]:mt-10 md:[&:nth-child(3)]:mt-20"
-              >
-                <p className="text-muted-foreground text-sm">
-                  {t("pilot.step", { number: index + 1 })}
-                </p>
-                <h3 className="mt-1 text-xl font-semibold">
-                  {t(`pilot.${step}.title`)}
-                </h3>
-                <p className="mt-2">{t(`pilot.${step}.body`)}</p>
-              </li>
-            ))}
-          </ol>
-        </PageContainer>
-      </Section>
-      <Section surface="sheet">
         <PageContainer width="reading">
           <h2 className="title-heading mb-8">{t("faq.title")}</h2>
           <Faq items={faq} />

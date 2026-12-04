@@ -13,6 +13,8 @@
 
 You are building the public marketing website for **Hazri**, a multi-tenant school management SaaS (hazri.io), inside the existing `hazri-web` Next.js repository. It must be a **multi-page, bilingual (English default, Urdu with full RTL), distinctive and honest** website, not a template.
 
+> **Updated 2026-12-04 (owner decision).** The website must not say or hint that the product is under development, and it has no pilot page. This replaces the earlier status labels, pilot invitation and roadmap.
+
 The owner has rejected generic school-software sites. Quality bar: a site a designer would be proud of, that a school principal in Lahore understands in five seconds, and that a teacher on a mid-range Android phone can use comfortably.
 
 ## 0. How to work
@@ -36,23 +38,23 @@ The owner has rejected generic school-software sites. Quality bar: a site a desi
 - `docs/security.md` sections 1, 7 and 11 (so the public Security page is truthful)
 - Existing code: `src/app/[locale]/`, `src/i18n/`, `src/config/`, `src/components/layout/language-switcher.tsx`, `src/styles/globals.css`, `messages/en.json`, `messages/ur.json`, `eslint.config.mjs`
 
-## 2. Product truth and honesty rules (non-negotiable)
+## 2. Product wording and honesty rules (non-negotiable)
 
-Hazri is **not live yet**. It is being built with pilot schools. The website must never pretend otherwise.
+**Never tell visitors the product is under development.** No "help us build it", "join the pilot", "building now", "next", "later", "coming soon", "not released yet", "draft" or "design preview" wording, no status chips, no roadmap and no pilot or early-access page. Describe the product in the present tense.
 
-**Allowed to describe as "Building now" (Phase 1):** sign-up and school setup, classes and sections, roles and permissions, students and guardians, staff directory, **attendance**, basic timetable, **fees as an append-only ledger**, notices, read-only views for parents and students, English and Urdu.
+**The site may describe:** sign-up and school setup, classes and sections, roles and permissions, students and guardians, staff directory, **attendance**, basic timetable, **fees as an append-only ledger**, notices, read-only views for parents and students, English and Urdu.
 
-**Must be labelled "Next" (Phase 2):** exams and report cards, homework, study material, lesson plans, notifications, reports.
+**Leave off the site until ready:** exams and report cards, homework, study material, lesson plans, notifications, reports, online exams, transcripts, library, HR and leave, chat, the mobile app, online payments, SMS and WhatsApp messaging.
 
-**Must be labelled "Later" (Phase 3 and beyond):** online exams, transcripts, library, HR and leave, chat, the mobile app, online payments (JazzCash, Easypaisa, bank integration), SMS and WhatsApp messaging.
+The owner confirms that each described feature works before the site is published.
 
 Hard rules:
 
 - **No invented proof.** No customer counts, school counts, student counts, uptime figures, ratings, awards, certifications, testimonials, customer logos, press mentions or "No. 1 / best / leading" claims. None of these exist.
-- **No fake product screenshots.** Show product UI only as **interactive or static previews built in code**, always captioned **"Design preview, sample data"** (translated). Sample names must be obviously fictional.
-- **Security and privacy claims** may only restate commitments from `docs/security.md`, phrased as design principles ("is designed so that…", "will…"), never as audited facts.
+- **No fake product screenshots.** Show product UI only as **interactive or static previews built in code**, captioned **"Sample data"** (translated). Sample names must be obviously fictional.
+- **Security and privacy claims** may only restate rules from `docs/security.md`. Never claim an audit or certification.
 - **Pricing is undecided.** Build the pricing page but keep it hidden behind a config flag (section 5).
-- **Legal pages:** create the structure only. Do not invent legal terms.
+- **Legal pages:** create the structure only, hidden behind `siteFlags.legalPublished` until the text exists. Do not invent legal terms.
 - **Every placeholder** that needs an owner decision is marked in code as `TODO(owner): …` and listed in `docs/marketing-todo.md` (one table: location, what is needed, who decides). Missing facts are placeholders, never guesses.
 
 ## 3. Audience and positioning
@@ -61,7 +63,7 @@ Hard rules:
 - **Daily users:** teachers, accounts clerks, then parents. Many are on phones, some read Urdu more comfortably than English.
 - **Core idea:** Hazri starts where the school day starts, with **attendance** (the name is the Urdu word for it), and builds outward: fees you can trust, notices, and parents who are informed.
 - **Tone:** plain, warm, specific, respectful. Short sentences. Say what the product does, not how wonderful it is. No buzzwords ("seamless", "cutting-edge", "all-in-one", "empower", "revolutionise", "next-gen").
-- **Primary call to action everywhere:** **Join the pilot** (links to `/pilot`). Secondary: see how it works. "Log in" exists for returning users and links to the app.
+- **Primary call to action everywhere:** **Contact us** (an email to `siteConfig.contact.hello`). Secondary: see how it works. "Log in" exists for returning users and links to the app.
 
 ## 4. What generic looks like (do not do this)
 
@@ -80,21 +82,20 @@ We reviewed three Pakistani school-software sites (eSchool, Our School Software,
 
 | Route                  | Purpose                                                                                            | Nav               |
 | ---------------------- | -------------------------------------------------------------------------------------------------- | ----------------- |
-| `/`                    | Home: the idea in one scroll, ends in the pilot invitation                                         | Logo              |
-| `/features`            | Everything Hazri does, with honest status per module                                               | Product           |
+| `/`                    | Home: the idea in one scroll, ends in an invitation to get in touch                                | Logo              |
+| `/features`            | What Hazri does                                                                                    | Product           |
 | `/features/attendance` | Flagship deep dive with a working register preview                                                 | Product           |
 | `/features/fees`       | The ledger principle, with a working ledger preview                                                | Product           |
 | `/for/principals`      | The owner's and principal's view of the school                                                     | Who it's for      |
 | `/for/teachers`        | The teacher's day                                                                                  | Who it's for      |
 | `/for/parents`         | What parents and students see                                                                      | Who it's for      |
-| `/pilot`               | **Main conversion page:** join the pilot, request a demo                                           | Primary button    |
 | `/security`            | How data is kept separate and protected, in plain language                                         | Header and footer |
 | `/about`               | Why Hazri exists, the name, the team (placeholders)                                                | Footer            |
-| `/pricing`             | Built but **hidden** behind `siteFlags.pricingPublished = false`: not in nav or sitemap, `noindex` | Hidden            |
-| `/privacy`, `/terms`   | Structure and table of contents only, clearly marked draft                                         | Footer            |
+| `/pricing`             | Built but **hidden** behind `siteFlags.pricingPublished = false`: not in nav or sitemap            | Hidden            |
+| `/privacy`, `/terms`   | Structure only, **hidden** behind `siteFlags.legalPublished = false` until the text exists         | Hidden            |
 | 404 and error pages    | On-brand and helpful                                                                               | n/a               |
 
-Navigation: header with logo, **Product** (menu: Attendance, Fees, All features), **Who it's for** (menu: Principals, Teachers, Parents), **Security**, language switcher (**English | اردو**), **Log in**, and the **Join the pilot** button. On mobile everything moves into an accessible full-height sheet. Footer: product, audiences, company, legal, contact emails (`hello@hazri.io`, `security@hazri.io`), language, and an honest status line ("Hazri is being built with pilot schools").
+Navigation: header with logo, **Product** (menu: Attendance, Fees, All features), **Who it's for** (menu: Principals, Teachers, Parents), **Security**, language switcher (**English | اردو**), **Log in**, and the **Contact us** button. On mobile everything moves into an accessible full-height sheet. Footer: product, audiences, company, contact emails (`hello@hazri.io`, `security@hazri.io`), language, and a one-line tagline. The legal column appears once those pages are published.
 
 Put the flags and contact details in `src/config/site.ts`. WhatsApp number and any social links are `TODO(owner)` placeholders.
 
@@ -148,32 +149,30 @@ Write real, specific copy in both languages. The headlines below are **seeds** t
 
 ### Home (`/`)
 
-Hero seed: **"Roll call, without the register."** Supporting line: Hazri is school management that starts where the school day starts: attendance. Then fees you can trust, notices, and parents who are informed. Urdu seed: **"رجسٹر کے بغیر حاضری"**. Buttons: **Join the pilot** and **See how a day works**. Beside it: the live register. Status line under it: "Being built with pilot schools."
+Hero seed: **"Roll call, without the register."** Supporting line: Hazri is school management that starts where the school day starts: attendance. Then fees you can trust, notices, and parents who are informed. Urdu seed: **"رجسٹر کے بغیر حاضری"**. Buttons: **Contact us** and **See how a day works**. Beside it: the live register.
 
 Sections (in this order; vary the layouts, no eyebrow-heading-subtitle repetition):
 
 1. **Hero** with the live register.
-2. **A school day, in order.** A vertical or horizontal timeline from the first bell to the evening: attendance is marked, the timetable and notices guide the day, fees are collected, a parent checks in. Each step names the actual action and its status chip (Building now). This replaces the module grid.
+2. **A school day, in order.** A vertical or horizontal timeline from the first bell to the evening: attendance is marked, the timetable and notices guide the day, fees are collected, a parent checks in. Each step names the actual action. This replaces the module grid.
 3. **Present by default.** A short attendance story with the principle (everyone starts present; you tap the exceptions) and a link to the attendance page.
 4. **A ledger, not a spreadsheet.** A short fees story with a compact ledger preview and a link to the fees page.
 5. **One school, three views.** Three large editorial panels (principal, teacher, parent) with different layouts, each linking to its page.
 6. **Urdu, properly.** The same register side by side in English and Urdu, with a short, honest explanation of what "bilingual" covers.
-7. **Built with schools, not for them.** The pilot invitation: what we are asking for and what schools get (placeholders where facts are not decided), and a three-step "how the pilot works" (`TODO(owner)` for the real steps).
-8. **What's coming.** A calm roadmap strip with the three honest statuses (Building now, Next, Later), including payments and WhatsApp marked as Later.
-9. **Questions people ask.** An accessible accordion with honest answers: Is Hazri live? Is my school's data separate from other schools'? Does it work in Urdu? Can parents use it? What does it cost? Does it connect to JazzCash or Easypaisa? (Answer: not yet, it is planned.)
-10. **Closing invitation** to `/pilot`.
+7. **Questions people ask.** An accessible accordion: Is my school's data separate from other schools'? Does it work in Urdu? Can parents use it? What does it cost? Does it connect to JazzCash or Easypaisa? (Answer: no, the office records each payment.)
+8. **Closing invitation** to get in touch.
 
 ### Features (`/features`)
 
-Not a grid of identical cards. Group by the school's own language (Every day, Money, People, Learning, Communication), show each module with a one-line concrete description of the real experience (for example "Mark a class on your phone, then fix exceptions by exception"), a status chip, and links only where a deep page exists. Include a plain-language "how it fits together" diagram in inline SVG.
+Not a grid of identical cards. Group by the school's own language (Every day, Money, People, Communication), show each module with a one-line concrete description of the real experience (for example "Mark a class on your phone, then fix exceptions by exception"), and links only where a deep page exists. Include a plain-language "how it fits together" diagram in inline SVG.
 
 ### Attendance (`/features/attendance`)
 
-Seed: **"Present by default. Tap the exceptions."** Larger version of the live register with keyboard hints. Explain: statuses and what each means, the edit window and audit trail, parents seeing attendance (Building now), summaries for admins. Honest "design goal" copy about speed (for example "designed so a class of 40 takes under a minute"), not a measured claim. A short section on working on a slow connection (retry-safe saving) written as a design intention.
+Seed: **"Present by default. Tap the exceptions."** Larger version of the live register with keyboard hints. Explain: statuses and what each means, the edit window and audit trail, parents seeing attendance, summaries for admins. No measured speed claims. A short section on working on a slow connection (retry-safe saving).
 
 ### Fees (`/features/fees`)
 
-Seed: **"A ledger that remembers everything and rewrites nothing."** The working ledger preview. Explain: fee heads and plans, vouchers, recording payments and receipts, concessions and fines as explicit lines, reversals instead of edits, dues and defaulter lists, what parents see. Say plainly that online payments are Later.
+Seed: **"A ledger that remembers everything and rewrites nothing."** The working ledger preview. Explain: fee heads and plans, vouchers, recording payments and receipts, concessions and fines as explicit lines, reversals instead of edits, dues and defaulter lists, what parents see.
 
 ### For principals (`/for/principals`)
 
@@ -185,27 +184,23 @@ Seed: **"Give teachers their time back."** The teacher's day: the register on a 
 
 ### For parents (`/for/parents`)
 
-Seed: **"Know how your child's day went, without calling the school."** The phone preview: attendance, dues and receipts, notices. Reassure on privacy: a parent sees only their own children. Label parent access "Building now" (it is P0 in the PRD) and add a `TODO(owner)` to confirm that parents get accounts during the pilot (PRD open decision 5). Say clearly that it is not released yet. Multiple children in one account.
-
-### Pilot (`/pilot`)
-
-The conversion page. Seed: **"Help us build it right."** Explain who we are looking for (for example small and mid-sized private schools) and what we ask of them, with `TODO(owner)` where terms are undecided. Contains the **pilot form** (section 10) and alternative contact channels (email, WhatsApp placeholder). Form is accessible, short and forgiving.
+Seed: **"Know how your child's day went, without calling the school."** The phone preview: attendance, dues and receipts, notices. Reassure on privacy: a parent sees only their own children. Multiple children in one account. Add a `TODO(owner)` to confirm parent accounts (PRD open decision 5).
 
 ### Security (`/security`)
 
-Seed: **"Every school's data stays its own."** Plain language, based on `docs/security.md`: data separation between schools (and that it is enforced in the database as well as the code, as a design principle), roles and permissions, audit trail, backups as a stated plan, protection of children's data, who owns the data, and how to report a vulnerability (`security@hazri.io`). Include a "status" note that clearly separates what is designed from what is already running. No badges, no certification claims.
+Seed: **"Every school's data stays its own."** Plain language, based on `docs/security.md`: data separation between schools (in the database as well as the code), roles and permissions, audit trail, backups, protection of children's data, who owns the data, and how to report a vulnerability (`security@hazri.io`). No badges, no certification claims.
 
 ### About (`/about`)
 
-Seed: **"Named after the first thing that happens every school day."** The meaning of Hazri, why attendance is the starting point, the principle of building with schools. Team section is a labelled placeholder (`TODO(owner)`: names, roles, short bios, no stock photos; use initials monograms if photos are missing).
+Seed: **"Named after the first thing that happens every school day."** The meaning of Hazri and why attendance is the starting point. Add a team section only when names and bios exist.
 
 ### Pricing (`/pricing`, hidden)
 
-Seed: **"Pricing, decided with our first schools."** Fully built, driven by a typed `pricing` config so real plans can be added without redesign, rendered only when `siteFlags.pricingPublished` is true. Plans must **not** be identical-card templates. Excluded from nav, sitemap and indexing while hidden.
+Seed: **"Pricing for your school."** Driven by a typed `pricing` config so real plans can be added without redesign, rendered only when `siteFlags.pricingPublished` is true. Plans must **not** be identical-card templates. Excluded from nav, sitemap and indexing while hidden.
 
 ### Privacy and Terms
 
-Page shell, a table of contents with the headings a school will expect, and a visible "Draft, pending legal review" banner. No invented clauses.
+Page shell and a table of contents with the headings a school will expect. Hidden until the text is written. No invented clauses.
 
 ### 404 and error
 
@@ -219,7 +214,7 @@ Seed 404: **"This page is marked absent."** (Urdu: "یہ صفحہ غیر حاض�
 - Every page follows the existing pattern: validate the locale, call `setRequestLocale`, use `getTranslations` on the server. Add `generateStaticParams` where needed. Pages must be statically prerendered (marketing pages have no per-request data).
 - TypeScript strict. **No `any`**, ever (the commit hook rejects it). Use `unknown` and narrow.
 - **Tailwind logical properties only** (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`). No `ml-`, `mr-`, `left-`, `right-`, `text-left`. Mirror direction-bearing icons and motion with `rtl:` variants.
-- Feature-based structure: marketing UI lives in `src/features/marketing/` (`components/`, `utils/`, `types/`, plus a `fixtures/` folder for clearly labelled sample data) with a public `index.ts`. The pilot form lives in `src/features/leads/` (schema, service, hook, components). Route files in `src/app/[locale]/(marketing)/` stay **thin** and only compose features. Layout pieces (header, footer, mobile menu) go in `src/components/layout/`. Pages outside the feature import only from `@/features/<name>`.
+- Feature-based structure: marketing UI lives in `src/features/marketing/` (`components/`, `utils/`, `types/`, plus a `fixtures/` folder for clearly labelled sample data) with a public `index.ts`. Route files in `src/app/[locale]/(marketing)/` stay **thin** and only compose features. Layout pieces (header, footer, mobile menu) go in `src/components/layout/`. Pages outside the feature import only from `@/features/<name>`.
 - All user-facing strings, including `aria-label`, `alt` and page titles, live in `messages/en.json` and `messages/ur.json`, grouped in a namespace per page or section. Keys are typed, so a missing key must fail `typecheck`. Prefer ICU plurals and the `next-intl` formatters for numbers, dates and PKR.
 - Brand and contact values come from `src/config/site.ts`. Do not hard-code "Hazri", emails or domains in components.
 - Use `next/font` for fonts. Load Nastaliq for `ur` only. Check the cost of each font file and report it.
@@ -229,13 +224,13 @@ Seed 404: **"This page is marked absent."** (Urdu: "یہ صفحہ غیر حاض�
 
 **Server and client**
 
-- Server Components by default. Client components only for the register, ledger, accordion, mobile menu, language switcher and the form. Keep them small and push `"use client"` to the leaves.
+- Server Components by default. Client components only for the register, ledger, accordion, mobile menu and language switcher. Keep them small and push `"use client"` to the leaves.
 - Demos hold state in React only. No storage, no network, no timers that keep running off-screen.
 
 **SEO and sharing**
 
 - Per-page, per-locale metadata (title, description, canonical, `hreflang` alternates for `en` and `ur`, Open Graph and Twitter cards). Unique titles and descriptions.
-- `sitemap` and `robots` via the Next.js file conventions. Only the production host (`https://hazri.io`) is indexable. Any other host (staging, previews) must be `noindex` and disallowed. Hidden pages (pricing) are excluded.
+- `sitemap` and `robots` via the Next.js file conventions. Only the production host (`https://hazri.io`) is indexable. Any other host (staging, previews) must be `noindex` and disallowed. Hidden pages (pricing, privacy, terms) are excluded.
 - JSON-LD for `Organization`, `WebSite` and the FAQ only. Never add ratings, offers or review markup.
 - An Open Graph image per locale. If generating it dynamically needs a font fetch that is not practical, ship a simple static one and note it in the TODO file.
 
@@ -245,13 +240,6 @@ Seed 404: **"This page is marked absent."** (Urdu: "یہ صفحہ غیر حاض�
 - No layout shift from fonts or animation. Reserve space.
 - No images unless necessary. Inline SVG for illustration. Lazy-load anything below the fold that is heavy.
 
-**Pilot form and the API that does not exist yet**
-
-- Fields: your name, school name, your role, city, WhatsApp or phone number, approximate number of students (ranges), and a message. A consent checkbox that links to the privacy page. A hidden honeypot field for bots.
-- Validate with a Zod schema (client for usability; the API will validate again later). Follow the layering: component, hook (TanStack Query mutation), service (Axios `apiClient`).
-- The service targets `POST /v1/leads`, which **is not built yet**. Gate it behind `NEXT_PUBLIC_LEADS_ENABLED`. When it is off (the default), the form UI still renders but the primary path is the visible **email and WhatsApp** contact options, and the submit button does not pretend to succeed. Never show a fake success state. Add the variable to `.env.example`, `src/config/env.ts` and the README.
-- Accessible errors: an error summary that receives focus after a failed submit, per-field messages, no loss of entered data.
-
 **Quality gates (every commit)**
 
 - Conventional commit messages (`feat: …`, `fix: …`). Never use `--no-verify`. The hooks run Prettier, ESLint and the `any` rule.
@@ -260,7 +248,7 @@ Seed 404: **"This page is marked absent."** (Urdu: "یہ صفحہ غیر حاض�
 
 ## 9. The interactive previews (behaviour spec)
 
-All previews use fictional sample data from `fixtures/`, are labelled **"Design preview, sample data"** (translated), and are fully usable by keyboard.
+All previews use fictional sample data from `fixtures/`, are labelled **"Sample data"** (translated), and are fully usable by keyboard.
 
 **Live register**
 
@@ -296,10 +284,10 @@ For **every page, in `en` and `ur`**, at widths **375, 768, 1280 and 1536**:
 
 1. Take screenshots. Look at them. Fix what is wrong (overflow, clipping, bad wrapping, broken RTL, weak hierarchy).
 2. Confirm: no horizontal scroll, no console errors or warnings, no missing translation keys, no layout shift on load.
-3. Keyboard-only walkthrough of the header, mobile menu, language switcher, register, ledger, accordion and form. Confirm visible focus and logical order.
+3. Keyboard-only walkthrough of the header, mobile menu, language switcher, register, ledger and accordion. Confirm visible focus and logical order.
 4. Run an automated accessibility check (for example by injecting `axe-core` in the page) and fix violations. Report anything you cannot fix.
 5. Emulate `prefers-reduced-motion` and confirm the final states appear without movement.
-6. Run Lighthouse (mobile) on Home, Attendance and Pilot if you can, and report the numbers honestly.
+6. Run Lighthouse (mobile) on Home and Attendance if you can, and report the numbers honestly.
 7. Run `npm run build` and report the size of each marketing route.
 
 Keep screenshots outside the repository (for example in a temporary folder) and show them to me in each phase report.
@@ -310,10 +298,10 @@ Keep screenshots outside the repository (for example in a temporary folder) and 
 Read everything in section 1. Reply with: the proposed file and folder tree; the component list with props at a high level; the token and font additions with computed contrast; the translation namespace plan; the list of dependencies you need; risks and open questions for me. **Wait for my approval.**
 
 **Phase 1: Foundation.**
-shadcn init and tokens (light only, dark-scheme rule removed), fonts, `motion` dependency, `Logo` and tick components, marketing layout (header, mobile sheet, footer, language switcher, skip link), page container and section primitives, status chip, "design preview" caption, translation scaffolding, `docs/marketing-todo.md`. Checkpoint: screenshots of the empty shell in both languages and the contrast table.
+shadcn init and tokens (light only, dark-scheme rule removed), fonts, `motion` dependency, `Logo` and tick components, marketing layout (header, mobile sheet, footer, language switcher, skip link), page container and section primitives, "sample data" caption, translation scaffolding, `docs/marketing-todo.md`. Checkpoint: screenshots of the empty shell in both languages and the contrast table.
 
 **Phase 2: Home.**
-All ten sections, including the live register and the Urdu showpiece. Checkpoint: screenshots, Lighthouse, bundle sizes.
+All sections, including the live register and the Urdu showpiece. Checkpoint: screenshots, Lighthouse, bundle sizes.
 
 **Phase 3: Product pages.**
 `/features`, `/features/attendance`, `/features/fees` with the ledger preview.
@@ -321,11 +309,11 @@ All ten sections, including the live register and the Urdu showpiece. Checkpoint
 **Phase 4: Audience pages.**
 `/for/principals`, `/for/teachers`, `/for/parents` with their previews.
 
-**Phase 5: Conversion, trust and utility pages.**
-`/pilot` with the leads feature, `/security`, `/about`, `/pricing` (hidden), `/privacy` and `/terms` shells, 404 and error pages.
+**Phase 5: Trust and utility pages.**
+`/security`, `/about`, `/pricing` (hidden), `/privacy` and `/terms` shells (hidden), 404 and error pages.
 
 **Phase 6: Finish.**
-SEO (metadata, sitemap, robots, JSON-LD, Open Graph), the full verification pass in section 11, updates to `docs/architecture.md` (marketing feature, folders, fonts, the previews) and `README.md` (new env var), and a final report.
+SEO (metadata, sitemap, robots, JSON-LD, Open Graph), the full verification pass in section 11, updates to `docs/architecture.md` (marketing feature, folders, fonts, the previews) and `README.md`, and a final report.
 
 After each phase: commit with a conventional message, summarise what changed, list deviations and open questions, and wait.
 
