@@ -1,5 +1,6 @@
 "use client";
 
+import { Users } from "lucide-react";
 import * as m from "motion/react-m";
 import { useTranslations } from "next-intl";
 import { useId, useState, type CSSProperties } from "react";
@@ -22,7 +23,16 @@ function count(marks: Marks, status: AttendanceStatus) {
   return Object.values(marks).filter((value) => value === status).length;
 }
 
-export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
+export function LiveRegister({
+  showHints = false,
+  rows = SAMPLE_STUDENTS.length,
+  className,
+}: {
+  showHints?: boolean;
+  /** How many students to show; the summary still counts the whole class. */
+  rows?: number;
+  className?: string;
+}) {
   const t = useTranslations("Register");
   const id = useId();
   const [marks, setMarks] = useState<Marks>(INITIAL_MARKS);
@@ -42,21 +52,28 @@ export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
   });
 
   return (
-    <div className="w-full min-w-0">
-      <div className="bg-background rounded-lg border">
+    <div className={cn("w-full min-w-0 text-start", className)}>
+      <div className="bg-background overflow-hidden rounded-xl border">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b p-4">
-          <h2 className="text-lg font-semibold">{t("heading")}</h2>
+          <p className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="bg-primary-soft text-primary flex size-10 items-center justify-center rounded-lg"
+            >
+              <Users className="size-5" />
+            </span>
+            <span className="text-base font-semibold">{t("heading")}</span>
+          </p>
           <div className="flex flex-wrap gap-2">
             <Button
-              variant="outline"
-              className="border-input h-auto min-h-11 whitespace-normal"
+              className="h-auto min-h-11 px-4 whitespace-normal"
               onClick={() => update(ALL_PRESENT)}
             >
               {t("markAll")}
             </Button>
             <Button
               variant="ghost"
-              className="h-auto min-h-11"
+              className="h-auto min-h-11 px-4"
               onClick={() => update(INITIAL_MARKS)}
             >
               {t("reset")}
@@ -66,7 +83,7 @@ export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
 
         <div
           aria-hidden="true"
-          className="text-muted-foreground flex gap-3 border-b px-4 py-2 text-sm"
+          className="bg-muted text-muted-foreground flex gap-3 border-b px-4 py-2 text-xs font-medium"
         >
           <span className="w-8">{t("roll")}</span>
           <span>{t("name")}</span>
@@ -74,12 +91,12 @@ export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
         </div>
 
         <ul>
-          {SAMPLE_STUDENTS.map((student, row) => {
+          {SAMPLE_STUDENTS.slice(0, rows).map((student, row) => {
             const nameId = `${id}-${student.id}`;
             return (
               <li
                 key={student.id}
-                className="@container border-b px-4 py-2 last:border-b-0"
+                className="@container border-b px-4 py-2.5 last:border-b-0"
               >
                 <div
                   role="radiogroup"
@@ -95,7 +112,7 @@ export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
                     </span>
                     <bdi>{t(`names.${student.id}`)}</bdi>
                   </p>
-                  <div className="grid grid-cols-4 gap-1">
+                  <div className="bg-muted grid grid-cols-4 gap-1 rounded-full p-1">
                     {ATTENDANCE_STATUSES.map((status) => {
                       const checked = marks[student.id] === status;
                       return (
@@ -113,14 +130,14 @@ export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
                           <span
                             style={{ "--row": row } as CSSProperties}
                             className={cn(
-                              "peer-focus-visible:outline-ring pointer-events-none flex min-h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-sm border-2 border-transparent px-1.5 text-center text-xs leading-tight peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 [&:lang(ur)]:text-sm [&:lang(ur)]:leading-normal",
+                              "peer-focus-visible:outline-ring pointer-events-none flex min-h-11 min-w-14 items-center justify-center gap-1 rounded-full px-2.5 text-center text-xs leading-tight transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 [&:lang(ur)]:text-sm [&:lang(ur)]:leading-normal",
                               checked
                                 ? cn(
-                                    "border-current font-semibold",
+                                    "bg-background shadow-card font-semibold",
                                     STATUS_TONE[status],
                                     !touched && "register-in",
                                   )
-                                : "text-muted-foreground peer-hover:bg-muted",
+                                : "text-muted-foreground peer-hover:text-foreground",
                             )}
                           >
                             <m.span
@@ -143,7 +160,9 @@ export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
                                 }
                               />
                             </m.span>
-                            {t(`statuses.${status}`)}
+                            <span className="@max-sm:sr-only">
+                              {t(`statuses.${status}`)}
+                            </span>
                           </span>
                         </label>
                       );
@@ -155,7 +174,7 @@ export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
           })}
         </ul>
 
-        <p className="bg-muted rounded-b-lg border-t px-4 py-3 font-medium">
+        <p className="bg-primary-soft text-primary border-t px-4 py-3 text-sm font-semibold">
           <m.span
             key={summary}
             className="block"

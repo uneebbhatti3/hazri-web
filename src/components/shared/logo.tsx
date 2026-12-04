@@ -1,42 +1,32 @@
+import Image from "next/image";
+
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-import { Tick } from "./tick";
+import logo from "../../../public/logo.png";
 
 /**
- * Text wordmark with the tick standing in for the dot of a final "i". The brand
- * is not final: replacing this one component changes the logo everywhere.
+ * The logo from public/logo.png. Its height follows the font size, so size it
+ * with text classes. `tone="white"` turns it white for blue backgrounds.
  */
 export function Logo({
   className,
-  animate = false,
+  tone = "default",
 }: {
   className?: string;
-  animate?: boolean;
+  tone?: "default" | "white";
 }) {
-  const { name } = siteConfig;
-  const endsInI = name.endsWith("i");
-
   return (
-    <span
-      lang="en"
-      dir="ltr"
-      className={cn(
-        "inline-block font-[family-name:var(--font-geist-sans)] text-2xl leading-none font-semibold tracking-tight",
-        className,
-      )}
-    >
-      <span className="sr-only">{name}</span>
-      <span aria-hidden="true" className="inline-flex items-baseline">
-        {endsInI ? name.slice(0, -1) : name}
-        <span className="relative inline-block">
-          {endsInI ? "ı" : null}
-          <Tick
-            animate={animate}
-            className="text-highlight absolute start-0 -top-[0.2em] size-[0.55em]"
-          />
-        </span>
-      </span>
+    <span className={cn("inline-flex text-2xl leading-none", className)}>
+      <Image
+        src={logo}
+        alt={siteConfig.name}
+        className={cn(
+          "h-[1.3em] w-auto",
+          tone === "white" && "brightness-0 invert",
+        )}
+        priority
+      />
     </span>
   );
 }

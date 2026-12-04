@@ -6,40 +6,60 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-const LABEL_KEYS = { en: "english", ur: "urdu" } as const;
+const LABEL_KEYS = { en: "englishShort", ur: "urduShort" } as const;
+const NAME_KEYS = { en: "english", ur: "urdu" } as const;
 
-export function LanguageSwitcher({ className }: { className?: string }) {
+/** The EN | اردو pill toggle. */
+export function LanguageSwitcher({
+  className,
+  tone = "light",
+}: {
+  className?: string;
+  tone?: "light" | "dark";
+}) {
   const t = useTranslations("Common");
   const current = useLocale();
   const pathname = usePathname();
 
   return (
-    <div role="group" aria-label={t("language")} className={className}>
-      <ul className="flex items-center">
-        {routing.locales.map((locale, index) => (
-          <li key={locale} className="flex items-center">
-            {index > 0 ? (
-              <span aria-hidden="true" className="bg-border h-4 w-px" />
-            ) : null}
-            <Link
-              href={pathname}
-              locale={locale}
-              lang={locale}
-              hrefLang={locale}
-              aria-current={locale === current ? "true" : undefined}
-              className={cn(
-                "inline-flex min-h-11 min-w-11 items-center justify-center px-2.5",
-                locale === "ur" ? "text-base" : "text-sm",
-                locale === current
-                  ? "decoration-highlight font-semibold underline decoration-2 underline-offset-8"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {t(LABEL_KEYS[locale])}
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div
+      role="group"
+      aria-label={t("language")}
+      className={cn(
+        "flex items-center gap-0.5 rounded-full p-0.5",
+        tone === "light"
+          ? "bg-muted border"
+          : "bg-white/10 ring-1 ring-white/20",
+        className,
+      )}
+    >
+      {routing.locales.map((locale) => {
+        const active = locale === current;
+        return (
+          <Link
+            key={locale}
+            href={pathname}
+            locale={locale}
+            lang={locale}
+            hrefLang={locale}
+            aria-current={active ? "true" : undefined}
+            aria-label={t(NAME_KEYS[locale])}
+            className={cn(
+              "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 font-semibold transition-colors",
+              locale === "ur" ? "text-sm" : "text-xs tracking-wide",
+              active
+                ? tone === "light"
+                  ? "bg-foreground text-background"
+                  : "text-primary-deep bg-white"
+                : tone === "light"
+                  ? "text-muted-foreground hover:text-foreground"
+                  : "text-white/80 hover:text-white",
+            )}
+          >
+            {t(LABEL_KEYS[locale])}
+          </Link>
+        );
+      })}
     </div>
   );
 }

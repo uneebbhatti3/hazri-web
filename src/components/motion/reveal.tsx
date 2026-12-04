@@ -6,7 +6,7 @@ import { useEffect, useRef, type ComponentPropsWithoutRef } from "react";
 
 const EFFECTS = {
   rise: {
-    from: { opacity: "0", transform: "translateY(28px)" },
+    from: { opacity: "0", transform: "translateY(12px)" },
     to: { opacity: 1, transform: "translateY(0px)" },
   },
   zoom: {
@@ -71,7 +71,7 @@ export function Reveal({
       root,
       () => {
         controls = animate(styled, to, {
-          duration: effect === "grow" ? 0.9 : 0.65,
+          duration: effect === "grow" ? 0.9 : 0.45,
           delay: stagger(0.11),
           ease: [0.22, 1, 0.36, 1],
         });

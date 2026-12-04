@@ -6,7 +6,7 @@
     "pages": {
       "features": {
         "title": "Features",
-        "description": "Attendance, fees, timetable, notices and the people in your school."
+        "description": "Attendance, fees, exams, students, timetable, notices and the parent app."
       },
       "attendance": {
         "title": "Attendance",
@@ -16,17 +16,9 @@
         "title": "Fees",
         "description": "A fee ledger where mistakes are reversed on a new line and history is never rewritten."
       },
-      "principals": {
-        "title": "For principals",
-        "description": "A morning view of attendance, dues and notices, with roles and an audit trail."
-      },
       "teachers": {
         "title": "For teachers",
-        "description": "The register on a phone, your classes and timetable, and notices."
-      },
-      "parents": {
-        "title": "For parents",
-        "description": "Your child's attendance, dues, receipts and notices."
+        "description": "The register, marks and notes to parents on your own phone."
       },
       "security": {
         "title": "Security",
@@ -34,7 +26,7 @@
       },
       "about": {
         "title": "About",
-        "description": "Why Hazri starts with attendance."
+        "description": "Why we start with the register."
       },
       "pricing": {
         "title": "Pricing",
@@ -47,6 +39,42 @@
       "terms": {
         "title": "Terms",
         "description": "The terms of using the service."
+      },
+      "styleguide": {
+        "title": "Style guide",
+        "description": "Tokens, components and product screens used across the site."
+      },
+      "exams": {
+        "title": "Exams and report cards",
+        "description": "Marks by subject, with grades, positions and report cards worked out for you."
+      },
+      "students": {
+        "title": "Students and staff",
+        "description": "Admissions, guardians, sections, staff roles and Excel import."
+      },
+      "timetable": {
+        "title": "Timetable",
+        "description": "Periods and teachers in one grid, with clashes caught before they happen."
+      },
+      "notices": {
+        "title": "Notices",
+        "description": "Send notices to the whole school, a class or a section, and see who has read them."
+      },
+      "parentApp": {
+        "title": "Parent app",
+        "description": "Attendance, dues, receipts, results and notices on a parent's phone, in Urdu or English."
+      },
+      "owners": {
+        "title": "For owners and principals",
+        "description": "Attendance, collections and dues for every class on one screen, every morning."
+      },
+      "adminStaff": {
+        "title": "For office and accounts staff",
+        "description": "Challans, payments and receipts in one ledger, with student records in one place."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Book a demo or send us an email."
       }
     }
   },
@@ -56,7 +84,9 @@
     "urdu": "اردو",
     "login": "Log in",
     "signup": "Sign up",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "englishShort": "EN",
+    "urduShort": "اردو"
   },
   "Auth": {
     "loginTitle": "Welcome back",
@@ -85,101 +115,332 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "login": "Log in",
-    "contact": "Contact us"
+    "contact": "Contact",
+    "features": "Features",
+    "solutions": "Solutions",
+    "pricing": "Pricing",
+    "exams": "Exams",
+    "students": "Students",
+    "timetable": "Timetable",
+    "notices": "Notices",
+    "parentApp": "Parent app",
+    "owners": "Owners and principals",
+    "adminStaff": "Office and accounts",
+    "bookDemo": "Book a demo",
+    "desc": {
+      "attendance": "Mark the class in seconds, see it school-wide",
+      "fees": "Challans, receipts and a ledger you can trust",
+      "exams": "Marks, grades and printable report cards",
+      "students": "Admissions, guardians, staff and roles",
+      "timetable": "Periods and teachers without clashes",
+      "notices": "Reach the whole school, a class or a section",
+      "parentApp": "Attendance, dues and results on any phone",
+      "owners": "The whole school on one screen",
+      "teachers": "Registers and marks without the paperwork",
+      "adminStaff": "Fees, receipts and records in one place"
+    },
+    "previewTitle": "A school day in Hazri",
+    "previewText": "See attendance, fees and notices for your own school in a 30-minute call."
   },
   "Footer": {
     "contact": "Say hello",
     "securityContact": "Report a security problem",
-    "tagline": "School management that starts with attendance."
-  },
-  "Preview": {
-    "bilingual": "The same register in English and Urdu"
+    "tagline": "School management for Pakistani schools, in English and Urdu.",
+    "solutions": "Solutions",
+    "contactTitle": "Contact",
+    "city": "Lahore, Pakistan",
+    "rights": "All rights reserved.",
+    "cta": {
+      "title": "Run your school on <hl>Hazri</hl>",
+      "text": "Tell us about your school and we will show you Hazri with your own classes and fees.",
+      "emailLabel": "Your email",
+      "emailPlaceholder": "you@school.edu.pk",
+      "button": "Book a demo"
+    }
   },
   "Home": {
-    "title": "Roll call, without the register.",
-    "lead": "{name} is school management that starts where the school day starts: attendance. Then fees you can trust, notices, and parents who are informed.",
-    "seeDay": "See how a day works",
-    "day": {
-      "title": "A school day, in order",
-      "bell": {
-        "when": "First bell",
-        "title": "The teacher marks attendance",
-        "body": "Everyone starts as present. The teacher taps only the exceptions and saves."
-      },
-      "lessons": {
-        "when": "Through lessons",
-        "title": "The timetable and notices guide the day",
-        "body": "Teachers see their periods. A notice reaches a section, a class or the whole school."
-      },
-      "office": {
-        "when": "At the office",
-        "title": "Fees are recorded",
-        "body": "The clerk records a payment and issues a receipt. The line stays in the ledger."
-      },
-      "evening": {
-        "when": "Evening",
-        "title": "A parent checks in",
-        "body": "Attendance, dues and notices for their own child, without calling the school."
+    "hero": {
+      "badge": "School management for Pakistan",
+      "title": "Run your whole school <hl>from one screen</hl>",
+      "lead": "Attendance, fees, exams and parent updates in one system, in English and Urdu.",
+      "demo": "Book a demo",
+      "how": "See how it works",
+      "trust": {
+        "urdu": "Works in Urdu and English",
+        "phone": "Runs on any phone",
+        "separate": "Every school's data kept separate"
       }
     },
-    "present": {
-      "title": "Present by default.",
-      "body": "Most children are in class most days. So the register starts full, and the teacher only touches what is different.",
-      "link": "How attendance works"
-    },
-    "ledger": {
-      "title": "A ledger, not a spreadsheet",
-      "body": "A wrong entry is never rubbed out. It is reversed on a new line, so everyone can see what happened and the balance still adds up.",
-      "link": "How fees work"
-    },
-    "views": {
-      "title": "One school, three views",
-      "principal": {
-        "title": "The principal sees the whole morning",
-        "body": "Which classes have marked attendance, what is owed, and which notices went out.",
-        "link": "For principals"
-      },
-      "teacher": {
-        "title": "The teacher sees today",
-        "body": "Their own classes, their periods, and a register that takes a few taps.",
-        "link": "For teachers"
-      },
-      "parent": {
-        "title": "The parent sees their child",
-        "one": "Attendance for the day and the month",
-        "two": "Dues and receipts",
-        "three": "Notices from the school",
-        "link": "For parents"
+    "proof": {
+      "label": "Made for the school day",
+      "items": {
+        "languages": {
+          "value": "2 languages",
+          "text": "with full right-to-left Urdu"
+        },
+        "roles": {
+          "value": "4 roles",
+          "text": "owner, teacher, accounts, parent"
+        },
+        "tap": {
+          "value": "1 tap",
+          "text": "marks the whole class present"
+        },
+        "shared": {
+          "value": "0 data shared",
+          "text": "between schools"
+        }
       }
     },
-    "urdu": {
-      "title": "Urdu, properly",
-      "body": "Every screen of {name} is available in English and in Urdu, with the layout running right to left. Your own records are not translated: names and notices appear as your school writes them."
-    },
-    "faq": {
-      "title": "Questions people ask",
-      "separate": {
-        "q": "Is my school's data separate from other schools'?",
-        "a": "Yes. One school never sees another school's data. The rule applies in the database as well as in the application."
+    "problem": {
+      "eyebrow": "Why Hazri",
+      "title": "The daily problems <soft>every school office knows</soft>",
+      "lead": "Registers, fee books and phone calls eat the hours that should go to teaching and running the school.",
+      "action": "How it works",
+      "registers": {
+        "title": "Registers that take half the period",
+        "body": "Thirty-five names, every class, every morning. Late marks get lost and monthly totals are added up by hand.",
+        "chart": "Minutes lost to roll call",
+        "unit": "min"
       },
-      "urdu": {
-        "q": "Does it work in Urdu?",
-        "a": "Yes. It works in English and Urdu, with a right-to-left layout for Urdu."
+      "fees": {
+        "title": "Fee records nobody can trust",
+        "body": "Receipts in one book, challans in another, and a spreadsheet someone edited last week. Nobody is sure who still owes what.",
+        "book": "Fee book",
+        "sheet": "Spreadsheet",
+        "mismatch": "Mismatch"
+      },
+      "calls": {
+        "title": "Parents calling the office all day",
+        "body": "Was my child in school? How much do we owe? When is the meeting? The same questions, every day, on the office phone.",
+        "missed": "Missed call",
+        "c1": "Mrs. Iqbal · 8:42 am",
+        "c2": "Mr. Raza · 9:05 am",
+        "c3": "Office line · 3 calls waiting"
+      }
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "From setup to <hl>first register in a day</hl>",
+      "lead": "No long rollout. Your teachers can mark their first register the day you start.",
+      "step": "Step {n}",
+      "setup": {
+        "title": "Set up your school",
+        "body": "Add your classes, sections and fee heads, in the structure Pakistani schools already use."
+      },
+      "import": {
+        "title": "Add students and staff",
+        "body": "Import your lists from Excel or type them in. Each child is linked to their guardians."
+      },
+      "mark": {
+        "title": "Teachers mark attendance",
+        "body": "Everyone starts present. Teachers tap the absent and late students and save."
       },
       "parents": {
-        "q": "Can parents use it?",
-        "a": "Parents and students have read-only views, limited to their own records."
-      },
-      "cost": {
-        "q": "What does it cost?",
-        "a": "Write to us and we will talk it through with you."
-      },
-      "payments": {
-        "q": "Does it connect to JazzCash or Easypaisa?",
-        "a": "No. Your office records each payment, such as cash or a bank deposit, and issues a receipt."
+        "title": "Parents see it on their phone",
+        "body": "Attendance, dues and notices reach parents the same day, in English or Urdu."
       }
     },
-    "contact": "Contact us"
+    "bento": {
+      "eyebrow": "Features",
+      "title": "Everything <soft>your school runs on</soft>",
+      "action": "All features",
+      "more": "Learn more about {name}",
+      "attendance": {
+        "title": "Attendance",
+        "body": "Everyone starts present. Tap the exceptions and save. Try it: this register works."
+      },
+      "fees": {
+        "title": "Fees and receipts",
+        "body": "Challans, payments and printed receipts, in a ledger where every correction stays visible."
+      },
+      "exams": {
+        "title": "Exams and report cards",
+        "body": "Enter marks by subject. Grades, positions and report cards follow."
+      },
+      "notices": {
+        "title": "Notices",
+        "body": "Send to the whole school, one class or one section, and see who has read it."
+      },
+      "timetable": {
+        "title": "Timetable",
+        "body": "Periods and teachers in one grid, with clashes caught before they happen."
+      },
+      "parent": {
+        "title": "Parent app",
+        "body": "Attendance, dues, results and notices on any Android phone."
+      }
+    },
+    "tabs": {
+      "eyebrow": "Inside Hazri",
+      "title": "One school day, <hl>four screens</hl>",
+      "lead": "Pick a part of the day to see the screen that runs it.",
+      "listLabel": "Parts of the school day",
+      "attendance": {
+        "label": "Attendance",
+        "text": "Teachers mark the class in under a minute.",
+        "chipA": "Class 5-A saved",
+        "chipADetail": "7 present, 1 absent",
+        "chipB": "Absence sent to parents",
+        "chipBDetail": "Hamza Neelofar · 8:04 am"
+      },
+      "fees": {
+        "label": "Fees",
+        "text": "Every payment gets a receipt and a ledger line.",
+        "chipA": "Receipt printed",
+        "chipADetail": "RGS-2026-04812",
+        "chipB": "Ledger balanced",
+        "chipBDetail": "Correction kept on record"
+      },
+      "exams": {
+        "label": "Exams",
+        "text": "Results and positions worked out from the marks.",
+        "chipA": "Report cards ready",
+        "chipADetail": "Class 5-A · 38 students",
+        "chipB": "Position calculated",
+        "chipBDetail": "Zara Ahmed · 3rd of 38"
+      },
+      "parents": {
+        "label": "Parents",
+        "text": "Parents see the day on their own phone.",
+        "chipA": "Present today",
+        "chipADetail": "Marked at 7:52 am",
+        "chipB": "Notice read",
+        "chipBDetail": "Parent-teacher meeting"
+      }
+    },
+    "calc": {
+      "eyebrow": "Time saved",
+      "title": "See how much time <hl>your teachers get back</hl>",
+      "lead": "Enter your school's numbers. The result updates as you change them.",
+      "label": "Your school",
+      "fields": {
+        "classes": "Number of classes",
+        "students": "Students per class",
+        "minutes": "Minutes a paper roll call takes",
+        "days": "School days per month"
+      },
+      "decrease": "Decrease",
+      "increase": "Increase",
+      "resultLabel": "Back for teaching, every month",
+      "hours": "hours",
+      "resultText": "About {hours} hours a month go back to teaching.",
+      "perClass": "{minutes} minutes saved per class, every school day",
+      "how": "How we calculate",
+      "howText": "A paper roll call takes the minutes you entered. On Hazri everyone starts present, so the teacher only taps the absent and late students: about 2 seconds a student, and at least one minute a class. We multiply the minutes saved per class by your classes and school days.",
+      "bar": "Start with Hazri",
+      "barText": "We set up your classes and import your students with you.",
+      "demo": "Book a demo"
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "Registers and spreadsheets <soft>vs</soft> <hl>Hazri</hl>",
+      "caption": "Paper and Excel compared with Hazri",
+      "feature": "What you need",
+      "paper": "Paper and Excel",
+      "yes": "Yes",
+      "no": "No",
+      "rows": {
+        "oneTap": "Attendance in one tap",
+        "parents": "Parents updated automatically",
+        "ledger": "A fee ledger that cannot be silently edited",
+        "receipts": "Printed receipts from the same record",
+        "reports": "Report cards generated from marks",
+        "urdu": "Every screen in Urdu and English",
+        "separate": "Every school's data kept separate",
+        "roles": "Access by role"
+      }
+    },
+    "hub": {
+      "eyebrow": "Connected",
+      "title": "One system. <hl>Every part of the school.</hl>",
+      "lead": "Attendance feeds the parent app. Payments feed the dashboard. Marks feed the report card. Nothing is typed twice.",
+      "staff": "Staff"
+    },
+    "urdu": {
+      "eyebrow": "Urdu",
+      "title": "Made for <hl>Urdu</hl> too",
+      "lead": "Every screen works in Urdu, right to left, with Nastaliq headings. Switch languages any time; your records stay the same.",
+      "toggleLabel": "Preview language",
+      "facts": {
+        "rtl": {
+          "title": "Right to left, done properly",
+          "body": "Layouts, tables and arrows flip for Urdu, not just the words."
+        },
+        "choice": {
+          "title": "Each person picks a language",
+          "body": "A teacher can work in Urdu while the office works in English."
+        },
+        "names": {
+          "title": "Names stay as you write them",
+          "body": "Student and staff names are kept exactly as the school enters them."
+        }
+      }
+    },
+    "roles": {
+      "eyebrow": "Solutions",
+      "title": "Built for <soft>everyone in the school</soft>",
+      "owners": {
+        "badge": "Owners and principals",
+        "title": "The whole school before the first period ends",
+        "body": "Attendance, collections and dues for every class on one screen, every morning.",
+        "link": "For owners"
+      },
+      "teachers": {
+        "badge": "Teachers",
+        "title": "A register that takes a minute",
+        "body": "Mark the class, enter marks and send a note to parents from one phone.",
+        "link": "For teachers"
+      },
+      "admin": {
+        "badge": "Office and accounts",
+        "title": "Fees that add up at the end of the month",
+        "body": "Challans, receipts and defaulter lists from one ledger that keeps every correction.",
+        "link": "For office staff"
+      }
+    },
+    "testimonials": {
+      "eyebrow": "Schools",
+      "title": "What schools <hl>say</hl>"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "lead": "Something else on your mind? Write to us and the team will answer.",
+      "contact": "Contact us",
+      "emailLabel": "Email",
+      "cityLabel": "Office",
+      "city": "Lahore, Pakistan",
+      "items": {
+        "separate": {
+          "q": "Is my school's data kept separate from other schools?",
+          "a": "Yes. Every school's records are stored separately and can only be reached by that school's own users. Staff see only what their role allows."
+        },
+        "urdu": {
+          "q": "Does {name} work in Urdu?",
+          "a": "Yes. Every screen is available in Urdu and English, with a full right-to-left layout. Each user chooses their own language."
+        },
+        "phones": {
+          "q": "Do we need computers or fast internet?",
+          "a": "No. {name} runs in the browser on any smartphone, tablet or computer, and works on ordinary mobile data."
+        },
+        "parents": {
+          "q": "How do parents get access?",
+          "a": "The school adds each child's guardians with their phone numbers. Parents sign in on their own phone and see only their own children."
+        },
+        "import": {
+          "q": "Can we bring our existing records?",
+          "a": "Yes. Students, guardians and staff can be imported from an Excel sheet. We help you prepare the sheet during setup."
+        },
+        "training": {
+          "q": "Do you train our staff?",
+          "a": "Yes. We set up the school with you and walk the office staff and teachers through their screens. After that, support is an email away."
+        },
+        "cost": {
+          "q": "What does it cost?",
+          "a": "Pricing depends on the number of students. Write to {email} and we will send a quote for your school."
+        }
+      }
+    }
   },
   "Register": {
     "heading": "Class 5-A, today",
@@ -230,333 +491,184 @@
     "reset": "Start again",
     "announce": "Two lines added. Balance due is now {balance}."
   },
-  "Closing": {
-    "title": "Start your school day with a better register.",
-    "body": "Write to us and tell us how your school day works.",
-    "cta": "Contact us"
-  },
-  "Features": {
-    "title": "What it does",
-    "lead": "Grouped the way a school talks about its day.",
-    "groups": {
-      "daily": "Every day",
-      "money": "Money",
-      "people": "People",
-      "communication": "Communication"
-    },
-    "links": {
-      "attendance": "How attendance works",
-      "fees": "How fees work",
-      "parents": "What parents see"
-    },
-    "modules": {
-      "attendance": {
-        "name": "Attendance",
-        "line": "Mark a class on your phone, starting from everyone present, and tap only the exceptions."
-      },
-      "timetable": {
-        "name": "Basic timetable",
-        "line": "Set periods, subjects, teachers and rooms, and be warned about clashes."
-      },
-      "fees": {
-        "name": "Fees",
-        "line": "Raise vouchers, record payments and issue receipts on a ledger that is only ever added to."
-      },
-      "setup": {
-        "name": "School setup, classes and sections",
-        "line": "Create your school, its academic year, classes and sections."
-      },
-      "roles": {
-        "name": "Roles and permissions",
-        "line": "Decide who can see and do what. Teachers see only their own classes."
-      },
-      "students": {
-        "name": "Students and guardians",
-        "line": "One record per child, linked to guardians, including brothers and sisters."
-      },
-      "staff": {
-        "name": "Staff directory",
-        "line": "Who works here and what they are assigned to."
-      },
-      "notices": {
-        "name": "Notices",
-        "line": "Send a notice to a section, a class or the whole school, now or on a date."
-      },
-      "views": {
-        "name": "Parent and student views",
-        "line": "Read-only attendance, dues, notices and timetable, only for their own."
-      }
-    },
-    "flow": {
-      "title": "How it fits together",
-      "caption": "You set the school up once. The people you add appear in the daily work, and each person sees only their part of it.",
-      "setup": {
-        "title": "School setup",
-        "body": "Year, classes, sections, roles"
-      },
-      "people": {
-        "title": "People",
-        "body": "Students, guardians, staff"
-      },
-      "daily": {
-        "title": "Daily work",
-        "body": "Attendance, timetable, fees, notices"
-      },
-      "views": {
-        "title": "Views",
-        "body": "Principal, teacher, parent, student"
-      }
-    }
-  },
-  "Attendance": {
-    "title": "Present by default. Tap the exceptions.",
-    "lead": "A class opens with everyone present. The teacher changes only the children who are absent, late or on leave, then saves.",
-    "statusesTitle": "Four statuses, and what each means",
-    "meanings": {
-      "present": "In class. This is where every student starts.",
-      "absent": "Not at school, with no approved leave.",
-      "late": "Arrived after the school's cut-off.",
-      "leave": "Away with approval."
-    },
-    "recordTitle": "After you save",
-    "topics": {
-      "edit": {
-        "title": "Edit window and audit trail",
-        "body": "Attendance can be corrected within a window the school sets. A later change records who made it and why."
-      },
-      "parents": {
-        "title": "Parents see it",
-        "body": "Parents see their own child's attendance for the day and the month."
-      },
-      "summaries": {
-        "title": "Summaries for the office",
-        "body": "Admins see totals by class and for the whole school across a range of dates."
-      }
-    },
-    "goalsTitle": "Made for a busy morning",
-    "goals": {
-      "speed": {
-        "title": "Quick enough to beat paper",
-        "body": "Everyone starts as present, so the teacher only taps the exceptions."
-      },
-      "network": {
-        "title": "A slow connection",
-        "body": "Saving is safe to retry, so a dropped signal does not create a second record or lose what you marked."
-      }
-    },
-    "teachersLink": "See a teacher's day"
-  },
-  "Fees": {
-    "title": "A ledger that remembers everything and rewrites nothing.",
-    "lead": "Every charge, payment, discount and correction is its own line. The balance is simply the sum of them.",
-    "try": {
-      "title": "Try correcting a mistake",
-      "body": "The third line was typed with the wrong amount. Press the button: the old line stays, a reversal cancels it, and the right payment is added."
-    },
-    "topicsTitle": "How money is recorded",
-    "topics": {
-      "heads": {
-        "title": "Fee heads and plans",
-        "body": "Define tuition, admission, transport or exam fees, and which classes pay them."
-      },
-      "vouchers": {
-        "title": "Vouchers",
-        "body": "Raise monthly or term vouchers for a class or the whole school."
-      },
-      "receipts": {
-        "title": "Payments and receipts",
-        "body": "Record cash, bank deposit or other payments. Each one produces a receipt."
-      },
-      "concessions": {
-        "title": "Concessions and fines",
-        "body": "A sibling discount, waiver or fine is a visible line with a reason and the name of who added it."
-      },
-      "reversals": {
-        "title": "Reversals, not edits",
-        "body": "A mistake is cancelled with a reversal entry. History is not edited or removed."
-      },
-      "dues": {
-        "title": "Dues and defaulter lists",
-        "body": "List what is owed by class and date, and export it."
-      }
-    },
-    "parents": {
-      "title": "What parents see",
-      "dues": "What is due now",
-      "history": "The history behind the balance",
-      "receipts": "Receipts for payments made"
-    }
-  },
-  "Principals": {
-    "title": "See the whole school before the first bell has finished ringing.",
-    "lead": "One morning view of which classes have marked attendance, what is owed, and what has been sent to families.",
-    "morning": {
-      "summary": "{marked} of {total} classes have marked attendance.",
-      "caption": "Attendance by class, this morning",
-      "class": "Class",
-      "present": "Present",
-      "count": "{present} of {total}",
-      "notMarked": "Not marked yet",
-      "duesTitle": "Fees outstanding",
-      "duesStudents": "{count, plural, one {# student} other {# students}}",
-      "noticesTitle": "Notices sent",
-      "noticeOne": "Parent meeting on Saturday, to the whole school",
-      "noticeTwo": "Bring sports kit, to Class 5-A"
-    },
-    "topicsTitle": "Running the school",
-    "topics": {
-      "structure": {
-        "title": "Structure and roles",
-        "body": "Set up branches, academic years, classes and sections, and give each person a role."
-      },
-      "access": {
-        "title": "Who can see what",
-        "body": "Teachers see their assigned classes. Accounts staff see fees. Parents see only their own children."
-      },
-      "audit": {
-        "title": "A record of changes",
-        "body": "Sensitive actions, such as late attendance edits and fee adjustments, are logged with who and when."
-      },
-      "login": {
-        "title": "One login for staff",
-        "body": "A person who teaches at two schools signs in once and switches between them."
-      },
-      "export": {
-        "title": "Your data leaves with you",
-        "body": "A school can export its data. We do not hold it hostage."
-      }
-    },
-    "securityLink": "How data is protected",
-    "featuresLink": "All features"
-  },
-  "Teachers": {
-    "title": "Give teachers their time back.",
-    "lead": "The register on the phone already in your pocket, your own classes, today's periods, and a notice in a few lines.",
-    "register": {
-      "title": "The register, in one hand",
-      "body": "Open the class and everyone is present. Tap the exceptions and save.",
-      "oneHand": "Large touch targets, made for one-handed use on a phone",
-      "keyboard": "On a computer, Tab moves between students and arrow keys change the status",
-      "own": "You see only your own classes",
-      "link": "How attendance works"
-    },
-    "timetable": {
-      "title": "My classes and timetable",
-      "body": "Today's periods in order, with the class and room.",
-      "caption": "A teacher's morning",
-      "time": "Time",
-      "lesson": "Class and subject",
-      "one": {
-        "time": "08:00",
-        "lesson": "Class 5-A, Mathematics, Room 4"
-      },
-      "two": {
-        "time": "08:45",
-        "lesson": "Class 6-A, Mathematics, Room 7"
-      },
-      "three": {
-        "time": "09:30",
-        "lesson": "Class 4-B, Science, Lab"
-      }
-    },
-    "notice": {
-      "title": "Post a notice",
-      "body": "Tell your class or section about tomorrow's test or what to bring. No message groups to manage."
-    }
-  },
-  "Parents": {
-    "title": "Know how your child's day went, without calling the school.",
-    "lead": "Attendance, dues, receipts and notices for your own children, in English or Urdu.",
-    "phone": {
-      "title": "My children",
-      "today": "Today",
-      "due": "Fee due",
-      "noticeTitle": "New notice",
-      "notice": "Parent meeting on Saturday at 10 in the morning."
-    },
-    "topicsTitle": "What you see",
-    "topics": {
-      "attendance": {
-        "title": "Attendance",
-        "body": "Your child's day, and the month so far."
-      },
-      "fees": {
-        "title": "Dues and receipts",
-        "body": "What is owed, what has been paid, and a receipt for each payment."
-      },
-      "notices": {
-        "title": "Notices",
-        "body": "What the school or class teacher has sent."
-      },
-      "children": {
-        "title": "More than one child",
-        "body": "Brothers and sisters appear together in one account."
-      },
-      "privacy": {
-        "title": "Only your own",
-        "body": "Parents see their own children and no one else's."
-      }
-    }
-  },
   "Security": {
-    "title": "Every school's data stays its own.",
-    "lead": "Student records are about children and their families. Protecting them comes first.",
-    "principle": "These are the rules we hold the product to. We claim no external audit or certification.",
-    "topics": {
-      "separation": {
-        "title": "Separation between schools",
-        "body": "One school never sees another school's data. The rule applies in the database as well as in the application."
+    "eyebrow": "Security",
+    "title": "Every school's data <soft>stays its own</soft>",
+    "lead": "Student records are about children and their families. Protecting them is part of how the product is built, not an extra.",
+    "demo": "Book a demo",
+    "diagram": {
+      "label": "Three schools, each with its own locked data",
+      "own": "Own data",
+      "schools": {
+        "a": "Roshan Grammar",
+        "b": "City Public",
+        "c": "Al-Noor Academy"
+      }
+    },
+    "cardsEyebrow": "How it is protected",
+    "cardsTitle": "Six rules <soft>the product follows</soft>",
+    "cards": {
+      "separate": {
+        "title": "Separate data for each school",
+        "body": "One school never sees another school's data. The rule is enforced in the database as well as in the application."
       },
       "roles": {
-        "title": "Roles and permissions",
-        "body": "Access exists only when a rule grants it. Teachers see their assigned classes, and parents see only their own children."
+        "title": "Access by role",
+        "body": "Access exists only when a rule grants it. Teachers see their classes, and parents see only their own children."
       },
-      "audit": {
-        "title": "A record of changes",
-        "body": "Sensitive actions such as logins, role changes, late attendance edits, fee reversals and exports are logged with who, when and why."
+      "encrypted": {
+        "title": "Encrypted",
+        "body": "Data is encrypted in transit and at rest."
       },
       "backups": {
         "title": "Backups",
-        "body": "Backups are encrypted, kept away from the main platform, and restores are practised."
+        "body": "Encrypted backups are kept away from the main platform, and restores are practised."
       },
-      "children": {
-        "title": "Children's data",
-        "body": "Only what a feature needs is collected, and student names and contact details stay out of technical logs."
+      "audit": {
+        "title": "Audit trail",
+        "body": "Logins, role changes, late attendance edits, fee reversals and exports are logged with who, when and why."
       },
-      "ownership": {
-        "title": "Who owns the data",
-        "body": "The school controls its data and we process it on the school's behalf. A school can export it and ask for it to be deleted."
+      "accounts": {
+        "title": "Account protection",
+        "body": "Two-step sign-in for school admins, limits on login attempts, and access that ends the moment staff leave."
       }
     },
     "report": {
-      "title": "Report a vulnerability",
-      "body": "If you think you have found a security problem, please email us privately with enough detail to reproduce it."
+      "title": "Report a security problem",
+      "body": "If you think you have found a vulnerability, email us privately with enough detail to reproduce it. We will reply and keep you informed."
     }
   },
   "About": {
-    "title": "Named after the first thing that happens every school day.",
-    "lead": "Hazri is the Urdu word for attendance.",
-    "meaning": "Hazri: attendance, being present.",
-    "ideas": {
-      "start": {
-        "title": "Why we start with attendance",
-        "body": "It is the task every teacher does every day. If it is not faster than paper, nothing built on top of it matters."
-      },
-      "simple": {
-        "title": "Why we keep it simple",
-        "body": "A school day leaves little spare time, so each task should take a few taps and read clearly in either language."
+    "eyebrow": "About",
+    "title": "{name} means <soft>attendance</soft>",
+    "lead": "{name} is named after the first thing that happens every school day. We started with the register and built the rest of the school around it.",
+    "demo": "Book a demo",
+    "name": {
+      "say": "hāzri",
+      "kind": "Urdu · noun",
+      "meaning": "Attendance; being present.",
+      "chip": "Present",
+      "chipDetail": "Marked at 7:52 am"
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "Why we <soft>start with attendance</soft>",
+      "p1": "Every school day starts the same way: a teacher calls the names, ticks a register, and someone adds it up later. It is the one task every teacher does every day.",
+      "p2": "If that task is faster than paper, everything else can build on it. Fees, exams, timetables and notices all use the same list of students, so they belong in the same place.",
+      "p3": "{name} is made in Lahore for schools in Pakistan: in Urdu and English, on ordinary phones."
+    },
+    "principles": {
+      "eyebrow": "What we believe",
+      "title": "How we <soft>make decisions</soft>",
+      "items": {
+        "day": {
+          "title": "Built around the school day",
+          "body": "Each screen follows a real task, in the order it happens."
+        },
+        "languages": {
+          "title": "Urdu and English, equally",
+          "body": "Every screen works in both, right to left and left to right."
+        },
+        "separate": {
+          "title": "Each school's data is its own",
+          "body": "Kept separate in the database, never shared between schools."
+        },
+        "history": {
+          "title": "History is never rewritten",
+          "body": "Corrections are new entries, so records always add up."
+        },
+        "phones": {
+          "title": "Ordinary phones",
+          "body": "If it does not work on a parent's phone, it is not finished."
+        },
+        "plain": {
+          "title": "Plain words",
+          "body": "No jargon. A screen should explain itself."
+        }
       }
     },
-    "word": "حاضری"
+    "team": {
+      "title": "The team"
+    }
   },
   "Pricing": {
-    "title": "Pricing for your school.",
-    "lead": "Agreed with each school, based on its size and needs.",
-    "onRequest": "On request",
+    "eyebrow": "Pricing",
+    "title": "Simple pricing, <soft>by school size</soft>",
+    "lead": "Every plan includes the parent app, Urdu and English, and help getting started.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save": "2 months free",
+    "perMonth": "/ month",
+    "perYear": "/ year",
+    "custom": "Let's talk",
+    "popular": "Most popular",
+    "cta": "Book a demo",
+    "period": "Billing period",
+    "compareEyebrow": "Compare plans",
+    "compareTitle": "What each plan <soft>includes</soft>",
+    "compareTitlePlain": "What each plan includes",
+    "feature": "Feature",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "features": {
+      "attendance": "Attendance",
+      "fees": "Fees and receipts",
+      "parentApp": "Parent app",
+      "exams": "Exams and report cards",
+      "timetable": "Timetable",
+      "branches": "More than one campus",
+      "onboarding": "Staff training on site"
+    },
     "plans": {
+      "starter": {
+        "name": "Starter",
+        "body": "For schools up to 300 students.",
+        "points": {
+          "p1": "Attendance for students and staff",
+          "p2": "Fees, challans and receipts",
+          "p3": "Parent app",
+          "p4": "Urdu and English"
+        }
+      },
       "school": {
-        "name": "Your school",
-        "body": "Write to us for a quote."
+        "name": "School",
+        "body": "For schools up to 1,000 students.",
+        "points": {
+          "p1": "Everything in Starter",
+          "p2": "Exams and report cards",
+          "p3": "Timetable",
+          "p4": "Help importing your records"
+        }
+      },
+      "campus": {
+        "name": "Campus",
+        "body": "For larger schools and more than one campus.",
+        "points": {
+          "p1": "Everything in School",
+          "p2": "More than one campus",
+          "p3": "Staff training on site",
+          "p4": "A named contact"
+        }
+      }
+    },
+    "faqTitle": "Pricing questions",
+    "faqLead": "Short answers. For anything else, write to us.",
+    "faq": {
+      "q1": {
+        "q": "Is there a setup fee?",
+        "a": "No. The price covers setup and help importing your records."
+      },
+      "q2": {
+        "q": "How do we pay?",
+        "a": "By bank transfer, monthly or yearly."
+      },
+      "q3": {
+        "q": "Can we change plans later?",
+        "a": "Yes. Move up or down as your school grows."
+      },
+      "q4": {
+        "q": "What happens to our data if we leave?",
+        "a": "You can export it, and we delete it on request."
       }
     }
   },
@@ -587,13 +699,14 @@
       "availability": "Availability and support",
       "ending": "Ending the agreement",
       "law": "Governing law"
-    }
+    },
+    "eyebrow": "Legal"
   },
   "NotFound": {
     "title": "This page is marked absent.",
     "body": "The address may be wrong, or the page may have moved.",
     "home": "Go to the home page",
-    "features": "See what it does",
+    "features": "See all features",
     "contact": "Contact us"
   },
   "Errors": {
@@ -601,5 +714,997 @@
     "body": "We could not show this page. Please try again.",
     "retry": "Try again",
     "home": "Go to the home page"
+  },
+  "Product": {
+    "money": "Rs {amount}",
+    "lakh": "Rs {amount} lakh",
+    "percent": "{value}%",
+    "school": "Roshan Grammar School",
+    "className": "Class {name}",
+    "people": {
+      "ayesha": "Ayesha Malik",
+      "ayaan": "Ayaan Qureshi",
+      "mahnoor": "Mahnoor Iqbal",
+      "hassan": "Hassan Raza",
+      "fatima": "Fatima Noor",
+      "zara": "Zara Ahmed",
+      "imran": "Imran Shah",
+      "sana": "Sana Javed",
+      "bilal": "Bilal Ahmad"
+    },
+    "dashboard": {
+      "label": "Principal dashboard",
+      "nav": {
+        "dashboard": "Dashboard",
+        "students": "Students",
+        "attendance": "Attendance",
+        "fees": "Fees",
+        "exams": "Exams",
+        "notices": "Notices",
+        "timetable": "Timetable",
+        "settings": "Settings"
+      },
+      "greeting": "Good morning, Ayesha",
+      "date": "Thursday, 14 May",
+      "search": "Search students",
+      "role": "Principal",
+      "stats": {
+        "attendance": "Today's attendance",
+        "collected": "Fees collected this month",
+        "pending": "Pending dues",
+        "staff": "Staff present"
+      },
+      "staffValue": "{present} of {total}",
+      "attendanceNote": "+1.3% on last week",
+      "collectedNote": "72% of this month's fees",
+      "pendingNote": "38 students",
+      "staffNote": "2 on leave",
+      "chartTitle": "Attendance by class",
+      "chartRange": "Today",
+      "paymentsTitle": "Recent payments",
+      "noticesTitle": "Notices",
+      "viewAll": "View all"
+    },
+    "payments": {
+      "cash": "Cash",
+      "bank": "Bank deposit"
+    },
+    "notices": {
+      "n1": {
+        "title": "Parent-teacher meeting on Saturday",
+        "meta": "All classes · 9:00 am"
+      },
+      "n2": {
+        "title": "Summer uniform from 1 May",
+        "meta": "Whole school"
+      },
+      "n3": {
+        "title": "Grade 9 science practical moved to Monday",
+        "meta": "Grade 9 Blue"
+      },
+      "n4": {
+        "title": "School closed on 1 May for Labour Day",
+        "meta": "Whole school"
+      },
+      "sent": "Sent to {count} classes",
+      "read": "Read by {count} parents"
+    },
+    "receipt": {
+      "label": "Fee receipt",
+      "title": "Fee receipt",
+      "number": "Receipt no.",
+      "numberValue": "RGS-2026-04812",
+      "student": "Student",
+      "class": "Class",
+      "month": "Month",
+      "monthValue": "May 2026",
+      "lines": {
+        "tuition": "Tuition fee",
+        "computer": "Computer lab",
+        "sibling": "Sibling discount (10%)"
+      },
+      "total": "Total paid",
+      "method": "Paid in cash",
+      "receivedBy": "Received by Imran Shah, accounts",
+      "paid": "Paid",
+      "date": "7 May 2026"
+    },
+    "parent": {
+      "label": "Parent app",
+      "hello": "Assalam-o-Alaikum",
+      "classRoll": "Class 5-A · Roll 12",
+      "today": "Today",
+      "present": "Present",
+      "presentAt": "Marked at 7:52 am",
+      "month": "This month",
+      "monthDays": "{present} of {total} days",
+      "dues": "Fee due",
+      "dueDate": "Due by 10 May",
+      "payAtSchool": "Pay at the school office",
+      "receipts": "Receipts",
+      "receiptLine": "{month} · paid",
+      "months": {
+        "apr": "April 2026",
+        "mar": "March 2026"
+      },
+      "notices": "Notices",
+      "tabs": {
+        "home": "Home",
+        "attendance": "Attendance",
+        "fees": "Fees",
+        "results": "Results"
+      }
+    },
+    "exam": {
+      "label": "Exam result",
+      "title": "Mid-term result",
+      "term": "Mid-term exams 2026",
+      "subjects": {
+        "english": "English",
+        "urdu": "Urdu",
+        "maths": "Mathematics",
+        "science": "Science",
+        "islamiyat": "Islamiyat",
+        "social": "Social Studies"
+      },
+      "subject": "Subject",
+      "marks": "Marks",
+      "total": "Total",
+      "percentage": "Percentage",
+      "grade": "Grade",
+      "position": "Position",
+      "positionValue": "3rd of 38",
+      "outOf": "{marks}/{max}"
+    },
+    "timetable": {
+      "label": "Weekly timetable",
+      "title": "Class 5-A timetable",
+      "week": "This week",
+      "period": "Period",
+      "now": "Now",
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri"
+      },
+      "subjects": {
+        "english": "English",
+        "urdu": "Urdu",
+        "maths": "Maths",
+        "science": "Science",
+        "islamiyat": "Islamiyat",
+        "social": "Social St.",
+        "computer": "Computer",
+        "art": "Art",
+        "games": "Games"
+      }
+    },
+    "chips": {
+      "marked": "Class 5-A marked",
+      "markedDetail": "32 of 34 present",
+      "fee": "Fee received: Rs 4,500",
+      "feeDetail": "Ayaan Qureshi · Class 7-A",
+      "notice": "Notice sent to 6 classes",
+      "noticeDetail": "Parent-teacher meeting"
+    },
+    "directory": {
+      "studentsTitle": "Students",
+      "studentsCount": "412 students",
+      "staffTitle": "Staff",
+      "staffCount": "43 staff",
+      "guardian": "Guardian: {name}",
+      "guardians": {
+        "g1": "Ahmed Saleem",
+        "g2": "Tariq Qureshi",
+        "g3": "Nadia Iqbal",
+        "g4": "Kamran Raza"
+      },
+      "roles": {
+        "principal": "Principal",
+        "accounts": "Accounts",
+        "teacher": "Teacher"
+      },
+      "dayTitle": "{name}'s day",
+      "dayDate": "Thursday, 14 May",
+      "now": "Now"
+    },
+    "composer": {
+      "title": "New notice",
+      "to": "Send to",
+      "audiences": {
+        "school": "Whole school",
+        "class": "Class 5-A",
+        "section": "One section"
+      },
+      "subject": "Parent-teacher meeting",
+      "body": "Meetings are on Saturday from 9 am. Please bring the report card.",
+      "reach": "38 families will get this",
+      "send": "Send"
+    }
+  },
+  "Styleguide": {
+    "title": "Style guide",
+    "lead": "Tokens, components and product screens used across the site.",
+    "colours": "Colours",
+    "type": "Type",
+    "buttons": "Buttons",
+    "badges": "Badges",
+    "cards": "Cards",
+    "screens": "Product screens",
+    "heroSample": "Run your whole school <hl>from one screen</hl>",
+    "titleSample": "The daily problems <soft>every school office knows</soft>",
+    "body": "Attendance, fees, exams and parent updates in one system, in English and Urdu.",
+    "primary": "Book a demo",
+    "secondary": "See how it works",
+    "badge": "School management for Pakistan",
+    "cardTitle": "Registers that take half the period",
+    "cardText": "Paper roll calls eat into teaching time every single day.",
+    "cardBlueTitle": "Fee records nobody can trust",
+    "dashboard": "Principal dashboard",
+    "register": "Teacher register",
+    "ledger": "Fee ledger and receipt",
+    "parent": "Parent app",
+    "exam": "Exam result",
+    "timetable": "Timetable",
+    "notices": "Notices"
+  },
+  "Feature": {
+    "common": {
+      "demo": "Book a demo",
+      "all": "All features",
+      "detailsEyebrow": "Details",
+      "faqTitle": "Questions about {feature}",
+      "faqLead": "Short answers. For anything else, write to us.",
+      "related": "Related features"
+    },
+    "attendance": {
+      "hero": {
+        "title": "Attendance in <soft>under a minute</soft>",
+        "lead": "Everyone starts present. Teachers tap the few who are absent, late or on leave, and save. Parents know the same morning.",
+        "chip": "Class 5-A saved",
+        "chipDetail": "32 of 34 present"
+      },
+      "rows": {
+        "r1": {
+          "title": "Tap only the exceptions",
+          "body": "The register opens with every student marked present. A teacher taps the two or three who are not, then saves. Parents of absent students get a notice straight away.",
+          "chip": "Absence sent to parents",
+          "chipDetail": "Hamza Neelofar · 8:04 am"
+        },
+        "r2": {
+          "title": "The whole school by 8:30",
+          "body": "Each class reaches the principal's dashboard as soon as it is saved. See today's percentage, which classes are still open, and how this week compares with the last.",
+          "chip": "94.2% present today",
+          "chipDetail": "+1.3% on last week"
+        },
+        "r3": {
+          "title": "Parents see it the same day",
+          "body": "Parents open the app and see whether their child was marked present, late or absent, and when. No phone calls to the office to check.",
+          "chip": "Present today",
+          "chipDetail": "Marked at 7:52 am"
+        }
+      },
+      "capsTitle": "Everything the register <soft>needs to handle</soft>",
+      "caps": {
+        "exceptions": {
+          "title": "Exceptions only",
+          "body": "Everyone starts present, so a class of 40 takes a few taps."
+        },
+        "late": {
+          "title": "Late arrivals",
+          "body": "Mark a student late with the time they came in."
+        },
+        "leave": {
+          "title": "Leave",
+          "body": "Record approved leave so it is not counted as an absence."
+        },
+        "editWindow": {
+          "title": "Edit window",
+          "body": "Teachers can fix a mistake the same day. After that, changes go through the office."
+        },
+        "audit": {
+          "title": "Audit trail",
+          "body": "Every change after saving records who made it, when and why."
+        },
+        "reports": {
+          "title": "Daily and monthly summaries",
+          "body": "Percentages by class, student and month, ready to print."
+        }
+      },
+      "faq": {
+        "q1": {
+          "q": "What if a teacher marks someone by mistake?",
+          "a": "They can change it the same day. Later changes go through the office, and {name} keeps a record of who changed what."
+        },
+        "q2": {
+          "q": "Can teachers use their own phone?",
+          "a": "Yes. The register works on any smartphone, tablet or computer."
+        },
+        "q3": {
+          "q": "Is staff attendance included?",
+          "a": "Yes. Staff are marked the same way, and the principal sees both on the dashboard."
+        },
+        "q4": {
+          "q": "How do parents find out about an absence?",
+          "a": "As soon as the class is saved, parents of absent students get a notice in the parent app."
+        }
+      }
+    },
+    "fees": {
+      "hero": {
+        "title": "Fees that <soft>add up</soft>",
+        "lead": "Fee heads, challans, payments and receipts in one ledger. Mistakes are corrected with a new line, so the history always balances.",
+        "chip": "Ledger balanced",
+        "chipDetail": "Correction kept on record"
+      },
+      "rows": {
+        "r1": {
+          "title": "Set fee heads and discounts once",
+          "body": "Tuition, transport, lab and exam fees, each with its own amount. Sibling discounts apply on their own, and monthly challans are issued for the whole school in one go.",
+          "chip": "Challans issued",
+          "chipDetail": "412 students · May 2026"
+        },
+        "r2": {
+          "title": "Corrections are new lines",
+          "body": "A payment entered wrongly is never edited or deleted. It is reversed on a new line and the right amount is entered, so anyone checking later sees exactly what happened.",
+          "chip": "Reversal recorded",
+          "chipDetail": "Rs 3,500 · by Imran Shah"
+        },
+        "r3": {
+          "title": "Dues and defaulters at a glance",
+          "body": "See what was collected today and this month, what is still pending, and which students are behind, class by class.",
+          "chip": "Rs 3.1 lakh pending",
+          "chipDetail": "38 students in 9 classes"
+        }
+      },
+      "capsTitle": "From challan <soft>to receipt</soft>",
+      "caps": {
+        "heads": {
+          "title": "Fee heads",
+          "body": "Tuition, transport, lab, exam and any other head your school charges."
+        },
+        "plans": {
+          "title": "Fee plans",
+          "body": "Monthly, quarterly or yearly, by class or by student."
+        },
+        "siblings": {
+          "title": "Sibling discounts",
+          "body": "Discounts for siblings apply without anyone working them out."
+        },
+        "challans": {
+          "title": "Monthly challans",
+          "body": "Print challans for every class in one batch."
+        },
+        "receipts": {
+          "title": "Receipts",
+          "body": "Every payment gets a numbered receipt, printed or sent to the parent."
+        },
+        "defaulters": {
+          "title": "Defaulter lists",
+          "body": "Who is behind, by how much and for how long."
+        }
+      },
+      "faq": {
+        "q1": {
+          "q": "Can we keep our current fee structure?",
+          "a": "Yes. You set your own heads, amounts and discounts. {name} works with the structure you already use."
+        },
+        "q2": {
+          "q": "What happens when a payment is entered wrongly?",
+          "a": "It is reversed on a new line and the right amount is entered. Nothing is edited or deleted, so the ledger always shows the full history."
+        },
+        "q3": {
+          "q": "Can parents see their dues?",
+          "a": "Yes. Parents see what is due, what has been paid and every receipt in the parent app."
+        },
+        "q4": {
+          "q": "Can we record cash and bank transfers?",
+          "a": "Yes. Each payment records how it was paid: cash, bank transfer or cheque."
+        }
+      }
+    },
+    "exams": {
+      "hero": {
+        "title": "Results without <soft>the calculator</soft>",
+        "lead": "Enter marks by subject. Totals, grades, positions and report cards are worked out for you.",
+        "chip": "Position calculated",
+        "chipDetail": "Zara Ahmed · 3rd of 38"
+      },
+      "rows": {
+        "r1": {
+          "title": "Marks by subject, by teacher",
+          "body": "Each teacher enters marks for their own subject. The class teacher sees who has finished and who has not.",
+          "chip": "Marks saved",
+          "chipDetail": "Mathematics · Class 5-A"
+        },
+        "r2": {
+          "title": "Report cards ready to print",
+          "body": "Grades follow your school's own rules. Totals, percentages and positions are calculated, and report cards for the whole class print in one go.",
+          "chip": "Report cards ready",
+          "chipDetail": "Class 5-A · 38 students"
+        },
+        "r3": {
+          "title": "Results on the parent's phone",
+          "body": "When the school publishes results, parents see the report card in the app, in Urdu or English.",
+          "chip": "Result published",
+          "chipDetail": "Mid-term exams 2026"
+        }
+      },
+      "capsTitle": "Exams, <soft>start to finish</soft>",
+      "caps": {
+        "schedule": {
+          "title": "Exam schedules",
+          "body": "Dates, subjects and total marks for each exam."
+        },
+        "marks": {
+          "title": "Marks entry",
+          "body": "By subject, with a check for marks above the total."
+        },
+        "grading": {
+          "title": "Grading rules",
+          "body": "Your own grade bands and pass marks."
+        },
+        "positions": {
+          "title": "Positions",
+          "body": "Class positions worked out from the totals."
+        },
+        "reportCards": {
+          "title": "Report cards",
+          "body": "Printable report cards for the whole class."
+        },
+        "parents": {
+          "title": "Results for parents",
+          "body": "Published to the parent app when you choose."
+        }
+      },
+      "faq": {
+        "q1": {
+          "q": "Can we use our own grading system?",
+          "a": "Yes. Set your own grade bands, pass marks and subjects for each class."
+        },
+        "q2": {
+          "q": "Who enters marks?",
+          "a": "Teachers enter marks for the subjects they teach. The principal sees which subjects are complete before results are published."
+        },
+        "q3": {
+          "q": "When do parents see results?",
+          "a": "Only after the school publishes them. Until then they stay inside {name}."
+        },
+        "q4": {
+          "q": "Can we print report cards?",
+          "a": "Yes. Report cards for a whole class print in one go, ready to sign."
+        }
+      }
+    },
+    "students": {
+      "hero": {
+        "title": "Every student, <soft>guardian and teacher</soft>",
+        "lead": "Admissions, guardians, sections and staff in one place, and each person sees only what their role allows.",
+        "chip": "412 students",
+        "chipDetail": "14 sections"
+      },
+      "rows": {
+        "r1": {
+          "title": "Admissions with guardians",
+          "body": "Add a student with their class, section and admission number, and link one or more guardians. Siblings are linked to the same family.",
+          "chip": "Admission saved",
+          "chipDetail": "Zara Ahmed · Class 5-A"
+        },
+        "r2": {
+          "title": "Staff, roles and permissions",
+          "body": "Add teachers and office staff and give each a role. Teachers see their classes, accounts staff see fees, and the principal sees everything.",
+          "chip": "Role assigned",
+          "chipDetail": "Sana Javed · Teacher"
+        },
+        "r3": {
+          "title": "Bring your Excel sheet",
+          "body": "Start with the lists you already have. Import students and guardians from Excel, check them, and you are ready.",
+          "chip": "412 students imported",
+          "chipDetail": "From Excel, in one go"
+        }
+      },
+      "capsTitle": "The people <soft>your school runs on</soft>",
+      "caps": {
+        "admissions": {
+          "title": "Admissions",
+          "body": "Admission number, date and class in one record."
+        },
+        "guardians": {
+          "title": "Guardians",
+          "body": "Father, mother or guardian, with contact details and siblings linked."
+        },
+        "sections": {
+          "title": "Classes and sections",
+          "body": "Set up classes and sections the way your school runs."
+        },
+        "promotions": {
+          "title": "Promotions",
+          "body": "Move a whole class up at the end of the year."
+        },
+        "roles": {
+          "title": "Roles and permissions",
+          "body": "Each person sees only what their role needs."
+        },
+        "import": {
+          "title": "Excel import",
+          "body": "Bring students, guardians and staff in from a spreadsheet."
+        }
+      },
+      "faq": {
+        "q1": {
+          "q": "Can we import our existing records?",
+          "a": "Yes. Students, guardians and staff can be imported from Excel, and we help you check the sheet first."
+        },
+        "q2": {
+          "q": "Can a teacher see every student?",
+          "a": "No. Teachers see the classes and sections assigned to them."
+        },
+        "q3": {
+          "q": "How are siblings handled?",
+          "a": "Siblings are linked through their guardian, so discounts and notices reach the family once."
+        },
+        "q4": {
+          "q": "What happens at the end of the year?",
+          "a": "Promote a class in one step. Students who stay back can be moved separately."
+        }
+      }
+    },
+    "timetable": {
+      "hero": {
+        "title": "A timetable <soft>without clashes</soft>",
+        "lead": "Periods, subjects and teachers in one grid, with clashes caught before they reach the classroom.",
+        "chip": "No clashes this week",
+        "chipDetail": "Class 5-A · 30 periods"
+      },
+      "rows": {
+        "r1": {
+          "title": "Clashes caught before they happen",
+          "body": "Assign a teacher to a period and the timetable checks every other class at that time. If they are already teaching, you see it straight away.",
+          "chip": "Clash prevented",
+          "chipDetail": "Bilal Ahmad is in 8-A at 9:20"
+        },
+        "r2": {
+          "title": "A teacher's day on one screen",
+          "body": "Each teacher sees today's periods in order on their own phone, with the current one highlighted.",
+          "chip": "Next period",
+          "chipDetail": "Mathematics · Class 7-A"
+        },
+        "r3": {
+          "title": "On the parent's phone too",
+          "body": "Students and parents see the class timetable in the app, so nobody needs a photo of the notice board.",
+          "chip": "Timetable shared",
+          "chipDetail": "Class 5-A · Monday to Friday"
+        }
+      },
+      "capsTitle": "Every period <soft>in its place</soft>",
+      "caps": {
+        "periods": {
+          "title": "Periods and breaks",
+          "body": "Your own period times, breaks and school days."
+        },
+        "teachers": {
+          "title": "Teacher assignments",
+          "body": "Who teaches what, in which class."
+        },
+        "clashes": {
+          "title": "Clash checks",
+          "body": "A teacher cannot be in two classes at once."
+        },
+        "teacherDay": {
+          "title": "Teacher's day",
+          "body": "Today's periods for each teacher, in order."
+        },
+        "classView": {
+          "title": "Class view",
+          "body": "The full week for any class or section."
+        },
+        "phones": {
+          "title": "On phones",
+          "body": "Parents and students see the timetable in the app."
+        }
+      },
+      "faq": {
+        "q1": {
+          "q": "Can periods differ by day?",
+          "a": "Yes. Set different period times for different days, such as a shorter Friday."
+        },
+        "q2": {
+          "q": "What happens when a teacher is double-booked?",
+          "a": "{name} shows the clash when you assign the period, so it never reaches the timetable."
+        },
+        "q3": {
+          "q": "Can teachers see their own timetable?",
+          "a": "Yes. Each teacher sees their day and week on their own phone."
+        },
+        "q4": {
+          "q": "Do parents see the timetable?",
+          "a": "Yes. Parents and students see their class timetable in the app."
+        }
+      }
+    },
+    "notices": {
+      "hero": {
+        "title": "Notices that <soft>reach every parent</soft>",
+        "lead": "Write once and send to the whole school, a class or a section. Parents read it in the app, and you see who has read it.",
+        "chip": "Notice sent to 6 classes",
+        "chipDetail": "Parent-teacher meeting"
+      },
+      "rows": {
+        "r1": {
+          "title": "Choose who gets it",
+          "body": "Send to the whole school, one class or one section. Teachers can send to the classes they teach.",
+          "chip": "Sent to Class 5-A",
+          "chipDetail": "38 families"
+        },
+        "r2": {
+          "title": "See who has read it",
+          "body": "Each notice shows how many parents have opened it, so you know whether it has reached everyone.",
+          "chip": "Read by 212 parents",
+          "chipDetail": "School closed on 1 May"
+        },
+        "r3": {
+          "title": "In Urdu or English, on any phone",
+          "body": "Parents read notices in the language they choose, on the phone they already have.",
+          "chip": "Shown in Urdu",
+          "chipDetail": "The parent's choice"
+        }
+      },
+      "capsTitle": "Say it once, <soft>reach everyone</soft>",
+      "caps": {
+        "audience": {
+          "title": "School, class or section",
+          "body": "Pick exactly who should get each notice."
+        },
+        "readCount": {
+          "title": "Read counts",
+          "body": "See how many parents opened each notice."
+        },
+        "urdu": {
+          "title": "Urdu and English",
+          "body": "Parents read in the language they choose."
+        },
+        "anyPhone": {
+          "title": "Any Android phone",
+          "body": "No special phone needed."
+        },
+        "history": {
+          "title": "Notice history",
+          "body": "Every notice sent, with its date and audience."
+        },
+        "teachers": {
+          "title": "Teachers send too",
+          "body": "Teachers send to the classes they teach."
+        }
+      },
+      "faq": {
+        "q1": {
+          "q": "Do parents need to install anything?",
+          "a": "Parents use the {name} parent app on their Android phone."
+        },
+        "q2": {
+          "q": "Can teachers send notices?",
+          "a": "Yes, to the classes they teach. School-wide notices come from the principal or the office."
+        },
+        "q3": {
+          "q": "How do we know a notice was read?",
+          "a": "Each notice shows how many parents have opened it."
+        },
+        "q4": {
+          "q": "Can we write in Urdu?",
+          "a": "Yes. Write in Urdu or English, and parents read it as written."
+        }
+      }
+    },
+    "parentApp": {
+      "hero": {
+        "title": "The school day <soft>on a parent's phone</soft>",
+        "lead": "Attendance, dues and receipts, results and notices for each child, in Urdu or English, on any Android phone.",
+        "chip": "Present today",
+        "chipDetail": "Marked at 7:52 am"
+      },
+      "rows": {
+        "r1": {
+          "title": "Dues and every receipt",
+          "body": "Parents see what is due, what has been paid and the receipt for each payment, without a trip to the office.",
+          "chip": "Fee paid",
+          "chipDetail": "Rs 8,190 · May 2026"
+        },
+        "r2": {
+          "title": "Results when the school publishes them",
+          "body": "Report cards appear in the app with marks, grades and position as soon as the school publishes them.",
+          "chip": "Report card ready",
+          "chipDetail": "Zara Ahmed · Mid-term 2026"
+        },
+        "r3": {
+          "title": "Every notice in one place",
+          "body": "Closures, meetings and reminders arrive as notices and stay in the app to read again later.",
+          "chip": "New notice",
+          "chipDetail": "Parent-teacher meeting"
+        }
+      },
+      "capsTitle": "What parents <soft>see in the app</soft>",
+      "caps": {
+        "attendance": {
+          "title": "Daily attendance",
+          "body": "Present, late or absent, the same morning."
+        },
+        "dues": {
+          "title": "Dues and receipts",
+          "body": "What is due and every payment received."
+        },
+        "results": {
+          "title": "Results",
+          "body": "Report cards with marks, grades and position."
+        },
+        "notices": {
+          "title": "Notices",
+          "body": "Every notice from the school and the class teacher."
+        },
+        "urdu": {
+          "title": "Urdu or English",
+          "body": "Each parent picks their language."
+        },
+        "android": {
+          "title": "Any Android phone",
+          "body": "Works on the phones parents already have."
+        }
+      },
+      "faq": {
+        "q1": {
+          "q": "Which phones does it work on?",
+          "a": "Any Android phone. Parents can also open it in a browser."
+        },
+        "q2": {
+          "q": "Can one parent follow more than one child?",
+          "a": "Yes. Parents with more than one child at the school switch between them in the app."
+        },
+        "q3": {
+          "q": "Can parents see other students?",
+          "a": "No. A parent sees only the children linked to them."
+        },
+        "q4": {
+          "q": "Is the app in Urdu?",
+          "a": "Yes. Each parent chooses Urdu or English and can switch at any time."
+        }
+      }
+    }
+  },
+  "FeaturesPage": {
+    "eyebrow": "Features",
+    "title": "Everything your school runs on, <soft>in one place</soft>",
+    "lead": "Attendance, fees, exams, students, timetable, notices and the parent app. Each part works on its own, and they all share the same records.",
+    "demo": "Book a demo",
+    "modulesEyebrow": "Modules",
+    "modulesTitle": "Seven parts, <soft>one school record</soft>",
+    "more": "Learn more"
+  },
+  "Role": {
+    "common": {
+      "demo": "Book a demo",
+      "features": "See all features",
+      "dayEyebrow": "A school day",
+      "modulesEyebrow": "What you use most",
+      "faqTitle": "Questions"
+    },
+    "owners": {
+      "hero": {
+        "eyebrow": "For owners and principals",
+        "title": "Know your school <soft>before the first period ends</soft>",
+        "lead": "Attendance, collections and dues for every class on one screen, every morning, without asking anyone for a register.",
+        "chip": "Rs 18.4 lakh collected",
+        "chipDetail": "72% of this month's fees"
+      },
+      "dayTitle": "The principal's <soft>morning, sorted</soft>",
+      "day": {
+        "t1": {
+          "time": "7:45 am",
+          "title": "Classes start marking",
+          "body": "Teachers open the register on their phones. Everyone starts present."
+        },
+        "t2": {
+          "time": "8:30 am",
+          "title": "The school at a glance",
+          "body": "Today's attendance by class on the dashboard, with the classes still open."
+        },
+        "t3": {
+          "time": "10:00 am",
+          "title": "Collections so far",
+          "body": "Payments received today, cash and bank, each with its receipt."
+        },
+        "t4": {
+          "time": "12:30 pm",
+          "title": "One notice, every parent",
+          "body": "A notice about Saturday's meeting goes to six classes and shows who has read it."
+        },
+        "t5": {
+          "time": "3:00 pm",
+          "title": "Dues before you leave",
+          "body": "Which classes are behind on fees, and by how much."
+        }
+      },
+      "modulesTitle": "The three screens <soft>owners open most</soft>",
+      "faqLead": "What owners and principals ask before they start.",
+      "faq": {
+        "q1": {
+          "q": "Who can see the fee figures?",
+          "a": "Only the roles you allow. Teachers do not see fees unless you give them access."
+        },
+        "q2": {
+          "q": "Can I check who changed a record?",
+          "a": "Yes. Changes to attendance and fees record who made them, when and why."
+        },
+        "q3": {
+          "q": "How do we get started?",
+          "a": "Start with attendance in the first week, then add fees and the rest when your staff are ready."
+        },
+        "q4": {
+          "q": "Is our data kept apart from other schools?",
+          "a": "Yes. Each school's data is kept separate in the database itself, not only in the app."
+        }
+      }
+    },
+    "teachers": {
+      "hero": {
+        "eyebrow": "For teachers",
+        "title": "A register that <soft>takes a minute</soft>",
+        "lead": "Mark your class, enter marks and send a note to parents from your own phone, between periods.",
+        "chip": "Class 5-A saved",
+        "chipDetail": "32 of 34 present"
+      },
+      "dayTitle": "A teacher's day, <soft>with less paperwork</soft>",
+      "day": {
+        "t1": {
+          "time": "7:50 am",
+          "title": "Register in a minute",
+          "body": "Everyone starts present. Tap the two who are absent and save."
+        },
+        "t2": {
+          "time": "8:00 am",
+          "title": "Today's periods",
+          "body": "Your timetable for the day, with the current period highlighted."
+        },
+        "t3": {
+          "time": "11:10 am",
+          "title": "Marks for the test",
+          "body": "Enter marks for your subject. Totals and grades follow."
+        },
+        "t4": {
+          "time": "1:00 pm",
+          "title": "A note to parents",
+          "body": "Send your class a reminder about tomorrow's project."
+        },
+        "t5": {
+          "time": "1:30 pm",
+          "title": "Nothing to carry home",
+          "body": "No registers to total and no marks sheets to copy out."
+        }
+      },
+      "modulesTitle": "Built around <soft>the classroom</soft>",
+      "faqLead": "What teachers ask before they start.",
+      "faq": {
+        "q1": {
+          "q": "Do I need a computer?",
+          "a": "No. Everything a teacher does works on a phone."
+        },
+        "q2": {
+          "q": "What if I mark someone by mistake?",
+          "a": "Change it the same day. After that, ask the office to correct it."
+        },
+        "q3": {
+          "q": "Can I see other teachers' classes?",
+          "a": "No. You see the classes and subjects assigned to you."
+        },
+        "q4": {
+          "q": "Is it in Urdu?",
+          "a": "Yes. Each teacher can use {name} in Urdu or English."
+        }
+      }
+    },
+    "adminStaff": {
+      "hero": {
+        "eyebrow": "For the office and accounts",
+        "title": "Fees that <soft>add up at the end of the day</soft>",
+        "lead": "Challans, payments and receipts in one ledger, student records in one place, and notices that reach every parent.",
+        "chip": "Receipt printed",
+        "chipDetail": "RGS-2026-04812"
+      },
+      "dayTitle": "The office, <soft>without the registers</soft>",
+      "day": {
+        "t1": {
+          "time": "8:00 am",
+          "title": "Admissions",
+          "body": "Add a new student and link the guardian in a few minutes."
+        },
+        "t2": {
+          "time": "9:00 am",
+          "title": "Payments at the counter",
+          "body": "Take a payment, print the receipt, and the ledger updates."
+        },
+        "t3": {
+          "time": "11:00 am",
+          "title": "A correction",
+          "body": "A payment was typed wrongly. Reverse it on a new line and enter the right amount."
+        },
+        "t4": {
+          "time": "1:00 pm",
+          "title": "The dues list",
+          "body": "Print the list of students behind on fees for each class."
+        },
+        "t5": {
+          "time": "2:30 pm",
+          "title": "Closing the day",
+          "body": "Today's collections match the receipts, line by line."
+        }
+      },
+      "modulesTitle": "The office's <soft>daily tools</soft>",
+      "faqLead": "What office and accounts staff ask before they start.",
+      "faq": {
+        "q1": {
+          "q": "Can we print receipts?",
+          "a": "Yes. Every payment gets a numbered receipt you can print or send to the parent."
+        },
+        "q2": {
+          "q": "Can we delete a wrong payment?",
+          "a": "No, on purpose. A wrong payment is reversed on a new line, so the history always adds up."
+        },
+        "q3": {
+          "q": "Can we import our student lists?",
+          "a": "Yes. Students and guardians can be imported from Excel."
+        },
+        "q4": {
+          "q": "Who can see the accounts?",
+          "a": "Only the roles the principal allows."
+        }
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Book a demo <soft>of your school day</soft>",
+    "lead": "Tell us about your school and we will show you attendance, fees and the parent app with your own classes in mind.",
+    "emailLabel": "Email",
+    "cityLabel": "Based in",
+    "city": "Lahore, Pakistan",
+    "replyLabel": "Reply time",
+    "reply": "Within one working day",
+    "formTitle": "Tell us about your school",
+    "formLead": "We use these details only to reply to you.",
+    "form": {
+      "fields": {
+        "name": "Your name",
+        "school": "School name",
+        "role": "Your role",
+        "city": "City",
+        "email": "Email",
+        "phone": "Phone or WhatsApp",
+        "students": "Number of students",
+        "message": "Anything we should know?"
+      },
+      "optional": "optional",
+      "roles": {
+        "owner": "Owner",
+        "principal": "Principal",
+        "admin": "Office or accounts",
+        "teacher": "Teacher",
+        "other": "Other"
+      },
+      "errors": {
+        "name": "Please enter your name.",
+        "school": "Please enter your school's name.",
+        "role": "Please choose a role.",
+        "city": "Please shorten the city name.",
+        "email": "Please enter a valid email address.",
+        "phone": "Please enter a valid phone number.",
+        "students": "Please enter a number.",
+        "message": "Please keep the message under 2,000 characters."
+      },
+      "submit": "Book a demo",
+      "sending": "Sending…",
+      "sentTitle": "Thank you",
+      "sentBody": "We have your details and will reply within one working day.",
+      "failed": "We could not send your request. Please email us at {email}."
+    }
   }
 }

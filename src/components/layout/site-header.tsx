@@ -1,55 +1,68 @@
-import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { useTranslations } from "next-intl";
 
-import { ContactLink } from "@/components/shared/contact-link";
 import { Logo } from "@/components/shared/logo";
+import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 
+import { HeaderShell } from "./header-shell";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { NavMenu } from "./nav-menu";
-import { navMenus } from "./navigation";
+import { barLinks } from "./navigation";
 
-const LINK_CLASS =
-  "hover:bg-muted inline-flex min-h-11 items-center rounded-md px-3 font-medium";
+export const NAV_LINK_CLASS =
+  "hover:bg-muted hover:text-foreground inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-medium text-foreground/80 transition-colors aria-expanded:bg-muted";
 
+/** The floating pill navbar. It sits over the top of each page's hero. */
 export function SiteHeader() {
   const t = useTranslations("Nav");
 
   return (
-    <header className="bg-paper sticky top-0 z-10 border-b">
-      <div className="mx-auto flex min-h-16 w-full max-w-7xl items-center gap-3 px-5 sm:px-8">
-        <Link href="/" className="inline-flex min-h-11 items-center">
+    <HeaderShell>
+      <div className="bg-background/95 shadow-card group-data-[scrolled=true]/header:bg-background/80 group-data-[scrolled=true]/header:shadow-float mx-auto flex min-h-16 w-full max-w-6xl items-center gap-2 rounded-full border border-white/60 py-2 ps-5 pe-2 transition-[background-color,box-shadow] duration-300 group-data-[scrolled=true]/header:backdrop-blur-md">
+        <Link
+          href="/"
+          className="me-2 inline-flex min-h-11 items-center rounded-full"
+        >
           <Logo />
         </Link>
 
-        <nav aria-label={t("mainLabel")} className="ms-6 hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {navMenus.map((menu) => (
-              <li key={menu.label}>
-                <NavMenu menu={menu} />
+        <nav aria-label={t("mainLabel")} className="hidden lg:block">
+          <ul className="flex items-center">
+            <li>
+              <NavMenu kind="features" />
+            </li>
+            <li>
+              <NavMenu kind="solutions" />
+            </li>
+            {barLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={NAV_LINK_CLASS}>
+                  {t(link.label)}
+                </Link>
               </li>
             ))}
-            <li>
-              <Link href="/security" className={LINK_CLASS}>
-                {t("security")}
-              </Link>
-            </li>
           </ul>
         </nav>
 
-        <div className="ms-auto flex items-center gap-2">
-          <LanguageSwitcher className="hidden lg:block" />
-          <Link href="/login" className={`${LINK_CLASS} max-lg:hidden`}>
+        <div className="ms-auto flex items-center gap-1.5">
+          <LanguageSwitcher className="hidden lg:flex" />
+          <Link href="/login" className={cn(NAV_LINK_CLASS, "max-lg:hidden")}>
             {t("login")}
           </Link>
-          <ContactLink className="max-[22.5rem]:hidden">
-            {t("contact")}
-          </ContactLink>
+          <Link
+            href="/contact"
+            className={cn(
+              buttonVariants(),
+              "h-11 px-5 text-sm max-[22.5rem]:hidden",
+            )}
+          >
+            {t("bookDemo")}
+          </Link>
           <MobileMenu />
         </div>
       </div>
-      <ScrollProgress />
-    </header>
+    </HeaderShell>
   );
 }

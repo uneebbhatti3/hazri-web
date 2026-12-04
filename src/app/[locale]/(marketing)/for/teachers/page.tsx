@@ -1,4 +1,4 @@
-import { TeachersPage } from "@/features/marketing";
+import { RolePage } from "@/features/marketing";
 import { resolvePageLocale } from "@/i18n/page";
 import { buildMetadata } from "@/lib/seo";
 
@@ -12,5 +12,5 @@ export default async function Page({
   params,
 }: PageProps<"/[locale]/for/teachers">) {
   await resolvePageLocale(params);
-  return <TeachersPage />;
+  return <RolePage id="teachers" />;
 }

@@ -5,32 +5,40 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Tokens from docs/design-system.md. The site ships light only. The dark values
- * are defined there and are added with the theme switch in Phase 2.
- * A neutral, near-monochrome palette with a single blue accent.
+ * Tokens from docs/design-system.md. Light only. One accent: Hazri Blue.
+ * Contrast ratios are listed in the design system.
  */
 :root {
   color-scheme: light;
 
   --background: #ffffff;
-  --foreground: #111827;
-  --muted: #f6f7f8;
-  --muted-foreground: #4b5563;
-  --border: #e5e7eb;
-  --input: #6b7280;
-  --primary: #111827;
+  --foreground: #0b1220;
+  --muted: #f5f8fc;
+  --muted-foreground: #556070;
+  --subtle-heading: #7a8599;
+  --border: #e3e9f2;
+  --input: #7a8599;
+
+  --primary: #1a5cf0;
+  --primary-hover: #1550d6;
+  --primary-deep: #1347c2;
+  --primary-soft: #eef4ff;
   --primary-foreground: #ffffff;
-  --ring: #2563eb;
+  --ring: #1a5cf0;
+
+  --sky-1: #f5f9ff;
+  --sky-2: #dceaff;
+  --sky-3: #b9d6ff;
+
   --success: #15803d;
   --warning: #b45309;
-  --danger: #b91c1c;
-  --info: #1d4ed8;
+  --danger: #dc2626;
+  --info: #1a5cf0;
 
   --paper: #ffffff;
-  /* The one accent: focus, the tick in the wordmark and short rules. */
-  --highlight: #2563eb;
+  --highlight: var(--primary);
 
-  --radius: 0.5rem;
+  --radius: 1.25rem;
 }
 
 @theme inline {
@@ -42,6 +50,13 @@
   --color-input: var(--input);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-soft: var(--primary-soft);
+  --color-subtle-heading: var(--subtle-heading);
+  --color-sky-1: var(--sky-1);
+  --color-sky-2: var(--sky-2);
+  --color-sky-3: var(--sky-3);
   --color-ring: var(--ring);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -57,13 +72,21 @@
   --color-popover-foreground: var(--foreground);
   --color-secondary: var(--muted);
   --color-secondary-foreground: var(--foreground);
-  --color-accent: var(--muted);
+  --color-accent: var(--primary-soft);
   --color-accent-foreground: var(--foreground);
   --color-destructive: var(--danger);
 
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  --shadow-card:
+    0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -8px rgb(26 92 240 / 0.12);
+  --shadow-float:
+    0 2px 4px rgb(11 18 32 / 0.04), 0 18px 40px -12px rgb(26 92 240 / 0.22);
+  --shadow-glow: 0 8px 20px -6px rgb(26 92 240 / 0.55);
 
   --font-sans: var(--face-body);
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -71,8 +94,8 @@
   --font-heading: var(--face-display);
   --font-urdu: var(--font-noto-naskh), system-ui, sans-serif;
 
-  --text-display: clamp(2.5rem, 1.4rem + 4.8vw, 5.25rem);
-  --text-title: clamp(1.875rem, 1.35rem + 2.2vw, 3.25rem);
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-title: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
 }
 
@@ -80,7 +103,7 @@
 :root,
 :lang(en) {
   --face-body: var(--font-geist-sans), system-ui, sans-serif;
-  --face-display: var(--font-fraunces), Georgia, serif;
+  --face-display: var(--font-geist-sans), system-ui, sans-serif;
 }
 
 :lang(ur) {
@@ -105,6 +128,7 @@
 
   body {
     @apply bg-paper text-foreground;
+    line-height: 1.6;
   }
 
   :lang(ur) body {
@@ -120,8 +144,9 @@
 @utility display-heading {
   font-family: var(--face-display);
   font-size: var(--text-display);
+  font-weight: 600;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 
   &:lang(ur) {
@@ -134,13 +159,15 @@
 @utility title-heading {
   font-family: var(--face-display);
   font-size: var(--text-title);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 
   &:lang(ur) {
-    font-size: calc(var(--text-title) * 0.82);
-    line-height: 2.1;
+    font-size: calc(var(--text-title) * 0.8);
+    font-weight: 400;
+    line-height: 1.6;
     letter-spacing: normal;
   }
 }
@@ -185,5 +212,112 @@
   .register-in {
     animation: register-in 240ms ease-out both;
     animation-delay: calc(var(--row, 0) * 130ms + 250ms);
+  }
+}
+
+/* A white card with a hairline border and a soft blue shadow. */
+@utility card-surface {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+/*
+ * The hero sky: a vertical gradient with soft white clouds built from blurred
+ * radial gradients.
+ */
+@utility sky {
+  background-color: var(--sky-1);
+  background-image:
+    radial-gradient(
+      38% 30% at 12% 18%,
+      rgb(255 255 255 / 0.95),
+      transparent 70%
+    ),
+    radial-gradient(30% 22% at 28% 8%, rgb(255 255 255 / 0.8), transparent 70%),
+    radial-gradient(
+      34% 26% at 88% 14%,
+      rgb(255 255 255 / 0.9),
+      transparent 70%
+    ),
+    radial-gradient(
+      26% 20% at 72% 30%,
+      rgb(255 255 255 / 0.7),
+      transparent 70%
+    ),
+    radial-gradient(60% 40% at 50% 0%, var(--sky-3), transparent 75%),
+    linear-gradient(to bottom, var(--sky-2), var(--sky-1) 55%, #ffffff);
+}
+
+/* Lighter version for bands and panels inside the page. */
+@utility sky-soft {
+  background-color: var(--sky-1);
+  background-image:
+    radial-gradient(
+      40% 50% at 85% 20%,
+      rgb(255 255 255 / 0.9),
+      transparent 70%
+    ),
+    radial-gradient(
+      35% 45% at 10% 90%,
+      rgb(255 255 255 / 0.8),
+      transparent 70%
+    ),
+    linear-gradient(160deg, var(--sky-2), var(--sky-1) 60%, #ffffff);
+}
+
+/* Fades a decorative layer out towards its edges. */
+@utility fade-edges {
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 40%,
+    #000 30%,
+    transparent 75%
+  );
+}
+
+/* Range slider: blue fill up to the value, white thumb with a blue ring. */
+@utility range-blue {
+  appearance: none;
+  background: transparent;
+
+  &::-webkit-slider-runnable-track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(
+      to var(--range-end, right),
+      var(--primary) var(--fill),
+      var(--sky-2) var(--fill)
+    );
+  }
+  &::-moz-range-track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--sky-2);
+  }
+  &::-moz-range-progress {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--primary);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    margin-top: -0.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 3px solid var(--primary);
+    box-shadow: var(--shadow-glow);
+  }
+  &::-moz-range-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 3px solid var(--primary);
+  }
+  &:dir(rtl) {
+    --range-end: left;
   }
 }

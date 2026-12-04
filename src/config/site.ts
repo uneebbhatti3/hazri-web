@@ -6,17 +6,21 @@ export const siteConfig = {
   contact: {
     hello: "hello@hazri.io",
     security: "security@hazri.io",
-    // TODO(owner): WhatsApp business number, in international format.
-    whatsapp: null as string | null,
   },
-  // TODO(owner): social profile links, if any.
   social: [] as readonly { label: string; href: string }[],
+  /** The about page shows a team grid when this has entries. */
+  team: [] as readonly {
+    id: string;
+    name: string;
+    photo: string;
+    role: { en: string; ur: string };
+  }[],
 } as const;
 
 export const siteFlags = {
   // Pricing is undecided. While false the page stays out of the navigation and
   // the sitemap, and is not indexed.
   pricingPublished: false as boolean,
-  // TODO(owner): set to true once the privacy policy and terms are written.
+  // Legal pages stay out of the navigation and sitemap until written.
   legalPublished: false as boolean,
 } as const;

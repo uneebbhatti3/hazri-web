@@ -38,6 +38,7 @@ export default async function MarketingLayout({
               name: siteConfig.name,
               url: siteConfig.url,
               email: siteConfig.contact.hello,
+              logo: `${siteConfig.url}/logo.png`,
             },
             {
               "@type": "WebSite",

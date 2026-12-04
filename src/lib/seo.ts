@@ -10,14 +10,21 @@ export type PageKey =
   | "features"
   | "attendance"
   | "fees"
-  | "principals"
+  | "exams"
+  | "students"
+  | "timetable"
+  | "notices"
+  | "parentApp"
+  | "owners"
   | "teachers"
-  | "parents"
+  | "adminStaff"
+  | "contact"
   | "security"
   | "about"
   | "pricing"
   | "privacy"
-  | "terms";
+  | "terms"
+  | "styleguide";
 
 /** Only the production host may be indexed. Staging and previews may not. */
 export const isIndexableHost =

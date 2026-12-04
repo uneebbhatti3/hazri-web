@@ -1,91 +1,97 @@
-import { Reveal } from "@/components/motion/reveal";
 import { useTranslations } from "next-intl";
 
-import { ClosingInvite } from "../closing-invite";
-import { FlowDiagram } from "../flow-diagram";
-import { ArrowLink } from "../links";
-import { PageContainer } from "../page-container";
-import { PageIntro } from "../page-intro";
-import { Section } from "../section";
+import { featureLinks } from "@/components/layout/navigation";
+import { Reveal } from "@/components/motion/reveal";
+import { Link } from "@/i18n/navigation";
 
-type Module = {
-  id: string;
-  href?: string;
-  link?: "attendance" | "fees" | "parents";
-};
+import { Comparison } from "../home/comparison";
+import { Hub } from "../home/hub";
+import { Card, CardText } from "../kit/card";
+import { Container } from "../kit/container";
+import { TabletFrame } from "../kit/device";
+import { IconTile } from "../kit/icon-tile";
+import { PopIn } from "../kit/pop-in";
+import { SectionHeading } from "../kit/section-heading";
+import { twoTone } from "../kit/two-tone";
+import { ButtonArrow } from "../links";
+import { PageHero } from "../page/page-hero";
+import { PrincipalDashboard } from "../product-ui/principal-dashboard";
 
-const GROUPS = {
-  daily: [
-    { id: "attendance", href: "/features/attendance", link: "attendance" },
-    { id: "timetable" },
-  ],
-  money: [{ id: "fees", href: "/features/fees", link: "fees" }],
-  people: [
-    { id: "setup" },
-    { id: "roles" },
-    { id: "students" },
-    { id: "staff" },
-  ],
-  communication: [
-    { id: "notices" },
-    { id: "views", href: "/for/parents", link: "parents" },
-  ],
-} as const satisfies Record<string, readonly Module[]>;
-
-type GroupId = keyof typeof GROUPS;
-
+/** All modules: hero with the dashboard, the module grid, hub and comparison. */
 export function FeaturesPage() {
-  const t = useTranslations("Features");
+  const t = useTranslations("FeaturesPage");
+  const nav = useTranslations("Nav");
 
   return (
     <>
-      <PageIntro title={t("title")} lead={t("lead")} />
-      <Section surface="sheet" className="py-6 sm:py-10">
-        <PageContainer>
-          {(Object.keys(GROUPS) as GroupId[]).map((group) => (
-            <section
-              key={group}
-              aria-labelledby={`group-${group}`}
-              className="grid gap-4 border-b py-10 last:border-b-0 lg:grid-cols-[23rem_1fr]"
-            >
-              <h2 id={`group-${group}`} className="title-heading">
-                {t(`groups.${group}`)}
-              </h2>
-              <Reveal>
-                <ul>
-                  {GROUPS[group].map((module) => (
-                    <li
-                      key={module.id}
-                      className="border-t py-4 first:border-t-0"
-                    >
-                      <div>
-                        <h3 className="font-semibold">
-                          {t(`modules.${module.id}.name`)}
-                        </h3>
-                        <p className="text-muted-foreground">
-                          {t(`modules.${module.id}.line`)}
-                        </p>
-                        {"href" in module ? (
-                          <ArrowLink href={module.href}>
-                            {t(`links.${module.link}`)}
-                          </ArrowLink>
-                        ) : null}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            </section>
-          ))}
-        </PageContainer>
-      </Section>
-      <Section>
-        <PageContainer className="flex flex-col gap-8">
-          <h2 className="title-heading">{t("flow.title")}</h2>
-          <FlowDiagram />
-        </PageContainer>
-      </Section>
-      <ClosingInvite />
+      <PageHero
+        layout="center"
+        eyebrow={t("eyebrow")}
+        title={t.rich("title", twoTone)}
+        lead={t("lead")}
+        demo={t("demo")}
+        visual={
+          <PopIn
+            variant="device"
+            className="relative mx-auto h-[22rem] max-w-5xl overflow-hidden sm:h-[30rem]"
+          >
+            <TabletFrame className="absolute start-1/2 top-0 w-[60rem] -translate-x-1/2 rtl:translate-x-1/2">
+              <PrincipalDashboard />
+            </TabletFrame>
+          </PopIn>
+        }
+        className="pb-0 sm:pb-0"
+      />
+      <section aria-labelledby="modules-title" className="py-20 sm:py-28">
+        <Container className="flex flex-col gap-12">
+          <SectionHeading
+            id="modules-title"
+            align="center"
+            eyebrow={t("modulesEyebrow")}
+            title={t.rich("modulesTitle", twoTone)}
+          />
+          <Reveal group className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {featureLinks.map((link, index) => (
+              <Card
+                key={link.href}
+                highlighted={index === 0}
+                className={index === 0 ? "sm:col-span-2" : undefined}
+              >
+                <Link
+                  href={link.href}
+                  className="group/button flex h-full flex-col gap-3 p-6"
+                >
+                  <IconTile
+                    icon={link.icon}
+                    tone={index === 0 ? "glass" : "soft"}
+                    size={index === 0 ? "lg" : "md"}
+                  />
+                  <h3
+                    className={
+                      index === 0
+                        ? "mt-2 text-2xl font-semibold tracking-tight"
+                        : "mt-2 text-lg font-semibold"
+                    }
+                  >
+                    {nav(link.label)}
+                  </h3>
+                  <CardText
+                    className={index === 0 ? "max-w-sm text-lg" : undefined}
+                  >
+                    {nav(`desc.${link.label}`)}
+                  </CardText>
+                  <span className="text-primary mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold group-data-[tone=blue]/card:text-white">
+                    {t("more")}
+                    <ButtonArrow />
+                  </span>
+                </Link>
+              </Card>
+            ))}
+          </Reveal>
+        </Container>
+      </section>
+      <Hub />
+      <Comparison />
     </>
   );
 }

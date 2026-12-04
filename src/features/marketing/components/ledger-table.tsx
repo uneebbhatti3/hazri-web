@@ -38,14 +38,14 @@ export function LedgerTable({
         role="region"
         aria-label={t("caption")}
         tabIndex={0}
-        className="bg-background overflow-x-auto rounded-lg border"
+        className="bg-background overflow-x-auto rounded-xl border"
       >
         <table className="w-full min-w-[30rem] border-collapse text-sm [&:lang(ur)]:text-base">
           <caption className="border-b p-4 text-start text-base font-semibold">
             {t("caption")}
           </caption>
           <thead>
-            <tr className="text-muted-foreground border-b">
+            <tr className="bg-muted text-muted-foreground border-b text-xs">
               <th scope="col" className={cn(CELL, "text-start font-medium")}>
                 {t("entry")}
               </th>
@@ -78,13 +78,22 @@ export function LedgerTable({
                   }}
                   className={cn(
                     "border-b last:border-b-0",
-                    row.kind === "reversal" && "bg-muted",
+                    row.kind === "reversal" && "bg-warning/5",
                   )}
                 >
                   <th
                     scope="row"
                     className={cn(CELL, "text-start font-medium")}
                   >
+                    <span
+                      className={cn(
+                        "me-2 inline-block size-2 rounded-full align-middle",
+                        row.kind === "charge" && "bg-primary",
+                        row.kind === "payment" && "bg-success",
+                        row.kind === "reversal" && "bg-warning",
+                      )}
+                      aria-hidden="true"
+                    />
                     {t(`kinds.${row.kind}`)}
                     <span className="text-muted-foreground block font-normal">
                       {t(`notes.${row.note}`)}

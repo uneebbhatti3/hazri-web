@@ -1,4 +1,4 @@
-import { FeesPage } from "@/features/marketing";
+import { FeatureDetailPage } from "@/features/marketing";
 import { resolvePageLocale } from "@/i18n/page";
 import { buildMetadata } from "@/lib/seo";
 
@@ -12,5 +12,5 @@ export default async function Page({
   params,
 }: PageProps<"/[locale]/features/fees">) {
   await resolvePageLocale(params);
-  return <FeesPage />;
+  return <FeatureDetailPage id="fees" />;
 }

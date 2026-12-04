@@ -1,30 +1,32 @@
-import { Entrance } from "@/components/motion/entrance";
 import { useTranslations } from "next-intl";
 
-import { ContactLink } from "@/components/shared/contact-link";
-import { AbsentMark } from "@/components/shared/tick";
-
-import { ArrowLink, ButtonLink } from "../links";
-import { PageContainer } from "../page-container";
-import { Section } from "../section";
+import { Container } from "../kit/container";
+import { Sky } from "../kit/sky";
+import { ButtonLink } from "../links";
 
 export function NotFoundPage() {
   const t = useTranslations("NotFound");
 
   return (
-    <Section>
-      <PageContainer className="flex flex-col items-start gap-6">
-        <Entrance>
-          <AbsentMark className="text-danger size-14" />
-        </Entrance>
-        <h1 className="display-heading">{t("title")}</h1>
-        <p className="text-lead">{t("body")}</p>
-        <ButtonLink href="/">{t("home")}</ButtonLink>
-        <div className="flex flex-wrap gap-6">
-          <ArrowLink href="/features">{t("features")}</ArrowLink>
-          <ContactLink>{t("contact")}</ContactLink>
+    <Sky grid className="overflow-hidden pt-40 pb-32">
+      <Container className="flex flex-col items-center gap-6 text-center">
+        <p
+          aria-hidden="true"
+          className="text-primary text-[8rem] leading-none font-semibold tracking-tighter tabular-nums sm:text-[12rem]"
+        >
+          404
+        </p>
+        <h1 className="title-heading">{t("title")}</h1>
+        <p className="text-muted-foreground max-w-md text-lg">{t("body")}</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <ButtonLink href="/" arrow>
+            {t("home")}
+          </ButtonLink>
+          <ButtonLink href="/features" variant="outline">
+            {t("features")}
+          </ButtonLink>
         </div>
-      </PageContainer>
-    </Section>
+      </Container>
+    </Sky>
   );
 }

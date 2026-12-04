@@ -6,7 +6,6 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import {
-  Fraunces,
   Geist,
   Geist_Mono,
   Noto_Naskh_Arabic,
@@ -27,7 +26,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   preload: false,
 });
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
 // Not preloaded: the browser downloads the Urdu faces only when a page uses them.
 const notoNaskh = Noto_Naskh_Arabic({
   variable: "--font-noto-naskh",
@@ -78,12 +76,12 @@ export default async function LocaleLayout({
     Register: messages.Register,
     Ledger: messages.Ledger,
     Errors: messages.Errors,
+    Contact: messages.Contact,
   };
   // The Urdu font variables are attached to Urdu pages only.
   const fonts = [
     geistSans,
     geistMono,
-    fraunces,
     notoNaskh,
     ...(locale === "ur" ? [notoNastaliq] : []),
   ]
