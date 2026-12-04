@@ -16,6 +16,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
+    timeZone: "Asia/Karachi",
     messages: (await loaders[locale]()).default,
   };
 });

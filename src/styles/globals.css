@@ -172,3 +172,33 @@
     animation: tick-draw 500ms ease-out 200ms both;
   }
 }
+
+/* One-shot entrance for the register: visual only, the controls are ready. */
+@keyframes register-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .register-in {
+    animation: register-in 240ms ease-out both;
+    animation-delay: calc(var(--row, 0) * 130ms + 250ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}

@@ -51,10 +51,176 @@
     "later": "Later"
   },
   "Preview": {
-    "caption": "Design preview, sample data"
+    "caption": "Design preview, sample data",
+    "bilingual": "The same register in English and Urdu"
   },
   "Home": {
     "title": "Roll call, without the register.",
-    "lead": "School management that starts where the school day starts: attendance. Then fees you can trust, notices, and parents who are informed."
+    "lead": "{name} is school management that starts where the school day starts: attendance. Then fees you can trust, notices, and parents who are informed.",
+    "join": "Join the pilot",
+    "seeDay": "See how a day works",
+    "statusLine": "Being built with pilot schools.",
+    "day": {
+      "title": "A school day, in order",
+      "bell": {
+        "when": "First bell",
+        "title": "The teacher marks attendance",
+        "body": "Everyone starts as present. The teacher taps only the exceptions and saves."
+      },
+      "lessons": {
+        "when": "Through lessons",
+        "title": "The timetable and notices guide the day",
+        "body": "Teachers see their periods. A notice reaches a section, a class or the whole school."
+      },
+      "office": {
+        "when": "At the office",
+        "title": "Fees are recorded",
+        "body": "The clerk records a payment and issues a receipt. The line stays in the ledger."
+      },
+      "evening": {
+        "when": "Evening",
+        "title": "A parent checks in",
+        "body": "Attendance, dues and notices for their own child, without calling the school."
+      }
+    },
+    "present": {
+      "title": "Present by default.",
+      "body": "Most children are in class most days. So the register starts full, and the teacher only touches what is different.",
+      "link": "How attendance works"
+    },
+    "ledger": {
+      "title": "A ledger, not a spreadsheet",
+      "body": "A wrong entry is never rubbed out. It is reversed on a new line, so everyone can see what happened and the balance still adds up.",
+      "link": "How fees work"
+    },
+    "views": {
+      "title": "One school, three views",
+      "principal": {
+        "title": "The principal sees the whole morning",
+        "body": "Which classes have marked attendance, what is owed, and which notices went out.",
+        "link": "For principals"
+      },
+      "teacher": {
+        "title": "The teacher sees today",
+        "body": "Their own classes, their periods, and a register that takes a few taps.",
+        "link": "For teachers"
+      },
+      "parent": {
+        "title": "The parent sees their child",
+        "one": "Attendance for the day and the month",
+        "two": "Dues and receipts",
+        "three": "Notices from the school",
+        "link": "For parents"
+      }
+    },
+    "urdu": {
+      "title": "Urdu, properly",
+      "body": "Bilingual means every screen of {name} is planned in English and in Urdu, with the layout running right to left. It does not mean your own records are translated: names and notices appear as your school writes them."
+    },
+    "pilot": {
+      "title": "Built with schools, not for them",
+      "body": "We are asking a few schools to use the product on real school days and tell us where it fails them. In return, your way of working shapes what we build.",
+      "step": "Step {number}",
+      "talk": {
+        "title": "We talk",
+        "body": "You show us your register, your fee records and your day."
+      },
+      "setup": {
+        "title": "We set up together",
+        "body": "Classes, sections, staff and students go in."
+      },
+      "use": {
+        "title": "You use it, we fix it",
+        "body": "Teachers mark attendance and tell us what slows them down."
+      },
+      "pending": "The exact terms of the pilot are still being decided."
+    },
+    "roadmapTitle": "What is coming",
+    "faq": {
+      "title": "Questions people ask",
+      "live": {
+        "q": "Is {name} live?",
+        "a": "Not yet. It is being built with pilot schools, and some parts are further along than others."
+      },
+      "separate": {
+        "q": "Is my school's data separate from other schools'?",
+        "a": "It is designed so that one school can never see another school's data, enforced in the database as well as in the application code."
+      },
+      "urdu": {
+        "q": "Does it work in Urdu?",
+        "a": "It is being built in English and Urdu, with a right-to-left layout for Urdu."
+      },
+      "parents": {
+        "q": "Can parents use it?",
+        "a": "Read-only views for parents and students are being built now. They are not released yet."
+      },
+      "cost": {
+        "q": "What does it cost?",
+        "a": "Pricing has not been decided. We plan to decide it with our first schools."
+      },
+      "payments": {
+        "q": "Does it connect to JazzCash or Easypaisa?",
+        "a": "Not yet. Online payments are planned for a later phase. Until then, your office records payments."
+      }
+    }
+  },
+  "Register": {
+    "heading": "Class 5-A, today",
+    "roll": "Roll",
+    "name": "Name",
+    "status": "Status",
+    "markAll": "Mark all present",
+    "reset": "Reset",
+    "summary": "{present} present, {absent} absent, {late} late, {leave} on leave",
+    "hints": "Keyboard: Tab moves to the next student. Arrow keys change the status.",
+    "statuses": {
+      "present": "Present",
+      "absent": "Absent",
+      "late": "Late",
+      "leave": "Leave"
+    },
+    "names": {
+      "s1": "Amal Sitara",
+      "s2": "Bilal Chiragh",
+      "s3": "Dua Gulzar",
+      "s4": "Hamza Neelofar",
+      "s5": "Iqra Sahil",
+      "s6": "Rayan Kohsar",
+      "s7": "Sana Mehtab",
+      "s8": "Zain Darya"
+    }
+  },
+  "Ledger": {
+    "caption": "Fee ledger for one student",
+    "entry": "Entry",
+    "date": "Date",
+    "amount": "Amount",
+    "balance": "Balance due",
+    "money": "Rs {amount}",
+    "kinds": {
+      "charge": "Charge",
+      "payment": "Payment",
+      "reversal": "Reversal"
+    },
+    "notes": {
+      "tuition": "April tuition",
+      "cash": "Cash, receipt issued",
+      "wrongAmount": "Typed as 3,500 by mistake",
+      "reverses": "Cancels the mistaken line",
+      "corrected": "The right amount, 2,500"
+    },
+    "fix": "Fix a mistake",
+    "reset": "Start again",
+    "announce": "Two lines added. Balance due is now {balance}."
+  },
+  "Roadmap": {
+    "building": "School setup, classes, roles, students and guardians, staff, attendance, basic timetable, fees, notices, and read-only views for parents and students, in English and Urdu.",
+    "next": "Exams and report cards, homework, study material, lesson plans, notifications and reports.",
+    "later": "Online exams, transcripts, library, HR and leave, chat, a mobile app, online payments through JazzCash, Easypaisa or a bank, and SMS and WhatsApp messages."
+  },
+  "Closing": {
+    "title": "Help shape it while it is still being built.",
+    "body": "We are looking for schools to build this with. Tell us how your day works.",
+    "cta": "Join the pilot"
   }
 }

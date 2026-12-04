@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import {
   Fraunces,
   Geist,
@@ -66,6 +70,15 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const direction = getDirection(locale);
+  // Only the namespaces that client components read are sent to the browser.
+  const messages = await getMessages();
+  const clientMessages = {
+    Common: messages.Common,
+    Nav: messages.Nav,
+    Preview: messages.Preview,
+    Register: messages.Register,
+    Ledger: messages.Ledger,
+  };
   // The Urdu font variables are attached to Urdu pages only.
   const fonts = [
     geistSans,
@@ -84,7 +97,7 @@ export default async function LocaleLayout({
       className={`${fonts} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <DirectionProvider direction={direction}>
             <QueryProvider>{children}</QueryProvider>
           </DirectionProvider>
