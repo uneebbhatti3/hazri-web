@@ -54,7 +54,7 @@ component  ->  hook  ->  service  ->  apiClient  ->  hazri-api
 ## Marketing site
 
 - Pages in `src/app/[locale]/(marketing)` are thin. Each composes one page component from `@/features/marketing`.
-- `features/marketing/fixtures` holds fictional sample data for the previews (register, ledger, morning view). Previews keep state in React only and carry the "Sample data" caption.
+- `features/marketing/fixtures` holds fictional sample data for the previews (register, ledger, morning view). Previews keep state in React only. They carry no "sample data" or "preview" labels.
 - Client components are limited to the register, ledger, accordion, menus, language switcher and error page. The locale layout sends only their message namespaces to the browser.
 - Fonts: Geist and Fraunces (Latin), Noto Naskh Arabic (Urdu body), Noto Nastaliq Urdu (Urdu headings, Urdu pages only).
 - Public copy never says or hints that the product is under development, and there is no pilot page (see `AGENTS.md`). Unready pages stay hidden behind `siteFlags` in `src/config/site.ts`.

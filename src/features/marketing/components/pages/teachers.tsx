@@ -6,7 +6,6 @@ import { LiveRegister } from "../live-register";
 import { PageContainer } from "../page-container";
 import { PageIntro } from "../page-intro";
 import { PhoneFrame } from "../phone-frame";
-import { PreviewCaption } from "../preview-caption";
 import { Section } from "../section";
 import { TickList } from "../tick-list";
 
@@ -73,7 +72,6 @@ export function TeachersPage() {
                 ))}
               </tbody>
             </table>
-            <PreviewCaption />
           </div>
           <div className="border-foreground self-start border-t-2 pt-5">
             <h2 className="text-2xl font-semibold">{t("notice.title")}</h2>

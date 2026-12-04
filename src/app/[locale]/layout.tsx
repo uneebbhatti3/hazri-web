@@ -75,7 +75,6 @@ export default async function LocaleLayout({
   const clientMessages = {
     Common: messages.Common,
     Nav: messages.Nav,
-    Preview: messages.Preview,
     Register: messages.Register,
     Ledger: messages.Ledger,
     Errors: messages.Errors,

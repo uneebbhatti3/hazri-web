@@ -1,7 +1,6 @@
 import { useFormatter, useTranslations } from "next-intl";
 
 import { PhoneFrame } from "./phone-frame";
-import { PreviewCaption } from "./preview-caption";
 import { StatusMark } from "./status-mark";
 
 const CHILDREN = [
@@ -52,7 +51,6 @@ export function ParentView() {
           </div>
         </div>
       </PhoneFrame>
-      <PreviewCaption className="text-center" />
     </div>
   );
 }

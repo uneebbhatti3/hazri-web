@@ -11,8 +11,6 @@ import { cn } from "@/lib/utils";
 import { CORRECTION, SAMPLE_ENTRIES } from "../fixtures/ledger";
 import { withBalances } from "../utils/ledger";
 
-import { PreviewCaption } from "./preview-caption";
-
 const CELL = "px-3 py-3 first:ps-4 last:pe-4";
 
 export function LedgerTable({
@@ -144,7 +142,6 @@ export function LedgerTable({
           </p>
         </div>
       ) : null}
-      <PreviewCaption />
     </div>
   );
 }

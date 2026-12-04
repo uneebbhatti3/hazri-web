@@ -6,7 +6,6 @@ export { AttendancePage } from "./components/pages/attendance";
 export { FeaturesPage } from "./components/pages/features";
 export { HomePage } from "./components/pages/home";
 export { PageContainer } from "./components/page-container";
-export { PreviewCaption } from "./components/preview-caption";
 export { Section } from "./components/section";
 export { AboutPage } from "./components/pages/about";
 export { PrivacyPage, TermsPage } from "./components/pages/legal";

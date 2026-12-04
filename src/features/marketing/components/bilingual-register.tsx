@@ -5,7 +5,6 @@ import type { Locale } from "@/i18n/routing";
 
 import { INITIAL_MARKS, SAMPLE_STUDENTS } from "../fixtures/register";
 
-import { PreviewCaption } from "./preview-caption";
 import { StatusMark } from "./status-mark";
 
 async function RegisterSheet({ locale }: { locale: Locale }) {
@@ -67,7 +66,6 @@ export function BilingualRegister() {
         <RegisterSheet locale="en" />
         <RegisterSheet locale="ur" />
       </div>
-      <PreviewCaption />
     </div>
   );
 }

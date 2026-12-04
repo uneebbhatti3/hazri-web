@@ -4,8 +4,6 @@ import { Tick } from "@/components/shared/tick";
 
 import { SAMPLE_CLASSES, SAMPLE_DUES } from "../fixtures/school";
 
-import { PreviewCaption } from "./preview-caption";
-
 export function MorningView() {
   const t = useTranslations("Principals.morning");
   const ledger = useTranslations("Ledger");
@@ -97,7 +95,6 @@ export function MorningView() {
           </div>
         </div>
       </div>
-      <PreviewCaption />
     </div>
   );
 }

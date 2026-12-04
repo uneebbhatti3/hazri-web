@@ -15,7 +15,6 @@ import {
   type Marks,
 } from "../fixtures/register";
 
-import { PreviewCaption } from "./preview-caption";
 import { STATUS_TONE, StatusMark } from "./status-mark";
 
 function count(marks: Marks, status: AttendanceStatus) {
@@ -151,7 +150,6 @@ export function LiveRegister({ showHints = false }: { showHints?: boolean }) {
       {showHints ? (
         <p className="text-muted-foreground mt-3 text-sm">{t("hints")}</p>
       ) : null}
-      <PreviewCaption />
     </div>
   );
 }
