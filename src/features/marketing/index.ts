@@ -1,0 +1,11 @@
+export { AboutPage } from "./components/pages/about";
+export { ContactPage } from "./components/pages/contact";
+export { FeatureDetailPage } from "./components/pages/feature-detail";
+export { FeaturesPage } from "./components/pages/features";
+export { HomePage } from "./components/pages/home";
+export { PrivacyPage, TermsPage } from "./components/pages/legal";
+export { NotFoundPage } from "./components/pages/not-found";
+export { PricingPage } from "./components/pages/pricing";
+export { RolePage } from "./components/pages/role";
+export { SecurityPage } from "./components/pages/security";
+export { StyleguidePage } from "./components/pages/styleguide";

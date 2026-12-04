@@ -28,6 +28,13 @@ git switch -c feat/first-task
 
 After that, every change goes through a `feat/*` branch.
 
+### Environment variables
+
+| Variable              | Purpose                                                                   |
+| --------------------- | ------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL` | Base URL of hazri-api                                                     |
+| `NEXT_PUBLIC_APP_URL` | This site's own URL. Only `https://hazri.io` is indexed by search engines |
+
 ## Scripts
 
 | Command                | What it does                                      |
@@ -73,4 +80,4 @@ The repository is public, so rulesets are available on the free plan.
 
 ## Not set up yet (add when needed)
 
-shadcn components (`npx shadcn@latest init`, then add components), Framer Motion (`motion`) for the landing page, Playwright tests in `e2e/`, the 21st.dev and Playwright MCP servers, and the auth guard in `src/app/[locale]/(app)/layout.tsx`.
+Playwright tests in `e2e/` and the auth guard in `src/app/[locale]/(app)/layout.tsx`.
