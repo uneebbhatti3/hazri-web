@@ -14,7 +14,7 @@ export function ClosingInvite() {
         <p className="text-lead max-w-xl">{t("body")}</p>
         <ButtonLink
           href="/pilot"
-          className="bg-paper text-foreground hover:bg-paper/90 focus-visible:outline-marigold"
+          className="bg-paper text-foreground hover:bg-paper/90 focus-visible:outline-highlight"
         >
           {t("cta")}
         </ButtonLink>

@@ -1,10 +1,6 @@
 import { cn } from "@/lib/utils";
 
-import type { ProductPhase } from "../types";
-
-import { StatusChip } from "./status-chip";
-
-export type Entry = { title: string; body: string; phase?: ProductPhase };
+export type Entry = { title: string; body: string };
 
 const LAYOUTS = {
   // Title in a margin column, text beside it, like a ruled record.
@@ -32,10 +28,7 @@ export function Entries({
               : "border-foreground border-t-2",
           )}
         >
-          <dt className="flex flex-col items-start gap-2 text-xl font-semibold">
-            {item.title}
-            {item.phase ? <StatusChip phase={item.phase} /> : null}
-          </dt>
+          <dt className="text-xl font-semibold">{item.title}</dt>
           <dd className={cn("max-w-2xl", layout === "columns" && "mt-2")}>
             {item.body}
           </dd>

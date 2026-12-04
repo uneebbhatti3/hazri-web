@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 const SURFACES = {
   paper: "bg-paper",
-  sheet: "bg-background border-y",
+  sheet: "bg-muted border-y",
   ruled: "bg-background ruled border-y",
 } as const;
 

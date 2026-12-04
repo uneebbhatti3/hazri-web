@@ -51,6 +51,14 @@ component  ->  hook  ->  service  ->  apiClient  ->  hazri-api
 - Dates, numbers and currency go through `next-intl` formatters, never manual string building.
 - Have a native speaker review translations before showing them to schools.
 
+## Marketing site
+
+- Pages in `src/app/[locale]/(marketing)` are thin. Each composes one page component from `@/features/marketing`; the pilot form is `@/features/leads`.
+- `features/marketing/fixtures` holds fictional sample data for the previews (register, ledger, morning view). Previews keep state in React only and carry the "Design preview, sample data" caption.
+- Client components are limited to the register, ledger, accordion, menus, language switcher, form and error page. The locale layout sends only their message namespaces to the browser.
+- Fonts: Geist and Fraunces (Latin), Noto Naskh Arabic (Urdu body), Noto Nastaliq Urdu (Urdu headings, Urdu pages only).
+- Metadata comes from `src/lib/seo.ts`. Only the host in `siteConfig.domain` is indexable.
+
 ## Data fetching
 
 - Authenticated data is fetched client-side with TanStack Query inside `(app)`.

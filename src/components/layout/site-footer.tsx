@@ -33,7 +33,7 @@ export function SiteFooter() {
             <Logo />
             <p className="flex max-w-xs items-start gap-2">
               <Tick className="text-primary mt-1" />
-              {t("status", { name: siteConfig.name })}
+              {t("tagline")}
             </p>
             <LanguageSwitcher />
           </div>

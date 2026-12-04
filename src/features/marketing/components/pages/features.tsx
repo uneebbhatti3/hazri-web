@@ -1,59 +1,33 @@
 import { useTranslations } from "next-intl";
 
-import type { ProductPhase } from "../../types";
 import { ClosingInvite } from "../closing-invite";
 import { FlowDiagram } from "../flow-diagram";
 import { ArrowLink } from "../links";
 import { PageContainer } from "../page-container";
 import { PageIntro } from "../page-intro";
 import { Section } from "../section";
-import { StatusChip } from "../status-chip";
 
 type Module = {
   id: string;
-  phase: ProductPhase;
   href?: string;
   link?: "attendance" | "fees" | "parents";
 };
 
 const GROUPS = {
   daily: [
-    {
-      id: "attendance",
-      phase: "building",
-      href: "/features/attendance",
-      link: "attendance",
-    },
-    { id: "timetable", phase: "building" },
-    { id: "lessonPlans", phase: "next" },
+    { id: "attendance", href: "/features/attendance", link: "attendance" },
+    { id: "timetable" },
   ],
-  money: [
-    { id: "fees", phase: "building", href: "/features/fees", link: "fees" },
-    { id: "payments", phase: "later" },
-  ],
+  money: [{ id: "fees", href: "/features/fees", link: "fees" }],
   people: [
-    { id: "setup", phase: "building" },
-    { id: "roles", phase: "building" },
-    { id: "students", phase: "building" },
-    { id: "staff", phase: "building" },
-    { id: "hr", phase: "later" },
-  ],
-  learning: [
-    { id: "exams", phase: "next" },
-    { id: "homework", phase: "next" },
-    { id: "material", phase: "next" },
-    { id: "reports", phase: "next" },
-    { id: "onlineExams", phase: "later" },
-    { id: "transcripts", phase: "later" },
-    { id: "library", phase: "later" },
+    { id: "setup" },
+    { id: "roles" },
+    { id: "students" },
+    { id: "staff" },
   ],
   communication: [
-    { id: "notices", phase: "building" },
-    { id: "views", phase: "building", href: "/for/parents", link: "parents" },
-    { id: "notifications", phase: "next" },
-    { id: "messaging", phase: "later" },
-    { id: "chat", phase: "later" },
-    { id: "mobile", phase: "later" },
+    { id: "notices" },
+    { id: "views", href: "/for/parents", link: "parents" },
   ],
 } as const satisfies Record<string, readonly Module[]>;
 
@@ -71,7 +45,7 @@ export function FeaturesPage() {
             <section
               key={group}
               aria-labelledby={`group-${group}`}
-              className="grid gap-4 border-b py-10 last:border-b-0 lg:grid-cols-[16rem_1fr]"
+              className="grid gap-4 border-b py-10 last:border-b-0 lg:grid-cols-[23rem_1fr]"
             >
               <h2 id={`group-${group}`} className="title-heading">
                 {t(`groups.${group}`)}
@@ -80,7 +54,7 @@ export function FeaturesPage() {
                 {GROUPS[group].map((module) => (
                   <li
                     key={module.id}
-                    className="flex flex-col gap-2 border-t py-4 first:border-t-0 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
+                    className="border-t py-4 first:border-t-0"
                   >
                     <div>
                       <h3 className="font-semibold">
@@ -95,10 +69,6 @@ export function FeaturesPage() {
                         </ArrowLink>
                       ) : null}
                     </div>
-                    <StatusChip
-                      phase={module.phase}
-                      className="shrink-0 self-start"
-                    />
                   </li>
                 ))}
               </ul>

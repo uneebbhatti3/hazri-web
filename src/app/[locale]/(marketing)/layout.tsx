@@ -5,7 +5,10 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/layout/skip-link";
+import { JsonLd } from "@/components/shared/json-ld";
+import { siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
+import { localeUrl } from "@/lib/seo";
 
 const MAIN_ID = "main";
 
@@ -25,6 +28,25 @@ export default async function MarketingLayout({
         {children}
       </main>
       <SiteFooter />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: siteConfig.name,
+              url: siteConfig.url,
+              email: siteConfig.contact.hello,
+            },
+            {
+              "@type": "WebSite",
+              name: siteConfig.name,
+              url: localeUrl(locale, "/"),
+              inLanguage: locale,
+            },
+          ],
+        }}
+      />
     </>
   );
 }

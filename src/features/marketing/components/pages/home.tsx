@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 
+import { JsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/config/site";
 
 import { BilingualRegister } from "../bilingual-register";
@@ -9,15 +10,12 @@ import { LedgerTable } from "../ledger-table";
 import { ArrowLink, ButtonLink } from "../links";
 import { LiveRegister } from "../live-register";
 import { PageContainer } from "../page-container";
-import { Roadmap } from "../roadmap";
 import { Section } from "../section";
-import { StatusChip } from "../status-chip";
 import { TickList } from "../tick-list";
 
 const DAY = ["bell", "lessons", "office", "evening"] as const;
 const STEPS = ["talk", "setup", "use"] as const;
 export const FAQ_IDS = [
-  "live",
   "separate",
   "urdu",
   "parents",
@@ -52,9 +50,6 @@ export function HomePage() {
                 {t("seeDay")}
               </ButtonLink>
             </div>
-            <p className="decoration-marigold font-medium underline decoration-4 underline-offset-8">
-              {t("statusLine")}
-            </p>
           </div>
           <LiveRegister />
         </PageContainer>
@@ -69,7 +64,7 @@ export function HomePage() {
             {DAY.map((step) => (
               <li
                 key={step}
-                className="reveal grid gap-3 border-t py-7 md:grid-cols-[10rem_1fr_auto] md:gap-8"
+                className="reveal grid gap-3 border-t py-7 md:grid-cols-[10rem_1fr] md:gap-8"
               >
                 <p className="text-muted-foreground font-medium">
                   {t(`day.${step}.when`)}
@@ -82,10 +77,6 @@ export function HomePage() {
                     {t(`day.${step}.body`)}
                   </p>
                 </div>
-                <StatusChip
-                  phase="building"
-                  className="self-start justify-self-start"
-                />
               </li>
             ))}
           </ol>
@@ -95,7 +86,7 @@ export function HomePage() {
       <Section>
         <PageContainer className="reveal grid gap-10 md:grid-cols-[3fr_2fr] md:items-end">
           <h2 className="display-heading">{t("present.title")}</h2>
-          <div className="border-marigold flex flex-col items-start gap-4 border-s-4 ps-6">
+          <div className="border-highlight flex flex-col items-start gap-4 border-s-4 ps-6">
             <p className="text-lead">{t("present.body")}</p>
             <ArrowLink href="/features/attendance">
               {t("present.link")}
@@ -193,18 +184,9 @@ export function HomePage() {
               </li>
             ))}
           </ol>
-          <p className="text-muted-foreground">{t("pilot.pending")}</p>
         </PageContainer>
       </Section>
-
-      <Section surface="sheet" className="py-12 sm:py-16">
-        <PageContainer>
-          <h2 className="mb-6 text-2xl font-semibold">{t("roadmapTitle")}</h2>
-          <Roadmap />
-        </PageContainer>
-      </Section>
-
-      <Section>
+      <Section surface="sheet">
         <PageContainer width="reading">
           <h2 className="title-heading mb-8">{t("faq.title")}</h2>
           <Faq items={faq} />
@@ -212,6 +194,17 @@ export function HomePage() {
       </Section>
 
       <ClosingInvite />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+          })),
+        }}
+      />
     </>
   );
 }

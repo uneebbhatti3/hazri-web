@@ -1,3 +1,6 @@
+export { ParentsPage } from "./components/pages/parents";
+export { TeachersPage } from "./components/pages/teachers";
+export { PrincipalsPage } from "./components/pages/principals";
 export { FeesPage } from "./components/pages/fees";
 export { AttendancePage } from "./components/pages/attendance";
 export { FeaturesPage } from "./components/pages/features";
@@ -5,5 +8,9 @@ export { HomePage } from "./components/pages/home";
 export { PageContainer } from "./components/page-container";
 export { PreviewCaption } from "./components/preview-caption";
 export { Section } from "./components/section";
-export { StatusChip } from "./components/status-chip";
-export type { ProductPhase } from "./types";
+export { AboutPage } from "./components/pages/about";
+export { PrivacyPage, TermsPage } from "./components/pages/legal";
+export { NotFoundPage } from "./components/pages/not-found";
+export { PilotPage } from "./components/pages/pilot";
+export { PricingPage } from "./components/pages/pricing";
+export { SecurityPage } from "./components/pages/security";

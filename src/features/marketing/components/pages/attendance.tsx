@@ -8,7 +8,6 @@ import { LiveRegister } from "../live-register";
 import { PageContainer } from "../page-container";
 import { PageIntro } from "../page-intro";
 import { Section } from "../section";
-import { StatusChip } from "../status-chip";
 import { StatusMark } from "../status-mark";
 
 const TOPICS = ["edit", "parents", "summaries"] as const;
@@ -20,9 +19,7 @@ export function AttendancePage() {
 
   return (
     <>
-      <PageIntro title={t("title")} lead={t("lead")}>
-        <StatusChip phase="building" />
-      </PageIntro>
+      <PageIntro title={t("title")} lead={t("lead")} />
 
       <Section className="pt-0 sm:pt-0">
         <PageContainer width="reading">
@@ -56,7 +53,6 @@ export function AttendancePage() {
             items={TOPICS.map((id) => ({
               title: t(`topics.${id}.title`),
               body: t(`topics.${id}.body`),
-              phase: "building" as const,
             }))}
           />
         </PageContainer>

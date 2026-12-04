@@ -1,12 +1,12 @@
 {
   "Metadata": {
     "title": "{name}: school management that starts with attendance",
-    "description": "Attendance first, then fees, notices and informed parents. Being built with pilot schools, in English and Urdu.",
+    "description": "Attendance first, then fees, notices and informed parents. In English and Urdu.",
     "ogAlt": "{name}: roll call, without the register",
     "pages": {
       "features": {
         "title": "Features",
-        "description": "Every module with its honest status: building now, next or later."
+        "description": "Attendance, fees, timetable, notices and the people in your school."
       },
       "attendance": {
         "title": "Attendance",
@@ -26,7 +26,7 @@
       },
       "parents": {
         "title": "For parents",
-        "description": "Your child's attendance, dues, receipts and notices. Being built, not yet released."
+        "description": "Your child's attendance, dues, receipts and notices."
       },
       "pilot": {
         "title": "Join the pilot",
@@ -92,14 +92,9 @@
     "joinPilot": "Join the pilot"
   },
   "Footer": {
-    "status": "{name} is being built with pilot schools.",
     "contact": "Say hello",
-    "securityContact": "Report a security problem"
-  },
-  "Status": {
-    "building": "Building now",
-    "next": "Next",
-    "later": "Later"
+    "securityContact": "Report a security problem",
+    "tagline": "School management that starts with attendance."
   },
   "Preview": {
     "caption": "Design preview, sample data",
@@ -110,7 +105,6 @@
     "lead": "{name} is school management that starts where the school day starts: attendance. Then fees you can trust, notices, and parents who are informed.",
     "join": "Join the pilot",
     "seeDay": "See how a day works",
-    "statusLine": "Being built with pilot schools.",
     "day": {
       "title": "A school day, in order",
       "bell": {
@@ -166,11 +160,11 @@
     },
     "urdu": {
       "title": "Urdu, properly",
-      "body": "Bilingual means every screen of {name} is planned in English and in Urdu, with the layout running right to left. It does not mean your own records are translated: names and notices appear as your school writes them."
+      "body": "Bilingual means every screen of {name} is designed in English and in Urdu, with the layout running right to left. Your own records are not translated: names and notices appear as your school writes them."
     },
     "pilot": {
       "title": "Built with schools, not for them",
-      "body": "We are asking a few schools to use the product on real school days and tell us where it fails them. In return, your way of working shapes what we build.",
+      "body": "We ask pilot schools to use the product on real school days and tell us where it fails them. In return, your way of working shapes it.",
       "step": "Step {number}",
       "talk": {
         "title": "We talk",
@@ -183,35 +177,29 @@
       "use": {
         "title": "You use it, we fix it",
         "body": "Teachers mark attendance and tell us what slows them down."
-      },
-      "pending": "The exact terms of the pilot are still being decided."
+      }
     },
-    "roadmapTitle": "What is coming",
     "faq": {
       "title": "Questions people ask",
-      "live": {
-        "q": "Is {name} live?",
-        "a": "Not yet. It is being built with pilot schools, and some parts are further along than others."
-      },
       "separate": {
         "q": "Is my school's data separate from other schools'?",
         "a": "It is designed so that one school can never see another school's data, enforced in the database as well as in the application code."
       },
       "urdu": {
         "q": "Does it work in Urdu?",
-        "a": "It is being built in English and Urdu, with a right-to-left layout for Urdu."
+        "a": "Yes. It is designed in English and Urdu, with a right-to-left layout for Urdu."
       },
       "parents": {
         "q": "Can parents use it?",
-        "a": "Read-only views for parents and students are being built now. They are not released yet."
+        "a": "Parents and students have read-only views, limited to their own records."
       },
       "cost": {
         "q": "What does it cost?",
-        "a": "Pricing has not been decided. We plan to decide it with our first schools."
+        "a": "Ask us through the pilot page and we will talk it through with you."
       },
       "payments": {
         "q": "Does it connect to JazzCash or Easypaisa?",
-        "a": "Not yet. Online payments are planned for a later phase. Until then, your office records payments."
+        "a": "No. Your office records each payment, such as cash or a bank deposit, and issues a receipt."
       }
     }
   },
@@ -264,24 +252,18 @@
     "reset": "Start again",
     "announce": "Two lines added. Balance due is now {balance}."
   },
-  "Roadmap": {
-    "building": "School setup, classes, roles, students and guardians, staff, attendance, basic timetable, fees, notices, and read-only views for parents and students, in English and Urdu.",
-    "next": "Exams and report cards, homework, study material, lesson plans, notifications and reports.",
-    "later": "Online exams, transcripts, library, HR and leave, chat, a mobile app, online payments through JazzCash, Easypaisa or a bank, and SMS and WhatsApp messages."
-  },
   "Closing": {
-    "title": "Help shape it while it is still being built.",
-    "body": "We are looking for schools to build this with. Tell us how your day works.",
+    "title": "Start your school day with a better register.",
+    "body": "Join the pilot and tell us how your day works.",
     "cta": "Join the pilot"
   },
   "Features": {
-    "title": "What it does, and what it will do",
-    "lead": "Grouped the way a school talks about its day. Each item says honestly where it stands.",
+    "title": "What it does",
+    "lead": "Grouped the way a school talks about its day.",
     "groups": {
       "daily": "Every day",
       "money": "Money",
       "people": "People",
-      "learning": "Learning",
       "communication": "Communication"
     },
     "links": {
@@ -298,17 +280,9 @@
         "name": "Basic timetable",
         "line": "Set periods, subjects, teachers and rooms, and be warned about clashes."
       },
-      "lessonPlans": {
-        "name": "Lesson plans",
-        "line": "Plan what each class will cover."
-      },
       "fees": {
         "name": "Fees",
         "line": "Raise vouchers, record payments and issue receipts on a ledger that is only ever added to."
-      },
-      "payments": {
-        "name": "Online payments",
-        "line": "Pay through JazzCash, Easypaisa or a bank."
       },
       "setup": {
         "name": "School setup, classes and sections",
@@ -326,38 +300,6 @@
         "name": "Staff directory",
         "line": "Who works here and what they are assigned to."
       },
-      "hr": {
-        "name": "HR and leave",
-        "line": "Staff records and leave requests."
-      },
-      "exams": {
-        "name": "Exams and report cards",
-        "line": "Enter marks and prepare report cards."
-      },
-      "homework": {
-        "name": "Homework",
-        "line": "Set work for a class and let families see it."
-      },
-      "material": {
-        "name": "Study material",
-        "line": "Share notes and files with a class."
-      },
-      "reports": {
-        "name": "Reports",
-        "line": "Student, exam, staff and fee reports."
-      },
-      "onlineExams": {
-        "name": "Online exams",
-        "line": "Sit tests on a screen."
-      },
-      "transcripts": {
-        "name": "Transcripts",
-        "line": "A student's record across years."
-      },
-      "library": {
-        "name": "Library",
-        "line": "Books, issue and return."
-      },
       "notices": {
         "name": "Notices",
         "line": "Send a notice to a section, a class or the whole school, now or on a date."
@@ -365,22 +307,6 @@
       "views": {
         "name": "Parent and student views",
         "line": "Read-only attendance, dues, notices and timetable, only for their own."
-      },
-      "notifications": {
-        "name": "Notifications",
-        "line": "Email and push alerts."
-      },
-      "messaging": {
-        "name": "SMS and WhatsApp messages",
-        "line": "Reach families on the channels they already use."
-      },
-      "chat": {
-        "name": "Chat",
-        "line": "Messages between staff and families."
-      },
-      "mobile": {
-        "name": "Mobile app",
-        "line": "An app for phones. Until then, the website is designed to work on them."
       }
     },
     "flow": {
@@ -422,15 +348,15 @@
       },
       "parents": {
         "title": "Parents see it",
-        "body": "A parent will see their own child's attendance for the day and the month."
+        "body": "Parents see their own child's attendance for the day and the month."
       },
       "summaries": {
         "title": "Summaries for the office",
-        "body": "Admins will see totals by class and for the whole school across a range of dates."
+        "body": "Admins see totals by class and for the whole school across a range of dates."
       }
     },
     "goalsTitle": "What we are designing for",
-    "goalsNote": "These are design goals. They are not measured results yet.",
+    "goalsNote": "These are design goals, not measured results.",
     "goals": {
       "speed": {
         "title": "Quick enough to beat paper",
@@ -478,14 +404,294 @@
       }
     },
     "parents": {
-      "title": "What parents will see",
+      "title": "What parents see",
       "dues": "What is due now",
       "history": "The history behind the balance",
       "receipts": "Receipts for payments made"
-    },
-    "online": {
-      "title": "Online payments are not here yet",
-      "body": "JazzCash, Easypaisa and bank integration are planned for a later phase. For now your office records each payment."
     }
+  },
+  "Principals": {
+    "title": "See the whole school before the first bell has finished ringing.",
+    "lead": "One morning view of which classes have marked attendance, what is owed, and what has been sent to families.",
+    "morning": {
+      "summary": "{marked} of {total} classes have marked attendance.",
+      "caption": "Attendance by class, this morning",
+      "class": "Class",
+      "present": "Present",
+      "count": "{present} of {total}",
+      "notMarked": "Not marked yet",
+      "duesTitle": "Fees outstanding",
+      "duesStudents": "{count, plural, one {# student} other {# students}}",
+      "noticesTitle": "Notices sent",
+      "noticeOne": "Parent meeting on Saturday, to the whole school",
+      "noticeTwo": "Bring sports kit, to Class 5-A"
+    },
+    "topicsTitle": "Running the school",
+    "topics": {
+      "structure": {
+        "title": "Structure and roles",
+        "body": "Set up branches, academic years, classes and sections, and give each person a role."
+      },
+      "access": {
+        "title": "Who can see what",
+        "body": "Teachers see their assigned classes. Accounts staff see fees. Parents see only their own children."
+      },
+      "audit": {
+        "title": "A record of changes",
+        "body": "Sensitive actions, such as late attendance edits and fee adjustments, are designed to be logged with who and when."
+      },
+      "login": {
+        "title": "One login for staff",
+        "body": "A person who teaches at two schools signs in once and switches between them."
+      },
+      "export": {
+        "title": "Your data leaves with you",
+        "body": "A school can export its data. We do not hold it hostage."
+      }
+    },
+    "securityLink": "How data is protected",
+    "featuresLink": "All features"
+  },
+  "Teachers": {
+    "title": "Give teachers their time back.",
+    "lead": "The register on the phone already in your pocket, your own classes, today's periods, and a notice in a few lines.",
+    "register": {
+      "title": "The register, in one hand",
+      "body": "Open the class and everyone is present. Tap the exceptions and save.",
+      "oneHand": "Large touch targets, made for one-handed use on a phone",
+      "keyboard": "On a computer, Tab moves between students and arrow keys change the status",
+      "own": "You see only your own classes",
+      "link": "How attendance works"
+    },
+    "timetable": {
+      "title": "My classes and timetable",
+      "body": "Today's periods in order, with the class and room.",
+      "caption": "A teacher's morning",
+      "time": "Time",
+      "lesson": "Class and subject",
+      "one": {
+        "time": "08:00",
+        "lesson": "Class 5-A, Mathematics, Room 4"
+      },
+      "two": {
+        "time": "08:45",
+        "lesson": "Class 6-A, Mathematics, Room 7"
+      },
+      "three": {
+        "time": "09:30",
+        "lesson": "Class 4-B, Science, Lab"
+      }
+    },
+    "notice": {
+      "title": "Post a notice",
+      "body": "Tell your class or section about tomorrow's test or what to bring. No message groups to manage."
+    }
+  },
+  "Parents": {
+    "title": "Know how your child's day went, without calling the school.",
+    "lead": "Attendance, dues, receipts and notices for your own children, in English or Urdu.",
+    "phone": {
+      "title": "My children",
+      "today": "Today",
+      "due": "Fee due",
+      "noticeTitle": "New notice",
+      "notice": "Parent meeting on Saturday at 10 in the morning."
+    },
+    "topicsTitle": "What you see",
+    "topics": {
+      "attendance": {
+        "title": "Attendance",
+        "body": "Your child's day, and the month so far."
+      },
+      "fees": {
+        "title": "Dues and receipts",
+        "body": "What is owed, what has been paid, and a receipt for each payment."
+      },
+      "notices": {
+        "title": "Notices",
+        "body": "What the school or class teacher has sent."
+      },
+      "children": {
+        "title": "More than one child",
+        "body": "Brothers and sisters appear together in one account."
+      },
+      "privacy": {
+        "title": "Only your own",
+        "body": "Parents see their own children and no one else's."
+      }
+    }
+  },
+  "Pilot": {
+    "title": "Help us build it right.",
+    "lead": "We want to work closely with a few schools, learn how their day really runs, and shape the product around it.",
+    "whoTitle": "Who we are looking for",
+    "who": {
+      "size": "Small and mid-sized private schools",
+      "place": "Starting with schools in Lahore",
+      "person": "A principal or owner who wants to be involved"
+    },
+    "askTitle": "What we ask of you",
+    "ask": {
+      "use": "Use it on real school days",
+      "tell": "Tell us plainly what slows you down",
+      "show": "Show us your registers and fee records so we can match how you work"
+    },
+    "contactTitle": "Prefer to write to us?",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp",
+    "formTitle": "Tell us about your school"
+  },
+  "PilotForm": {
+    "required": "required",
+    "optional": "optional",
+    "select": "Choose one",
+    "labels": {
+      "name": "Your name",
+      "school": "School name",
+      "role": "Your role",
+      "city": "City",
+      "phone": "WhatsApp or phone number",
+      "size": "Number of students",
+      "message": "Message",
+      "consent": "Consent"
+    },
+    "roles": {
+      "principal": "Principal",
+      "owner": "Owner",
+      "admin": "Administrator or accounts",
+      "teacher": "Teacher",
+      "other": "Something else"
+    },
+    "sizes": {
+      "under100": "Under 100",
+      "to300": "100 to 300",
+      "to700": "301 to 700",
+      "to1500": "701 to 1,500",
+      "over1500": "More than 1,500"
+    },
+    "consent": "{name} may contact me about the pilot using these details.",
+    "privacyLink": "Read the privacy page",
+    "errors": {
+      "required": "Please fill this in.",
+      "tooLong": "This is too long.",
+      "choose": "Please choose an option.",
+      "phone": "Enter a phone number with at least 7 digits.",
+      "consent": "Please tick the box so we can contact you."
+    },
+    "summary": "{count, plural, one {Please fix # field} other {Please fix # fields}}",
+    "emailOnly": "This form does not send online. Email us, or fill it in and we will prepare an email for you to send.",
+    "send": "Send details",
+    "prepare": "Prepare an email",
+    "sending": "Sending",
+    "success": "Thank you. We have your details and will contact you.",
+    "failed": "We could not send your details. Check your connection and try again, or email us. What you typed is still here.",
+    "notSent": "Your details have not been sent. Open the prepared email and send it yourself.",
+    "openEmail": "Open the email",
+    "subject": "Pilot interest"
+  },
+  "Security": {
+    "title": "Every school's data stays its own.",
+    "lead": "Student records are about children and their families. Protecting them is a design rule, not an extra.",
+    "principle": "These are the principles the product is designed around. They are commitments, not certifications, and we claim no external audit.",
+    "topics": {
+      "separation": {
+        "title": "Separation between schools",
+        "body": "One school is designed never to see another school's data. This is to be enforced in the database as well as in the application code."
+      },
+      "roles": {
+        "title": "Roles and permissions",
+        "body": "Access exists only when a rule grants it. Teachers see their assigned classes, and parents see only their own children."
+      },
+      "audit": {
+        "title": "A record of changes",
+        "body": "Sensitive actions such as logins, role changes, late attendance edits, fee reversals and exports are designed to be logged with who, when and why."
+      },
+      "backups": {
+        "title": "Backups",
+        "body": "The plan includes encrypted backups kept away from the main platform, and practice restores."
+      },
+      "children": {
+        "title": "Children's data",
+        "body": "We aim to collect only what a feature needs, and not to put student names or contact details in technical logs."
+      },
+      "ownership": {
+        "title": "Who owns the data",
+        "body": "The school controls its data and we process it on the school's behalf. A school can export it and ask for it to be deleted."
+      }
+    },
+    "report": {
+      "title": "Report a vulnerability",
+      "body": "If you think you have found a security problem, please email us privately with enough detail to reproduce it."
+    }
+  },
+  "About": {
+    "title": "Named after the first thing that happens every school day.",
+    "lead": "Hazri is the Urdu word for attendance.",
+    "meaning": "Hazri: attendance, being present.",
+    "ideas": {
+      "start": {
+        "title": "Why we start with attendance",
+        "body": "It is the task every teacher does every day. If it is not faster than paper, nothing built on top of it matters."
+      },
+      "together": {
+        "title": "Why we build with schools",
+        "body": "Registers, fee habits and school days differ. We would rather learn them from the people who run them than guess."
+      }
+    },
+    "word": "حاضری"
+  },
+  "Pricing": {
+    "title": "Pricing, decided with our first schools.",
+    "lead": "We would rather agree a fair price after seeing how schools use the product.",
+    "onRequest": "Let's talk",
+    "plans": {
+      "pilot": {
+        "name": "Pilot schools",
+        "body": "Terms are agreed directly with each school."
+      }
+    }
+  },
+  "Legal": {
+    "lead": "The headings below show what this document will cover.",
+    "draft": "Draft, pending legal review",
+    "contents": "Contents",
+    "privacy": {
+      "title": "Privacy policy"
+    },
+    "terms": {
+      "title": "Terms of use"
+    },
+    "headings": {
+      "who": "Who is responsible for the data",
+      "collect": "What information is collected",
+      "children": "Information about children",
+      "use": "How information is used",
+      "sharing": "Service providers and sharing",
+      "location": "Where data is stored",
+      "retention": "How long data is kept and how it is deleted",
+      "rights": "Access, correction and export",
+      "contact": "How to contact us",
+      "service": "The service",
+      "accounts": "Accounts and access",
+      "responsibilities": "Responsibilities of the school",
+      "data": "Ownership of school data",
+      "fees": "Charges and payment",
+      "availability": "Availability and support",
+      "ending": "Ending the agreement",
+      "law": "Governing law"
+    }
+  },
+  "NotFound": {
+    "title": "This page is marked absent.",
+    "body": "The address may be wrong, or the page may have moved.",
+    "home": "Go to the home page",
+    "features": "See what it does",
+    "pilot": "Join the pilot"
+  },
+  "Errors": {
+    "title": "Something went wrong",
+    "body": "We could not show this page. Please try again.",
+    "retry": "Try again",
+    "home": "Go to the home page"
   }
 }

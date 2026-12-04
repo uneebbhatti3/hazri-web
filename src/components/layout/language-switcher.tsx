@@ -31,7 +31,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
                 "inline-flex min-h-11 min-w-11 items-center justify-center px-2.5",
                 locale === "ur" ? "text-base" : "text-sm",
                 locale === current
-                  ? "decoration-marigold font-semibold underline decoration-2 underline-offset-8"
+                  ? "decoration-highlight font-semibold underline decoration-2 underline-offset-8"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >

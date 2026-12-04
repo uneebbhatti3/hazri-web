@@ -7,28 +7,28 @@
 /*
  * Tokens from docs/design-system.md. The site ships light only. The dark values
  * are defined there and are added with the theme switch in Phase 2.
- * `paper` and `marigold` extend the set for the marketing site.
+ * A neutral, near-monochrome palette with a single blue accent.
  */
 :root {
   color-scheme: light;
 
   --background: #ffffff;
-  --foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --border: #cbd5e1;
-  --input: #64748b;
-  --primary: #0f766e;
+  --foreground: #111827;
+  --muted: #f6f7f8;
+  --muted-foreground: #4b5563;
+  --border: #e5e7eb;
+  --input: #6b7280;
+  --primary: #111827;
   --primary-foreground: #ffffff;
-  --ring: #0f766e;
+  --ring: #2563eb;
   --success: #15803d;
   --warning: #b45309;
   --danger: #b91c1c;
   --info: #1d4ed8;
 
-  --paper: #fbf8f1;
-  /* Decorative only: 1.96:1 on paper. Never text, never a meaningful shape. */
-  --marigold: #e8a838;
+  --paper: #ffffff;
+  /* The one accent: focus, the tick in the wordmark and short rules. */
+  --highlight: #2563eb;
 
   --radius: 0.5rem;
 }
@@ -48,7 +48,7 @@
   --color-danger: var(--danger);
   --color-info: var(--info);
   --color-paper: var(--paper);
-  --color-marigold: var(--marigold);
+  --color-highlight: var(--highlight);
 
   /* Names shadcn components expect, mapped onto the Hazri tokens. */
   --color-card: var(--background);

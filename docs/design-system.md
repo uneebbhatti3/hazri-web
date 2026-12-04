@@ -111,6 +111,25 @@ Rules:
 
 **Dark mode:** tokens are defined now so components are built correctly. Ship **light mode first**. Add a theme switch in Phase 2 using the `.dark` class. The scaffold's current `prefers-color-scheme` rule is replaced when tokens go in.
 
+### 2.1.1 Current light palette (minimal)
+
+This replaces the light values in the table and sketch above. The page is plain white with a cool grey for secondary surfaces, near-black for text and main actions, and one blue accent. `src/styles/globals.css` is the source of truth.
+
+| Token              | Value     | On white | On muted (`#F6F7F8`) |
+| ------------------ | --------- | -------- | -------------------- |
+| `foreground`       | `#111827` | 17.74    | 16.54                |
+| `muted-foreground` | `#4B5563` | 7.56     | 7.05                 |
+| `primary`          | `#111827` | 17.74    | 16.54                |
+| `highlight / ring` | `#2563EB` | 5.17     | 4.82                 |
+| `input`            | `#6B7280` | 4.83     | 4.51                 |
+| `success`          | `#15803D` | 5.02     | 4.68                 |
+| `warning`          | `#B45309` | 5.02     | 4.68                 |
+| `danger`           | `#B91C1C` | 6.47     | 6.03                 |
+| `info`             | `#1D4ED8` | 6.70     | 6.25                 |
+| `border`           | `#E5E7EB` | 1.24     | 1.15                 |
+
+`border` is decorative only. White on `primary` is 17.74. The accent on `primary` is 3.43, which is enough for a focus ring but not for text.
+
 ### 2.2 Typography
 
 | Role                | Latin (English)            | Urdu                                                     |

@@ -33,7 +33,7 @@ export function Logo({
           {endsInI ? "ı" : null}
           <Tick
             animate={animate}
-            className="text-primary absolute start-0 -top-[0.2em] size-[0.55em]"
+            className="text-highlight absolute start-0 -top-[0.2em] size-[0.55em]"
           />
         </span>
       </span>
