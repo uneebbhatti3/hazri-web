@@ -18,6 +18,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Hazri web: project conventions
 
+- **Read `docs/rules.md` first, every task. It overrides everything else.** No status labels, no "sample data" captions, no invented pages (no pilot page), short replies.
 - Read `docs/architecture.md` before adding code. Product and technical context is in `docs/prd.md` and `docs/trd.md`; follow `docs/design-system.md` and `docs/accessibility.md` for UI work. Features live in `src/features/<name>`; pages in `src/app` only compose them.
 - Layering: component -> hook (TanStack Query) -> service (Axios) -> `lib/api/client.ts`. Components never call services directly.
 - Never use `any`. Use `unknown` and narrow, or generated API types.

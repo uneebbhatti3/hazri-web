@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, integration]
+  push:
+    branches: [main, integration]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Enforces the branch flow: feat/* -> integration -> main.
+  branch-flow:
+    name: Branch flow
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check source and target branches
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          if [ "$BASE" = "main" ]; then
+            if [ "$HEAD" != "integration" ] && ! echo "$HEAD" | grep -Eq '^hotfix/'; then
+              echo "PRs into main must come from 'integration' (or a 'hotfix/*' branch). Got '$HEAD'."
+              exit 1
+            fi
+          elif [ "$BASE" = "integration" ]; then
+            if ! echo "$HEAD" | grep -Eq '^(feat|fix|chore|docs|refactor|test|hotfix)/'; then
+              echo "PRs into integration must come from feat/*, fix/*, chore/*, docs/*, refactor/*, test/* or hotfix/*. Got '$HEAD'."
+              exit 1
+            fi
+          fi
+          echo "Branch flow OK: $HEAD -> $BASE"
+
+  quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build

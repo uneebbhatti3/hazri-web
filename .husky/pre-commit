@@ -1,0 +1,11 @@
+branch="$(git rev-parse --abbrev-ref HEAD)"
+
+if [ "$branch" = "main" ] || [ "$branch" = "integration" ]; then
+  echo "✖ Direct commits to '$branch' are not allowed."
+  echo "  Create a branch first:  git switch -c feat/<short-name>"
+  exit 1
+fi
+
+# Formats staged files with Prettier, then lints them.
+# ESLint rejects explicit 'any' (and 'any' leaking in from untyped code).
+npx lint-staged
