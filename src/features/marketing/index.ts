@@ -1,3 +1,6 @@
+export { FeesPage } from "./components/pages/fees";
+export { AttendancePage } from "./components/pages/attendance";
+export { FeaturesPage } from "./components/pages/features";
 export { HomePage } from "./components/pages/home";
 export { PageContainer } from "./components/page-container";
 export { PreviewCaption } from "./components/preview-caption";

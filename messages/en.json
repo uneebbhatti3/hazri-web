@@ -1,7 +1,58 @@
 {
   "Metadata": {
     "title": "{name}: school management that starts with attendance",
-    "description": "Attendance first, then fees, notices and informed parents. Being built with pilot schools, in English and Urdu."
+    "description": "Attendance first, then fees, notices and informed parents. Being built with pilot schools, in English and Urdu.",
+    "ogAlt": "{name}: roll call, without the register",
+    "pages": {
+      "features": {
+        "title": "Features",
+        "description": "Every module with its honest status: building now, next or later."
+      },
+      "attendance": {
+        "title": "Attendance",
+        "description": "A register that starts with everyone present, so teachers tap only the exceptions."
+      },
+      "fees": {
+        "title": "Fees",
+        "description": "A fee ledger where mistakes are reversed on a new line and history is never rewritten."
+      },
+      "principals": {
+        "title": "For principals",
+        "description": "A morning view of attendance, dues and notices, with roles and an audit trail."
+      },
+      "teachers": {
+        "title": "For teachers",
+        "description": "The register on a phone, your classes and timetable, and notices."
+      },
+      "parents": {
+        "title": "For parents",
+        "description": "Your child's attendance, dues, receipts and notices. Being built, not yet released."
+      },
+      "pilot": {
+        "title": "Join the pilot",
+        "description": "Help build school management with us. Tell us about your school."
+      },
+      "security": {
+        "title": "Security",
+        "description": "How each school's data is designed to stay separate and protected."
+      },
+      "about": {
+        "title": "About",
+        "description": "Why we started with attendance, and why we build with schools."
+      },
+      "pricing": {
+        "title": "Pricing",
+        "description": "Pricing will be decided with our first schools."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Draft structure of the privacy policy, pending legal review."
+      },
+      "terms": {
+        "title": "Terms",
+        "description": "Draft structure of the terms, pending legal review."
+      }
+    }
   },
   "Common": {
     "language": "Language",
@@ -222,5 +273,219 @@
     "title": "Help shape it while it is still being built.",
     "body": "We are looking for schools to build this with. Tell us how your day works.",
     "cta": "Join the pilot"
+  },
+  "Features": {
+    "title": "What it does, and what it will do",
+    "lead": "Grouped the way a school talks about its day. Each item says honestly where it stands.",
+    "groups": {
+      "daily": "Every day",
+      "money": "Money",
+      "people": "People",
+      "learning": "Learning",
+      "communication": "Communication"
+    },
+    "links": {
+      "attendance": "How attendance works",
+      "fees": "How fees work",
+      "parents": "What parents see"
+    },
+    "modules": {
+      "attendance": {
+        "name": "Attendance",
+        "line": "Mark a class on your phone, starting from everyone present, and tap only the exceptions."
+      },
+      "timetable": {
+        "name": "Basic timetable",
+        "line": "Set periods, subjects, teachers and rooms, and be warned about clashes."
+      },
+      "lessonPlans": {
+        "name": "Lesson plans",
+        "line": "Plan what each class will cover."
+      },
+      "fees": {
+        "name": "Fees",
+        "line": "Raise vouchers, record payments and issue receipts on a ledger that is only ever added to."
+      },
+      "payments": {
+        "name": "Online payments",
+        "line": "Pay through JazzCash, Easypaisa or a bank."
+      },
+      "setup": {
+        "name": "School setup, classes and sections",
+        "line": "Create your school, its academic year, classes and sections."
+      },
+      "roles": {
+        "name": "Roles and permissions",
+        "line": "Decide who can see and do what. Teachers see only their own classes."
+      },
+      "students": {
+        "name": "Students and guardians",
+        "line": "One record per child, linked to guardians, including brothers and sisters."
+      },
+      "staff": {
+        "name": "Staff directory",
+        "line": "Who works here and what they are assigned to."
+      },
+      "hr": {
+        "name": "HR and leave",
+        "line": "Staff records and leave requests."
+      },
+      "exams": {
+        "name": "Exams and report cards",
+        "line": "Enter marks and prepare report cards."
+      },
+      "homework": {
+        "name": "Homework",
+        "line": "Set work for a class and let families see it."
+      },
+      "material": {
+        "name": "Study material",
+        "line": "Share notes and files with a class."
+      },
+      "reports": {
+        "name": "Reports",
+        "line": "Student, exam, staff and fee reports."
+      },
+      "onlineExams": {
+        "name": "Online exams",
+        "line": "Sit tests on a screen."
+      },
+      "transcripts": {
+        "name": "Transcripts",
+        "line": "A student's record across years."
+      },
+      "library": {
+        "name": "Library",
+        "line": "Books, issue and return."
+      },
+      "notices": {
+        "name": "Notices",
+        "line": "Send a notice to a section, a class or the whole school, now or on a date."
+      },
+      "views": {
+        "name": "Parent and student views",
+        "line": "Read-only attendance, dues, notices and timetable, only for their own."
+      },
+      "notifications": {
+        "name": "Notifications",
+        "line": "Email and push alerts."
+      },
+      "messaging": {
+        "name": "SMS and WhatsApp messages",
+        "line": "Reach families on the channels they already use."
+      },
+      "chat": {
+        "name": "Chat",
+        "line": "Messages between staff and families."
+      },
+      "mobile": {
+        "name": "Mobile app",
+        "line": "An app for phones. Until then, the website is designed to work on them."
+      }
+    },
+    "flow": {
+      "title": "How it fits together",
+      "caption": "You set the school up once. The people you add appear in the daily work, and each person sees only their part of it.",
+      "setup": {
+        "title": "School setup",
+        "body": "Year, classes, sections, roles"
+      },
+      "people": {
+        "title": "People",
+        "body": "Students, guardians, staff"
+      },
+      "daily": {
+        "title": "Daily work",
+        "body": "Attendance, timetable, fees, notices"
+      },
+      "views": {
+        "title": "Views",
+        "body": "Principal, teacher, parent, student"
+      }
+    }
+  },
+  "Attendance": {
+    "title": "Present by default. Tap the exceptions.",
+    "lead": "A class opens with everyone present. The teacher changes only the children who are absent, late or on leave, then saves.",
+    "statusesTitle": "Four statuses, and what each means",
+    "meanings": {
+      "present": "In class. This is where every student starts.",
+      "absent": "Not at school, with no approved leave.",
+      "late": "Arrived after the school's cut-off.",
+      "leave": "Away with approval."
+    },
+    "recordTitle": "After you save",
+    "topics": {
+      "edit": {
+        "title": "Edit window and audit trail",
+        "body": "Attendance can be corrected within a window the school sets. A later change records who made it and why."
+      },
+      "parents": {
+        "title": "Parents see it",
+        "body": "A parent will see their own child's attendance for the day and the month."
+      },
+      "summaries": {
+        "title": "Summaries for the office",
+        "body": "Admins will see totals by class and for the whole school across a range of dates."
+      }
+    },
+    "goalsTitle": "What we are designing for",
+    "goalsNote": "These are design goals. They are not measured results yet.",
+    "goals": {
+      "speed": {
+        "title": "Quick enough to beat paper",
+        "body": "Marking is designed so that a class of 40 takes under a minute."
+      },
+      "network": {
+        "title": "A slow connection",
+        "body": "Saving is designed to be safe to retry, so a dropped signal does not create a second record or lose what you marked."
+      }
+    },
+    "teachersLink": "See a teacher's day"
+  },
+  "Fees": {
+    "title": "A ledger that remembers everything and rewrites nothing.",
+    "lead": "Every charge, payment, discount and correction is its own line. The balance is simply the sum of them.",
+    "try": {
+      "title": "Try correcting a mistake",
+      "body": "The third line was typed with the wrong amount. Press the button: the old line stays, a reversal cancels it, and the right payment is added."
+    },
+    "topicsTitle": "How money is recorded",
+    "topics": {
+      "heads": {
+        "title": "Fee heads and plans",
+        "body": "Define tuition, admission, transport or exam fees, and which classes pay them."
+      },
+      "vouchers": {
+        "title": "Vouchers",
+        "body": "Raise monthly or term vouchers for a class or the whole school."
+      },
+      "receipts": {
+        "title": "Payments and receipts",
+        "body": "Record cash, bank deposit or other payments. Each one produces a receipt."
+      },
+      "concessions": {
+        "title": "Concessions and fines",
+        "body": "A sibling discount, waiver or fine is a visible line with a reason and the name of who added it."
+      },
+      "reversals": {
+        "title": "Reversals, not edits",
+        "body": "A mistake is cancelled with a reversal entry. History is not edited or removed."
+      },
+      "dues": {
+        "title": "Dues and defaulter lists",
+        "body": "List what is owed by class and date, and export it."
+      }
+    },
+    "parents": {
+      "title": "What parents will see",
+      "dues": "What is due now",
+      "history": "The history behind the balance",
+      "receipts": "Receipts for payments made"
+    },
+    "online": {
+      "title": "Online payments are not here yet",
+      "body": "JazzCash, Easypaisa and bank integration are planned for a later phase. For now your office records each payment."
+    }
   }
 }
