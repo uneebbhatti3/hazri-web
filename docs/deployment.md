@@ -14,7 +14,7 @@ Providers marked **Decided** were confirmed by you. **Proposed** means my recomm
 
 | Environment    | Branch / trigger            | Web                          | API                                   | Database               | Data               |
 | -------------- | --------------------------- | ---------------------------- | ------------------------------------- | ---------------------- | ------------------ |
-| **Local**      | your machine                | `localhost:3000`             | `localhost:4000`                      | Docker Postgres        | Seed data          |
+| **Local**      | your machine                | `localhost:3000`             | `localhost:8000`                      | Docker Postgres        | Seed data          |
 | **Preview**    | every `feat/*` pull request | Vercel preview URL (private) | Staging API, through the proxy (§4.2) | Neon `staging` branch  | **Synthetic only** |
 | **Staging**    | `integration`               | `staging.hazri.io`           | `api.staging.hazri.io`                | Neon `staging` branch  | **Synthetic only** |
 | **Production** | `main`                      | `hazri.io`                   | `api.hazri.io`                        | Neon production branch | Real school data   |
