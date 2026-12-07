@@ -1,7 +1,5 @@
 import axios from "axios";
 
-import { env } from "@/config/env";
-
 /**
  * The one Axios instance for the whole app. Feature services import this and
  * nothing else talks to the API directly.
@@ -10,7 +8,7 @@ import { env } from "@/config/env";
  * web origin in CORS and set its cookie domain accordingly (e.g. .hazri.io).
  */
 export const apiClient = axios.create({
-  baseURL: env.NEXT_PUBLIC_API_URL,
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
   withCredentials: true,
   timeout: 15_000,
   headers: { "Content-Type": "application/json" },
