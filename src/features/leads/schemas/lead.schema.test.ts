@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { leadSchema } from "./lead.schema.ts";
+import { type LeadInput, leadSchema, toContactRequest } from "./lead.schema.ts";
 
-const valid = {
+const valid: LeadInput = {
   name: "Ayesha Malik",
   school: "Roshan Grammar School",
   role: "principal",
@@ -34,6 +34,30 @@ test("rejects a bad email, phone or count", () => {
   );
   assert.equal(
     leadSchema.safeParse({ ...valid, students: "many" }).success,
+    false,
+  );
+});
+
+test("maps the form to the API body and drops empty fields", () => {
+  assert.deepEqual(toContactRequest({ ...valid, role: "admin" }), {
+    name: "Ayesha Malik",
+    schoolName: "Roshan Grammar School",
+    role: "OFFICE_STAFF",
+    email: "ayesha@example.com",
+    city: "Lahore",
+    phone: undefined,
+    studentCount: undefined,
+    message: undefined,
+  });
+  assert.equal(
+    toContactRequest({ ...valid, students: "640" }).studentCount,
+    640,
+  );
+});
+
+test("rejects zero students", () => {
+  assert.equal(
+    leadSchema.safeParse({ ...valid, students: "0" }).success,
     false,
   );
 });
