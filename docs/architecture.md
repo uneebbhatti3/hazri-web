@@ -15,17 +15,18 @@ component  ->  hook  ->  service  ->  apiClient  ->  hazri-api
 
 ## Folders
 
-| Path                           | Purpose                                                                           |
-| ------------------------------ | --------------------------------------------------------------------------------- |
-| `src/app/[locale]/(marketing)` | Public landing site                                                               |
-| `src/app/[locale]/(auth)`      | Login and signup, plain centred layout                                            |
-| `src/app/[locale]/(app)`       | Logged-in shell. Role sections (admin, teacher, parent) are added here            |
-| `src/features/<name>`          | One folder per backend module: components, hooks, services, schemas, types, utils |
-| `src/components/ui`            | shadcn components                                                                 |
-| `src/components/layout`        | Sidebar, header, language switcher                                                |
-| `src/lib`, `src/config`        | Shared helpers, API client, validated env, brand config                           |
-| `src/i18n`, `messages/`        | Locale routing and translation files                                              |
-| `e2e/` (later)                 | Playwright tests                                                                  |
+| Path                                 | Purpose                                                                           |
+| ------------------------------------ | --------------------------------------------------------------------------------- |
+| `src/app/[locale]/(marketing)`       | Public landing site                                                               |
+| `src/app/[locale]/(app)`             | The product. Everything behind or leading to sign-in lives here                   |
+| `src/app/[locale]/(app)/(auth)`      | Login and signup, plain centred layout, no session guard                          |
+| `src/app/[locale]/(app)/(protected)` | Logged-in shell with the session guard. Role sections are added here              |
+| `src/features/<name>`                | One folder per backend module: components, hooks, services, schemas, types, utils |
+| `src/components/ui`                  | shadcn components                                                                 |
+| `src/components/layout`              | Sidebar, header, language switcher                                                |
+| `src/lib`, `src/config`              | Shared helpers, API client, validated env, brand config                           |
+| `src/i18n`, `messages/`              | Locale routing and translation files                                              |
+| `e2e/` (later)                       | Playwright tests                                                                  |
 
 ## Feature rules
 
@@ -59,7 +60,8 @@ component  ->  hook  ->  service  ->  apiClient  ->  hazri-api
 - Fonts: Geist (Latin, everything), Noto Naskh Arabic (Urdu body), Noto Nastaliq Urdu (Urdu headings, Urdu pages only).
 - Public copy never says or hints that the product is under development, and there is no pilot page (see `AGENTS.md`). Unready pages stay hidden behind `siteFlags` in `src/config/site.ts`.
 - Animation uses Motion through `src/components/motion`: `Entrance` (page openings, movement only), `Reveal` (on scroll, never hides server HTML), `Lift` and `ScrollProgress`. All of it respects reduced motion.
-- Metadata comes from `src/lib/seo.ts`. Only the host in `siteConfig.domain` is indexable.
+- Metadata comes from `src/lib/seo.ts`. Only the production marketing host (`siteConfig.domain`) is indexable; app pages never are.
+- Marketing and product pages are served on the same host (`hazri.io`, locally `localhost:3000`). See [Deployment §4, Domains and flow](deployment.md#4-domains-and-flow).
 
 ## Data fetching
 

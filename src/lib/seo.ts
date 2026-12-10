@@ -23,7 +23,9 @@ export type PageKey =
   | "pricing"
   | "privacy"
   | "terms"
-  | "styleguide";
+  | "styleguide"
+  | "login"
+  | "signup";
 
 /** Only the production host may be indexed. Staging and previews may not. */
 export const isIndexableHost =
@@ -43,13 +45,13 @@ export function languageAlternates(path: string) {
   };
 }
 
-type Options = { index?: boolean };
+type Options = { index?: boolean; follow?: boolean };
 
 export async function buildMetadata(
   params: Promise<{ locale: string }>,
   path: string,
   page: PageKey | null,
-  { index = true }: Options = {},
+  { index = true, follow = false }: Options = {},
 ): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
@@ -89,7 +91,6 @@ export async function buildMetadata(
       description,
       images: [image],
     },
-    robots:
-      index && isIndexableHost ? undefined : { index: false, follow: false },
+    robots: index && isIndexableHost ? undefined : { index: false, follow },
   };
 }

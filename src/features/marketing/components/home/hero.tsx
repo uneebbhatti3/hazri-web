@@ -5,7 +5,6 @@ import { Badge } from "../kit/badge";
 import { Sky } from "../kit/sky";
 import { twoTone } from "../kit/two-tone";
 import { ButtonLink } from "../links";
-import { HeroDevices } from "../product-ui/hero-devices";
 
 const TRUST = ["urdu", "phone", "separate"] as const;
 
@@ -44,7 +43,20 @@ export function Hero() {
           ))}
         </ul>
       </div>
-      <HeroDevices className="mt-16 px-5 sm:px-8" />
+      <div className="mx-auto mt-16 max-w-5xl px-5 sm:px-8">
+        {/* controls give a pause button for the looping video (WCAG 2.2.2). */}
+        <video
+          src="/hazri-promo.mp4"
+          aria-label={t("video")}
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+          preload="metadata"
+          className="aspect-video w-full rounded-2xl border bg-black shadow-2xl"
+        />
+      </div>
     </Sky>
   );
 }
