@@ -1,11 +1,13 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { siteConfig } from "@/config/site";
 
+export const metadata: Metadata = { robots: { index: false, follow: false } };
+
 // App shell for logged-in users. The auth guard goes here once hazri-api
-// exposes a session endpoint. Role sections (admin, teacher, parent) will be
-// added as sibling folders next to dashboard.
+// exposes a session endpoint. Every product page lives under /dashboard.
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col">

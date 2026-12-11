@@ -59,7 +59,9 @@ component  ->  hook  ->  service  ->  apiClient  ->  hazri-api
 - Fonts: Geist (Latin, everything), Noto Naskh Arabic (Urdu body), Noto Nastaliq Urdu (Urdu headings, Urdu pages only).
 - Public copy never says or hints that the product is under development, and there is no pilot page (see `AGENTS.md`). Unready pages stay hidden behind `siteFlags` in `src/config/site.ts`.
 - Animation uses Motion through `src/components/motion`: `Entrance` (page openings, movement only), `Reveal` (on scroll, never hides server HTML), `Lift` and `ScrollProgress`. All of it respects reduced motion.
-- Metadata comes from `src/lib/seo.ts`. Only the host in `siteConfig.domain` is indexable.
+- Metadata comes from `src/lib/seo.ts`. Absolute URLs (canonical, Open Graph, sitemap, email links) are built from `siteConfig.url` (`NEXT_PUBLIC_SITE_URL`). Only the host in `siteConfig.domain` is indexable.
+- Marketing layouts and pages never read cookies or headers, so they stay statically rendered.
+- Product pages behind login live under `/dashboard/...` in `(app)` and are `noindex`; `robots.txt` disallows `/dashboard`. Auth pages are top-level: `/login`, `/signup`, `/verify`, `/onboarding`, `/forgot-password`, `/reset-password`, `/invite`.
 
 ## Data fetching
 

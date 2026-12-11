@@ -84,13 +84,13 @@ Never ship a destructive migration in the same release as the code change that s
 | `staging.hazri.io`     | Vercel (`integration`)  | Staging web                                     |
 | `api.staging.hazri.io` | Render (staging API)    | Staging API                                     |
 
-DNS is managed in Hostinger's DNS zone for `hazri.io`. Copy the exact record values that Vercel and Render show when you add each domain. Do not guess them. Keep Hostinger's nameservers unless you later move DNS to Cloudflare. Tenant subdomains (`schoolname.hazri.io`) are not part of V1.
+DNS is managed in Hostinger's DNS zone for `hazri.io`. Copy the exact record values that Vercel and Render show when you add each domain. Do not guess them. Keep Hostinger's nameservers unless you later move DNS to Cloudflare. There is no app subdomain and no per-school subdomain: the marketing site and the product are both served from `hazri.io`.
 
 ### 4.2 How the browser reaches the API
 
 **Recommended: same-origin proxy.** The browser calls `/api/...` on the web origin, and Next.js rewrites those requests to the API origin on the server side.
 
-- The session cookie is **host-only** on `hazri.io` (no `Domain` attribute) and can use the `__Host-` prefix. Staging and production cookies can never leak to each other, because the hostnames differ.
+- The session cookie is `HttpOnly`, `Secure`, `SameSite=Lax` and **host-only** on `hazri.io` (no `Domain` attribute), and can use the `__Host-` prefix. Staging and production cookies can never leak to each other, because the hostnames differ.
 - **No CORS** is needed for the web app, and `proxy.ts` can see the cookie to redirect signed-out users.
 - The API still serves the mobile app directly at `api.hazri.io` with token authentication.
 - Large uploads should go straight to R2 using signed URLs, not through the proxy. Check the request size and timeout limits of your Vercel plan.
@@ -107,7 +107,7 @@ Secrets live **only** in the providers' dashboards (Vercel, Render, GitHub Actio
 
 | Variable                          | Scope          | Production             | Preview / staging              |
 | --------------------------------- | -------------- | ---------------------- | ------------------------------ |
-| `NEXT_PUBLIC_APP_URL`             | public         | `https://hazri.io`     | `https://staging.hazri.io`     |
+| `NEXT_PUBLIC_SITE_URL`            | public         | `https://hazri.io`     | `https://staging.hazri.io`     |
 | `NEXT_PUBLIC_API_URL`             | public         | `/api` or API URL      | `/api` or staging API URL      |
 | `API_ORIGIN`                      | server only    | `https://api.hazri.io` | `https://api.staging.hazri.io` |
 | `SENTRY_DSN`, `SENTRY_AUTH_TOKEN` | server / build | web project            | staging project                |

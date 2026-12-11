@@ -27,7 +27,7 @@ export type PageKey =
 
 /** Only the production host may be indexed. Staging and previews may not. */
 export const isIndexableHost =
-  new URL(process.env.NEXT_PUBLIC_APP_URL as string).host === siteConfig.domain;
+  new URL(siteConfig.url).host === siteConfig.domain;
 
 export function localeUrl(locale: Locale, path: string) {
   const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;

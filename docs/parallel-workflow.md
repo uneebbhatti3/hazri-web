@@ -34,7 +34,6 @@ Each new worktree gets a copy of `.env` (from `.worktreeinclude`). These setting
    If that branch already has an open PR, update it with `git push --force-with-lease`.
 3. Expect conflicts in:
    - the i18n message files: `messages/en.json`, `messages/ur.json`
-   - the app-route allowlist in `src/proxy.ts`
    - the navigation config: `src/components/layout/navigation.ts`
    - `package.json` and `package-lock.json`
 
@@ -45,6 +44,6 @@ git worktree list
 git worktree remove <path>   # for leftovers whose branch is merged
 ```
 
-## Vercel previews
+## Local URLs
 
-Preview URLs match neither production hostname, so `src/proxy.ts` serves everything there without host redirects. (The proxy does not route by hostname yet; this applies once it does.)
+Everything runs on one origin. Each worktree's `.env.local` sets `NEXT_PUBLIC_SITE_URL=http://localhost:<PORT>`. New product routes go under `/dashboard/...`.

@@ -30,10 +30,10 @@ After that, every change goes through a `feat/*` branch.
 
 ### Environment variables
 
-| Variable              | Purpose                                                                   |
-| --------------------- | ------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_API_URL` | Base URL of hazri-api                                                     |
-| `NEXT_PUBLIC_APP_URL` | This site's own URL. Only `https://hazri.io` is indexed by search engines |
+| Variable               | Purpose                                                                   |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`  | Base URL of hazri-api                                                     |
+| `NEXT_PUBLIC_SITE_URL` | This site's own URL. Only `https://hazri.io` is indexed by search engines |
 
 ## Scripts
 
@@ -74,7 +74,7 @@ The repository is public, so rulesets are available on the free plan.
 
 1. Import the `hazri-web` repository. Production branch: `main`.
 2. Domains: `hazri.io` -> production. Assign `staging.hazri.io` to the `integration` branch.
-3. Environment variables (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_APP_URL`): set **Production** values for the live API and **Preview** values for the staging API. Preview must never point at the production database or API, and previews should stay private (see `docs/deployment.md`).
+3. Environment variables (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL`): set **Production** values for the live API and **Preview** values for the staging API. Preview must never point at the production database or API, and previews should stay private (see `docs/deployment.md`).
 4. Deployments are gated by the merge rules: only code that passed the CI checks can reach `integration` or `main`.
 5. Vercel's Hobby plan is for non-commercial use. A commercial product needs a paid plan.
 

@@ -2,7 +2,8 @@
 export const siteConfig = {
   name: "Hazri",
   domain: "hazri.io",
-  url: "https://hazri.io",
+  // https://hazri.io in production, http://localhost:<PORT> locally.
+  url: process.env.NEXT_PUBLIC_SITE_URL as string,
   contact: {
     hello: "hello@hazri.io",
     security: "security@hazri.io",
