@@ -43,3 +43,6 @@ next-env.d.ts
 
 # browser tool output
 .playwright-mcp/
+
+# Claude Code worktrees (one per parallel session)
+.claude/worktrees/

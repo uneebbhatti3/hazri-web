@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Parallel sessions' worktrees are linted from inside each worktree.
+    ".claude/worktrees/**",
     // Code generated from the API's OpenAPI spec is never hand-edited.
     "src/lib/api/generated/**",
   ]),

@@ -1,0 +1,6 @@
+{
+  "worktree": { "baseRef": "head" },
+  "permissions": {
+    "allow": ["Bash(npm run *)", "Bash(git status)", "Bash(git diff *)"]
+  }
+}
