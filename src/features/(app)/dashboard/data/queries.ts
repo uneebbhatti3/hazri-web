@@ -23,6 +23,7 @@ import {
   TODAY,
   type School,
 } from "@/lib/mock/school";
+import { coverFor } from "@/lib/mock/timetable";
 
 let model: School | undefined;
 
@@ -48,7 +49,7 @@ export const getKpis = () => load(kpis);
 
 export const getHeadcount = () => load(headcount);
 
-export const getNeedsAttention = () => load(needsAttention);
+export const getNeedsAttention = () => load((s) => needsAttention(s, coverFor));
 
 export const getFeeCollection = () =>
   load((s) => ({
@@ -65,7 +66,7 @@ export const getAttendanceTrend = () => load(attendanceTrend);
 
 export const getClassAttendance = () => load(classAttendance);
 
-export const getStaffToday = () => load(staffToday);
+export const getStaffToday = () => load((s) => staffToday(s, coverFor));
 
 export const getExams = () => load(() => exams);
 

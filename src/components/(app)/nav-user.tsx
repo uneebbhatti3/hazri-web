@@ -44,7 +44,9 @@ function UserSummary({
       <div className="grid flex-1 text-start text-sm leading-tight">
         <span className="flex items-center gap-1.5">
           <span className="truncate font-medium">{user.name}</span>
-          <Badge variant="secondary">{roleLabel}</Badge>
+          <Badge className="rounded-md" variant="secondary">
+            {roleLabel}
+          </Badge>
         </span>
         <span className="truncate text-xs">{user.email}</span>
       </div>
@@ -72,7 +74,6 @@ export function NavUser({
             variant="ghost"
             size="icon"
             aria-label={t("header.userMenu")}
-            className="rounded-full"
           />
         }
       >

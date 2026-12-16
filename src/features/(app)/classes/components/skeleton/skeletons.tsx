@@ -28,7 +28,7 @@ export function SummarySkeleton() {
     <Loading className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
       {repeat(6, (i) => (
         <Card key={i} size="sm" className="flex-row items-center gap-3 px-4">
-          <Skeleton className="size-10 rounded-lg" />
+          <Skeleton className="size-10" />
           <div className="grid gap-1.5">
             <Skeleton className="h-6 w-14" />
             <Skeleton className="h-3 w-24" />
@@ -50,7 +50,7 @@ export function AttentionSkeleton() {
         <CardContent className="grid gap-1">
           {repeat(3, (i) => (
             <div key={i} className="flex items-center gap-3 p-2">
-              <Skeleton className="size-8 rounded-lg" />
+              <Skeleton className="size-8" />
               <Skeleton className="h-4 flex-1" />
               <Skeleton className="h-5 w-6" />
             </div>
@@ -74,7 +74,7 @@ export function ChartSkeleton() {
             {[90, 95, 92, 94, 88, 91, 93, 89, 90, 87].map((h, i) => (
               <Skeleton
                 key={i}
-                className="flex-1 rounded-sm"
+                className="flex-1"
                 style={{ height: `${h}%` }}
               />
             ))}
@@ -132,10 +132,10 @@ export function SheetBodySkeleton() {
     <Loading className="grid gap-3">
       <div className="grid grid-cols-2 gap-3">
         {repeat(4, (i) => (
-          <Skeleton key={i} className="h-16 rounded-lg" />
+          <Skeleton key={i} className="h-16" />
         ))}
       </div>
-      <Skeleton className="h-32 rounded-lg" />
+      <Skeleton className="h-32" />
     </Loading>
   );
 }

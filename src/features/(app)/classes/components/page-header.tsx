@@ -15,7 +15,7 @@ async function Term() {
     getFormatter(),
   ]);
   return (
-    <Badge variant="outline" className="text-muted-foreground">
+    <Badge variant="outline" className="text-muted-foreground rounded-md">
       <CalendarRange aria-hidden="true" />
       {t("term", { year, term: format.number(term) })}
     </Badge>

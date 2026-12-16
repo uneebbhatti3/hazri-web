@@ -187,6 +187,7 @@ Button, Input, Textarea, Label, Form (react-hook-form + Zod), Select, Checkbox, 
 
 - **Use only shadcn components for UI primitives.** No native `<select>`, `<input>`, `<textarea>`, `<button>`, `<progress>` or `<table>`, and no hand-styled chips, cards, bars or empty messages. Use Select, Input, Textarea, Checkbox, Radio group, Switch, Button, Progress, Table, Badge, Card and Empty instead. If the one you need is missing, add it with `npx shadcn@latest add <name>` rather than building it by hand. Marketing-only effects (Magic UI) are the one exception.
 - Every card that loads data has three designed states: a skeleton while loading, an `Empty` when there is nothing to show, and an error state with a retry.
+- **In the app, shadcn components keep their default styling** (see `docs/rules.md` section 8). Only the landing page may restyle them.
 - They live in `src/components/ui`. Edit them for tokens, RTL and accessibility, but keep the structure so upstream updates remain easy.
 - After adding any shadcn component, **convert physical classes to logical ones** (`ml-` to `ms-`, `pl-` to `ps-`, `left-` to `start-`, `text-left` to `text-start`) and check it in Urdu.
 

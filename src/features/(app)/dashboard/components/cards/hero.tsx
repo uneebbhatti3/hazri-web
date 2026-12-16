@@ -64,7 +64,9 @@ export async function Hero() {
         <p className="text-sm text-white/70">{t(`hero.${greeting}`)}</p>
         <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-2xl font-semibold">
           {school.name}
-          <Badge variant="secondary">{t(`roles.${currentRole}`)}</Badge>
+          <Badge className="rounded-md" variant="secondary">
+            {t(`roles.${currentRole}`)}
+          </Badge>
         </h1>
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/70">
           <span className="inline-flex items-center gap-1.5">

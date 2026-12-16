@@ -57,7 +57,7 @@ export function StatCardsSkeleton() {
     >
       {repeat(4, (i) => (
         <Card key={i} size="sm" className="flex-row items-center gap-4 px-4">
-          <Skeleton className="size-12 rounded-lg" />
+          <Skeleton className="size-12" />
           <div className="grid gap-2">
             <Skeleton className="h-7 w-16" />
             <Skeleton className="h-4 w-24" />
@@ -73,7 +73,7 @@ export function CalendarSkeleton() {
     <SkeletonCard action={false}>
       <div className="grid grid-cols-7 gap-1">
         {repeat(35, (i) => (
-          <Skeleton key={i} className="h-10 rounded-md" />
+          <Skeleton key={i} className="h-10" />
         ))}
       </div>
     </SkeletonCard>
@@ -85,7 +85,7 @@ export function NeedsAttentionSkeleton() {
     <SkeletonCard action={false} className="gap-1 sm:grid-cols-2">
       {repeat(6, (i) => (
         <div key={i} className="flex items-center gap-3 p-2">
-          <Skeleton className="size-8 rounded-lg" />
+          <Skeleton className="size-8" />
           <Skeleton className="h-4 flex-1" />
           <Skeleton className="h-5 w-6" />
         </div>
@@ -103,11 +103,7 @@ export function FeeCollectionSkeleton() {
       </div>
       <div className="flex h-64 items-end gap-2 ps-12">
         {[78, 80, 79, 81, 77, 76, 75, 70, 52, 0, 0, 0].map((h, i) => (
-          <Skeleton
-            key={i}
-            className="flex-1 rounded-sm"
-            style={{ height: `${h}%` }}
-          />
+          <Skeleton key={i} className="flex-1" style={{ height: `${h}%` }} />
         ))}
       </div>
     </SkeletonCard>
@@ -119,7 +115,7 @@ export function FeeDuesSkeleton() {
     <SkeletonCard>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4">
         {repeat(4, (i) => (
-          <Skeleton key={i} className="h-16 rounded-lg" />
+          <Skeleton key={i} className="h-16" />
         ))}
       </div>
       {repeat(6, (i) => (
@@ -132,7 +128,7 @@ export function FeeDuesSkeleton() {
 export function AttendanceTrendSkeleton() {
   return (
     <SkeletonCard>
-      <Skeleton className="h-56 w-full rounded-lg" />
+      <Skeleton className="h-56 w-full" />
       <Skeleton className="h-3 w-32" />
     </SkeletonCard>
   );
@@ -151,7 +147,7 @@ export function ClassAttendanceSkeleton() {
             <Skeleton className="h-4 w-16" />
             <Skeleton className="h-3 w-14" />
           </div>
-          <Skeleton className="h-2 rounded-full" />
+          <Skeleton className="h-2" />
           <Skeleton className="h-4" />
         </div>
       ))}
@@ -175,10 +171,10 @@ export function StaffTodaySkeleton() {
     <SkeletonCard>
       <div className="grid grid-cols-3 gap-2">
         {repeat(3, (i) => (
-          <Skeleton key={i} className="h-16 rounded-lg" />
+          <Skeleton key={i} className="h-16" />
         ))}
       </div>
-      <Skeleton className="h-9 rounded-lg" />
+      <Skeleton className="h-9" />
       {repeat(8, (i) => (
         <Row key={i} />
       ))}
@@ -189,7 +185,7 @@ export function StaffTodaySkeleton() {
 export function ExamsSkeleton() {
   return (
     <SkeletonCard>
-      <Skeleton className="h-20 rounded-lg" />
+      <Skeleton className="h-20" />
       {repeat(5, (i) => (
         <Row key={i} end="w-20" />
       ))}
@@ -225,7 +221,7 @@ export function HeroSkeleton() {
       </div>
       <div className="grid gap-3 md:grid-cols-3">
         {repeat(3, (i) => (
-          <Skeleton key={i} className="h-32 rounded-lg" />
+          <Skeleton key={i} className="h-32" />
         ))}
       </div>
       <Skeleton className="h-9 w-96 max-w-full" />
@@ -234,5 +230,5 @@ export function HeroSkeleton() {
 }
 
 export function HeaderItemSkeleton({ className }: { className?: string }) {
-  return <Skeleton className={cn("h-8 rounded-md", className)} />;
+  return <Skeleton className={cn("h-8", className)} />;
 }

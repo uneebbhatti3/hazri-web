@@ -43,3 +43,9 @@ Do not put **real-sounding customer proof** on the site: named customer logos, q
 ## 7. Code rules (unchanged)
 
 No `any`. Only shadcn components for UI primitives (Select, Input, Textarea, Checkbox, Radio group, Button, Badge, Progress, Card, Empty and so on). No native form controls or hand-styled lookalikes; add a missing one with `npx shadcn@latest add`. Logical Tailwind classes only. Strings in `messages/en.json` and `messages/ur.json`. Follow `docs/architecture.md` and `docs/design-system.md`. Never use `--no-verify`. `format`, `lint`, `typecheck` and `build` pass before each commit.
+
+## 8. Component styling in the app
+
+- In the product (`src/app`'s `(app)` routes and `src/features/(app)`), use shadcn components exactly as they are. Do not restyle them: no radius, shadow, size or colour overrides through `className` (for example `rounded-md` on a Button or Badge, or a custom pill), and do not edit `src/components/ui` to change how a component looks.
+- If a component does not look right for a screen, pick the variant or size it already has, or a different component. Spacing and layout classes around a component are fine.
+- This rule is for the app only. The landing page and the rest of the marketing site may style components as the design needs.

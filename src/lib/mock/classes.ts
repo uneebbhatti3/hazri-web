@@ -49,6 +49,8 @@ type State = {
   sections: SectionConfig[];
   teachers: Teacher[];
   metrics: Map<string, Metrics>;
+  /** Teacher of each subject in each seeded section, `${sectionId}:${subject}`. */
+  subjectTeachers: Map<string, string>;
 };
 
 // ---------------------------------------------------------------------------
@@ -163,18 +165,35 @@ function seed(): State {
     room: `Room ${c.grade * 10 + (i % 2) + 1}`,
     capacity: CAPACITY[c.name] ?? DEFAULT_CAPACITY,
   }));
+  // Subjects go round the staff list in order, so every teacher gets about the same number.
+  const subjectTeachers = new Map<string, string>();
+  let turn = 0;
+  for (const cfg of sections) {
+    const wing = classes.find((c) => c.id === cfg.classId)!.wing;
+    for (const subject of SUBJECTS[wing]) {
+      subjectTeachers.set(
+        `${cfg.id}:${subject}`,
+        teachers[turn++ % teachers.length]!.id,
+      );
+    }
+  }
   return {
     school,
     classes,
     sections,
     teachers,
     metrics: computeMetrics(school),
+    subjectTeachers,
   };
 }
 
 // One copy per server, shared by pages and actions.
 const g = globalThis as unknown as { __hazriClasses?: State };
-const state = () => (g.__hazriClasses ??= seed());
+// A dev server keeps this across hot reloads: rebuild it when the code changed its shape.
+const state = () =>
+  (g.__hazriClasses = g.__hazriClasses?.subjectTeachers
+    ? g.__hazriClasses
+    : seed());
 
 // ---------------------------------------------------------------------------
 // Derivation
@@ -229,8 +248,15 @@ function view(st: State, cfg: SectionConfig): SectionView {
 function subjectsOf(st: State, v: SectionView) {
   const wing = v.wing;
   return SUBJECTS[wing].map((name, k) => {
-    const t = st.teachers[(hash(v.id) + k * 7) % st.teachers.length]!;
-    return { name, teacherId: t.id, teacherName: t.name };
+    // A section added later has no seeded teachers yet, so it falls back to a stable pick.
+    const id =
+      st.subjectTeachers.get(`${v.id}:${name}`) ??
+      st.teachers[(hash(v.id) + k * 7) % st.teachers.length]!.id;
+    return {
+      name,
+      teacherId: id,
+      teacherName: st.teachers.find((t) => t.id === id)!.name,
+    };
   });
 }
 
@@ -243,6 +269,13 @@ function inScope(st: State, v: SectionView, scope: Scope) {
     subjectsOf(st, v).some((s) => s.teacherId === scope.teacherId)
   );
 }
+
+// Synchronous reads for other mock modules (the timetable). They skip latency and scenarios.
+export const peekSections = () => allViews(state());
+export const peekSubjects = (v: SectionView) => subjectsOf(state(), v);
+export const peekTeachers = () => state().teachers;
+export const peekSchool = () => state().school;
+export const peekWingSubjects = (wing: Wing) => SUBJECTS[wing];
 
 // ---------------------------------------------------------------------------
 // Async client (the mock adapter)
