@@ -1,17 +1,5 @@
-import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { OwnerDashboard } from "@/features/(app)/dashboard";
 
-import { routing } from "@/i18n/routing";
-
-export default async function DashboardPage({
-  params,
-}: PageProps<"/[locale]/dashboard">) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
-
-  const t = await getTranslations("Dashboard");
-
-  return <h1 className="text-2xl font-semibold">{t("title")}</h1>;
+export default function DashboardPage() {
+  return <OwnerDashboard />;
 }

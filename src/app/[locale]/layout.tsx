@@ -19,6 +19,7 @@ import { DirectionProvider } from "@/providers/direction-provider";
 import { QueryProvider } from "@/providers/query-provider";
 
 import "@/styles/globals.css";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({
@@ -77,6 +78,9 @@ export default async function LocaleLayout({
     Ledger: messages.Ledger,
     Errors: messages.Errors,
     Contact: messages.Contact,
+    Auth: messages.Auth,
+    Dashboard: messages.Dashboard,
+    AppNav: messages.AppNav,
   };
   // The Urdu font variables are attached to Urdu pages only.
   const fonts = [
@@ -97,7 +101,9 @@ export default async function LocaleLayout({
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={clientMessages}>
           <DirectionProvider direction={direction}>
-            <QueryProvider>{children}</QueryProvider>
+            <QueryProvider>
+              <TooltipProvider>{children}</TooltipProvider>
+            </QueryProvider>
           </DirectionProvider>
         </NextIntlClientProvider>
       </body>

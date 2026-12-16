@@ -42,4 +42,4 @@ Do not put **real-sounding customer proof** on the site: named customer logos, q
 
 ## 7. Code rules (unchanged)
 
-No `any`. Logical Tailwind classes only. Strings in `messages/en.json` and `messages/ur.json`. Follow `docs/architecture.md` and `docs/design-system.md`. Never use `--no-verify`. `format`, `lint`, `typecheck` and `build` pass before each commit.
+No `any`. Only shadcn components for UI primitives (Select, Input, Textarea, Checkbox, Radio group, Button, Badge, Progress, Card, Empty and so on). No native form controls or hand-styled lookalikes; add a missing one with `npx shadcn@latest add`. Logical Tailwind classes only. Strings in `messages/en.json` and `messages/ur.json`. Follow `docs/architecture.md` and `docs/design-system.md`. Never use `--no-verify`. `format`, `lint`, `typecheck` and `build` pass before each commit.

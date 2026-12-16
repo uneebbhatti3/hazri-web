@@ -80,4 +80,4 @@ The repository is public, so rulesets are available on the free plan.
 
 ## Not set up yet (add when needed)
 
-Playwright tests in `e2e/` and the auth guard in `src/app/[locale]/(app)/layout.tsx`.
+Playwright tests in `e2e/`.

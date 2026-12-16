@@ -3,6 +3,7 @@ export { ContactPage } from "./components/pages/contact";
 export { FeatureDetailPage } from "./components/pages/feature-detail";
 export { FeaturesPage } from "./components/pages/features";
 export { HomePage } from "./components/pages/home";
+export { HeroDevices } from "./components/product-ui/hero-devices";
 export { PrivacyPage, TermsPage } from "./components/pages/legal";
 export { NotFoundPage } from "./components/pages/not-found";
 export { PricingPage } from "./components/pages/pricing";
