@@ -17,7 +17,7 @@ export function StatusChip({ status }: { status: SectionStatus }) {
   const t = useTranslations("Classes.status");
   const { icon: Icon, tone } = STATUS[status];
   return (
-    <Badge variant="outline" className={cn("gap-1", tone)}>
+    <Badge variant="outline" className={cn("gap-1 rounded-md", tone)}>
       <Icon aria-hidden="true" className="size-3" />
       {t(status)}
     </Badge>

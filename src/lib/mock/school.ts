@@ -381,19 +381,16 @@ const STAFF_ROSTER: readonly Omit<StaffMember, "status" | "substitute">[] = [
   })),
 ];
 
-/** Who is not in today. Everyone else is present. */
-const STAFF_AWAY: Record<
-  string,
-  { status: StaffStatus; substitute: string | null }
-> = {
-  "t-04": { status: "leave", substitute: null },
-  "t-11": { status: "absent", substitute: "t-19" },
-  "t-17": { status: "leave", substitute: null },
-  "t-23": { status: "absent", substitute: null },
-  "t-30": { status: "absent", substitute: "t-08" },
-  "t-38": { status: "absent", substitute: null },
-  "a-02": { status: "leave", substitute: null },
-  "g-03": { status: "absent", substitute: null },
+/** Who is not in today. Everyone else is present. Who covers an absent teacher comes from the timetable. */
+const STAFF_AWAY: Record<string, { status: StaffStatus }> = {
+  "t-04": { status: "leave" },
+  "t-11": { status: "absent" },
+  "t-17": { status: "leave" },
+  "t-23": { status: "absent" },
+  "t-30": { status: "absent" },
+  "t-38": { status: "absent" },
+  "a-02": { status: "leave" },
+  "g-03": { status: "absent" },
 };
 
 /** Leave requests waiting for approval. */
@@ -501,7 +498,7 @@ export function buildSchool() {
   const staff: StaffMember[] = STAFF_ROSTER.map((m) => ({
     ...m,
     status: STAFF_AWAY[m.id]?.status ?? "present",
-    substitute: STAFF_AWAY[m.id]?.substitute ?? null,
+    substitute: null,
   }));
   return {
     classes,
@@ -667,14 +664,27 @@ export function classTrend(s: School, classId: string) {
 }
 
 /** Staff counts and who is away, with substitutes for absent teachers. */
-export function staffToday(s: School) {
+/** Who covers an away teacher today, as the timetable sees it. */
+export type Cover = (teacherId: string) => {
+  /** Whoever covers the teacher's periods (the first, when several do). */
+  by: string | null;
+  /** True when the teacher has no periods today, or every one is covered. */
+  complete: boolean;
+};
+
+export function staffToday(s: School, cover?: Cover) {
   const nameById = new Map(s.staff.map((m) => [m.id, m.name]));
   const away = s.staff
     .filter((m) => m.status !== "present")
-    .map((m) => ({
-      ...m,
-      substituteName: m.substitute ? nameById.get(m.substitute)! : null,
-    }));
+    .map((m) => {
+      const c = cover?.(m.id);
+      return {
+        ...m,
+        substitute: c?.by ?? m.substitute,
+        substituteName: nameById.get(c?.by ?? m.substitute ?? "") ?? null,
+        covered: c ? c.complete : Boolean(m.substitute),
+      };
+    });
   return {
     total: s.staff.length,
     present: s.staff.filter((m) => m.status === "present").length,
@@ -683,7 +693,7 @@ export function staffToday(s: School) {
     away,
     pendingLeave: leaveRequests.length,
     uncovered: away.filter(
-      (m) => m.role === "teacher" && m.status === "absent" && !m.substitute,
+      (m) => m.role === "teacher" && m.status === "absent" && !m.covered,
     ).length,
   };
 }
@@ -750,8 +760,8 @@ export function headcount(s: School) {
 }
 
 /** Items the owner should act on, each with its count. */
-export function needsAttention(s: School) {
-  const staff = staffToday(s);
+export function needsAttention(s: School, cover?: Cover) {
+  const staff = staffToday(s, cover);
   return {
     attendanceNotMarked: s.classes.filter((c) => !c.attendanceMarked).length,
     teachersUncovered: staff.uncovered,

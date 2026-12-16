@@ -32,7 +32,7 @@ export async function AcademicTerm() {
   return (
     <Badge
       variant="outline"
-      className="text-muted-foreground hidden sm:inline-flex"
+      className="text-muted-foreground hidden rounded-md sm:inline-flex"
     >
       <CalendarRange aria-hidden="true" className="size-3.5" />
       {t("term", { year, term: format.number(term) })}
@@ -62,7 +62,7 @@ export async function NotificationsBell() {
             variant="ghost"
             size="icon-sm"
             aria-label={t("notifications", { count })}
-            className="relative rounded-md"
+            className="relative"
           />
         }
       >

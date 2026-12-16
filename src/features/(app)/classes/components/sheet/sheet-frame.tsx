@@ -47,7 +47,7 @@ export function SheetFrame({
     >
       <SheetContent
         side={side}
-        className="w-full gap-0 overflow-y-auto sm:max-w-xl"
+        className="gap-0 overflow-y-auto data-[side=left]:w-full data-[side=right]:w-full data-[side=left]:sm:w-2/3 data-[side=left]:sm:max-w-none data-[side=right]:sm:w-2/3 data-[side=right]:sm:max-w-none"
       >
         <SheetHeader>
           <SheetTitle render={<div />}>{title}</SheetTitle>
