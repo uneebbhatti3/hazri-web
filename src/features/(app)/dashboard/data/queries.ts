@@ -22,7 +22,7 @@ import {
   termOf,
   TODAY,
   type School,
-} from "./school";
+} from "@/lib/mock/school";
 
 let model: School | undefined;
 

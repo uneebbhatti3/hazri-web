@@ -1,9 +1,10 @@
 import { Wallet } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { CardEmpty } from "@/components/(app)/card-empty";
+
 import { getFeeCollection } from "../../data/queries";
 import { simulate } from "../../data/simulate";
-import { CardEmpty } from "../card-empty";
 import { ViewAll } from "../view-all";
 
 import { FeeCollectionChart } from "./fee-collection-chart";
@@ -30,7 +31,7 @@ export async function FeeCollection() {
     <FeeCollectionChart
       years={years}
       current={current}
-      viewAll={<ViewAll href="/dashboard/fees/ledger" permission="fees.view" />}
+      viewAll={<ViewAll href="/fees/ledger" permission="fees.view" />}
     />
   );
 }

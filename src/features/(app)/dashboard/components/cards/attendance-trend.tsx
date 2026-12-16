@@ -1,10 +1,11 @@
 import { CalendarCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { CardEmpty } from "@/components/(app)/card-empty";
+
 import { getAttendanceTrend } from "../../data/queries";
 import { simulate } from "../../data/simulate";
-import { LOW_ATTENDANCE } from "../../data/school";
-import { CardEmpty } from "../card-empty";
+import { LOW_ATTENDANCE } from "@/lib/mock/school";
 import { ViewAll } from "../view-all";
 
 import { AttendanceTrendChart } from "./attendance-trend-chart";
@@ -30,9 +31,7 @@ export async function AttendanceTrend() {
     <AttendanceTrendChart
       days={days}
       threshold={LOW_ATTENDANCE}
-      viewAll={
-        <ViewAll href="/dashboard/attendance" permission="attendance.view" />
-      }
+      viewAll={<ViewAll href="/attendance" permission="attendance.view" />}
     />
   );
 }

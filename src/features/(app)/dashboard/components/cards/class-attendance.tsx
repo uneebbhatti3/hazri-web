@@ -9,13 +9,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { CardEmpty } from "@/components/(app)/card-empty";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 
 import { getClassAttendance } from "../../data/queries";
 import { simulate } from "../../data/simulate";
-import { LOW_ATTENDANCE } from "../../data/school";
-import { CardEmpty } from "../card-empty";
+import { LOW_ATTENDANCE } from "@/lib/mock/school";
 import { ViewAll } from "../view-all";
 
 /** Today's attendance per class with its strength; low classes carry a "Low" label, not just a colour. */
@@ -54,7 +54,7 @@ export async function ClassAttendance() {
           })}
         </CardDescription>
         <CardAction>
-          <ViewAll href="/dashboard/attendance" permission="attendance.view" />
+          <ViewAll href="/attendance" permission="attendance.view" />
         </CardAction>
       </CardHeader>
       <CardContent className="grid gap-3">

@@ -18,11 +18,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { CardEmpty } from "@/components/(app)/card-empty";
+
 import { getRecentPayments } from "../../data/queries";
 import { simulate } from "../../data/simulate";
-import { TODAY } from "../../data/school";
+import { TODAY } from "@/lib/mock/school";
 import { getMoney } from "../../lib/money";
-import { CardEmpty } from "../card-empty";
 import { ViewAll } from "../view-all";
 
 const METHOD_ICON = { cash: Banknote, bank: Landmark, wallet: Smartphone };
@@ -61,7 +62,7 @@ export async function RecentPayments() {
         <CardTitle>{t("title")}</CardTitle>
         <CardDescription>{t("description")}</CardDescription>
         <CardAction>
-          <ViewAll href="/dashboard/fees/receipts" permission="fees.view" />
+          <ViewAll href="/fees/receipts" permission="fees.view" />
         </CardAction>
       </CardHeader>
       <CardContent>

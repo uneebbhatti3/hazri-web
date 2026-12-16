@@ -20,25 +20,25 @@ const ACTIONS: readonly {
   {
     key: "collectFee",
     icon: Wallet,
-    href: "/dashboard/fees/receipts",
+    href: "/fees/receipts",
     permission: "fees.collect",
   },
   {
     key: "markAttendance",
     icon: CalendarCheck,
-    href: "/dashboard/attendance",
+    href: "/attendance",
     permission: "attendance.mark",
   },
   {
     key: "addStudent",
     icon: UserPlus,
-    href: "/dashboard/students",
+    href: "/students",
     permission: "students.create",
   },
   {
     key: "sendNotice",
     icon: Megaphone,
-    href: "/dashboard/notices",
+    href: "/notices",
     permission: "notices.send",
   },
 ];

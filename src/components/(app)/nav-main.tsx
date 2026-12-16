@@ -54,65 +54,61 @@ const navGroups: readonly { label: Label; links: readonly NavLink[] }[] = [
   {
     label: "administration",
     links: [
-      { href: "/dashboard/classes", label: "classes", icon: School },
-      { href: "/dashboard/timetable", label: "timetable", icon: CalendarClock },
+      { href: "/classes", label: "classes", icon: School },
+      { href: "/timetable", label: "timetable", icon: CalendarClock },
     ],
   },
   {
     label: "student",
     links: [
-      { href: "/dashboard/students", label: "students", icon: GraduationCap },
+      { href: "/students", label: "students", icon: GraduationCap },
       {
-        href: "/dashboard/attendance",
+        href: "/attendance",
         label: "attendance",
         icon: CalendarCheck,
       },
       {
-        href: "/dashboard/fees",
+        href: "/fees",
         label: "fees",
         icon: Wallet,
         items: [
-          { href: "/dashboard/fees/challans", label: "challans" },
-          { href: "/dashboard/fees/receipts", label: "receipts" },
+          { href: "/fees/challans", label: "challans" },
+          { href: "/fees/receipts", label: "receipts" },
         ],
       },
     ],
   },
   {
     label: "exam",
-    links: [{ href: "/dashboard/exams", label: "exams", icon: BookOpenCheck }],
+    links: [{ href: "/exams", label: "exams", icon: BookOpenCheck }],
   },
   {
     label: "hr",
     links: [
-      { href: "/dashboard/staff", label: "staff", icon: Users },
-      { href: "/dashboard/settings/roles", label: "roles", icon: ShieldCheck },
+      { href: "/staff", label: "staff", icon: Users },
+      { href: "/settings/roles", label: "roles", icon: ShieldCheck },
     ],
   },
   {
     label: "accounts",
-    links: [
-      { href: "/dashboard/fees/ledger", label: "ledger", icon: Landmark },
-    ],
+    links: [{ href: "/fees/ledger", label: "ledger", icon: Landmark }],
   },
   {
     label: "utilities",
-    links: [{ href: "/dashboard/notices", label: "notices", icon: Megaphone }],
+    links: [{ href: "/notices", label: "notices", icon: Megaphone }],
   },
   {
     label: "report",
-    links: [
-      { href: "/dashboard/reports", label: "reports", icon: ChartColumn },
-    ],
+    links: [{ href: "/reports", label: "reports", icon: ChartColumn }],
   },
   {
     label: "settingsSection",
     links: [
       {
-        href: "/dashboard/settings",
+        href: "/settings",
         label: "settings",
         icon: Settings,
-        items: [{ href: "/dashboard/settings/school", label: "schoolProfile" }],
+        items: [{ href: "/settings/school", label: "schoolProfile" }],
       },
     ],
   },
@@ -122,9 +118,7 @@ export function NavMain() {
   const t = useTranslations("AppNav");
   const pathname = usePathname();
   const isActive = (href: string) =>
-    href === "/dashboard"
-      ? pathname === href
-      : pathname === href || pathname.startsWith(`${href}/`);
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return navGroups.map((group) => (
     <SidebarGroup key={group.label}>

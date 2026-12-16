@@ -18,14 +18,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { CardEmpty } from "@/components/(app)/card-empty";
 import { can, type Permission } from "@/config/permissions";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { getNeedsAttention } from "../../data/queries";
 import { simulate } from "../../data/simulate";
-import { CardEmpty } from "../card-empty";
-import { OVERDUE_ATTENTION_DAYS } from "../../data/school";
+import { OVERDUE_ATTENTION_DAYS } from "@/lib/mock/school";
 
 type Item = {
   key: keyof Awaited<ReturnType<typeof getNeedsAttention>>;
@@ -38,37 +38,37 @@ const ITEMS: readonly Item[] = [
   {
     key: "attendanceNotMarked",
     icon: CalendarX,
-    href: "/dashboard/attendance",
+    href: "/attendance",
     permission: "attendance.mark",
   },
   {
     key: "teachersUncovered",
     icon: UserX,
-    href: "/dashboard/staff",
+    href: "/staff",
     permission: "staff.view",
   },
   {
     key: "duesOverdue",
     icon: Hourglass,
-    href: "/dashboard/fees/ledger",
+    href: "/fees/ledger",
     permission: "fees.view",
   },
   {
     key: "challansPending",
     icon: Receipt,
-    href: "/dashboard/fees/challans",
+    href: "/fees/challans",
     permission: "fees.challans",
   },
   {
     key: "resultsReady",
     icon: ClipboardCheck,
-    href: "/dashboard/exams",
+    href: "/exams",
     permission: "exams.publish",
   },
   {
     key: "leaveRequests",
     icon: FileWarning,
-    href: "/dashboard/staff",
+    href: "/staff",
     permission: "staff.leave",
   },
 ];
