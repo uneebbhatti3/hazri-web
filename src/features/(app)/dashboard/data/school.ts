@@ -1,0 +1,755 @@
+// The one mock source for the owner dashboard. Every figure on the screen is
+// derived from the model built here, so the cards cannot disagree.
+// No imports: node:test runs this file directly (see school.test.ts).
+
+// ---------------------------------------------------------------------------
+// Settings
+// ---------------------------------------------------------------------------
+
+/** Today, in the school's time zone (Asia/Karachi). A Saturday. */
+export const TODAY = "2026-12-12";
+/** When this snapshot of the school was taken. */
+export const SNAPSHOT_AT = "2026-12-12T09:42:00+05:00";
+/** Monthly fee invoices fall due on this day of the month. */
+const FEE_DUE_DAY = 10;
+/** A class below this share present is flagged "Low". */
+export const LOW_ATTENDANCE = 0.9;
+/** Dues older than this many days need the owner's attention. */
+export const OVERDUE_ATTENTION_DAYS = 30;
+
+export const school = {
+  name: "Al-Noor Grammar School",
+  city: "Lahore",
+} as const;
+
+/** Unread notifications for the top bar, newest first. Times are school time. */
+export const notifications: readonly {
+  id: string;
+  title: string;
+  at: string;
+  href: string;
+}[] = [
+  {
+    id: "nt-7",
+    title: "Attendance is not marked for 4-B and 7-A",
+    at: "2026-12-12T09:30:00+05:00",
+    href: "/dashboard/attendance",
+  },
+  {
+    id: "nt-6",
+    title: "2 absent teachers have no substitute",
+    at: "2026-12-12T09:12:00+05:00",
+    href: "/dashboard/staff",
+  },
+  {
+    id: "nt-5",
+    title: "3 staff leave requests are waiting for approval",
+    at: "2026-12-12T08:50:00+05:00",
+    href: "/dashboard/staff",
+  },
+  {
+    id: "nt-4",
+    title: "Results for the November monthly test are ready to publish",
+    at: "2026-12-11T16:20:00+05:00",
+    href: "/dashboard/exams",
+  },
+  {
+    id: "nt-3",
+    title: "December fee challans are pending for 9-B and 10-A",
+    at: "2026-12-11T12:05:00+05:00",
+    href: "/dashboard/fees/challans",
+  },
+  {
+    id: "nt-2",
+    title: "Fee payment received for Hira Khan, class 6-A",
+    at: "2026-12-11T11:40:00+05:00",
+    href: "/dashboard/fees/receipts",
+  },
+  {
+    id: "nt-1",
+    title: "Winter vacation notice was sent to parents and staff",
+    at: "2026-12-10T14:00:00+05:00",
+    href: "/dashboard/notices",
+  },
+];
+
+/** Academic years run April to March. The first entry is the current year. */
+export const academicYears = [
+  { id: "2026-27", startYear: 2026 },
+  { id: "2025-26", startYear: 2025 },
+] as const;
+type AcademicYearId = (typeof academicYears)[number]["id"];
+export const CURRENT_YEAR: AcademicYearId = "2026-27";
+
+/** Term 1 is April to September, term 2 October to March. */
+export function termOf(date: string) {
+  const month = Number(date.slice(5, 7));
+  return month >= 4 && month <= 9 ? 1 : 2;
+}
+
+/** Calendar year and month (1-12) of month `index` (0 = April) of an academic year. */
+function academicMonth(startYear: number, index: number) {
+  const month = ((3 + index) % 12) + 1;
+  return { year: index >= 9 ? startYear + 1 : startYear, month };
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+/** Deterministic number in [0, 1) from integer seeds. */
+function rand(...seeds: number[]) {
+  let h = 2166136261;
+  for (const s of seeds) {
+    h ^= s;
+    h = Math.imul(h, 16777619);
+  }
+  h ^= h >>> 13;
+  h = Math.imul(h, 0x5bd1e995);
+  h ^= h >>> 15;
+  return (h >>> 0) / 4294967296;
+}
+
+const pad = (n: number, width = 2) => String(n).padStart(width, "0");
+const isoDate = (y: number, m: number, d: number) => `${y}-${pad(m)}-${pad(d)}`;
+const dayNumber = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / 86_400_000;
+const daysBetween = (from: string, to: string) =>
+  dayNumber(to) - dayNumber(from);
+const sum = <T>(items: readonly T[], f: (item: T) => number) =>
+  items.reduce((n, item) => n + f(item), 0);
+
+/** The `count` school days (Monday to Saturday) ending today, oldest first. */
+function schoolDays(count: number) {
+  const days: string[] = [];
+  let t = Date.parse(`${TODAY}T00:00:00Z`);
+  while (days.length < count) {
+    if (new Date(t).getUTCDay() !== 0) {
+      days.unshift(new Date(t).toISOString().slice(0, 10));
+    }
+    t -= 86_400_000;
+  }
+  return days;
+}
+const TREND_DAYS = 30;
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+
+type ClassRoom = {
+  id: string;
+  grade: number;
+  name: string;
+  /** Monthly fee, in paisa. */
+  feePaisa: number;
+  /** Whether this month's fee challans have been generated. */
+  challanGenerated: boolean;
+  /** Whether today's attendance has been marked. */
+  attendanceMarked: boolean;
+  /** Typical share of the class present on a day. */
+  attendanceBias: number;
+};
+
+type Student = {
+  id: string;
+  index: number;
+  name: string;
+  roll: string;
+  classId: string;
+  guardianPhone: string;
+  /** Academic month the student joined in (0 = April). */
+  joinedMonth: number;
+};
+
+type PaymentMethod = "cash" | "bank" | "wallet";
+
+type Invoice = {
+  studentId: string;
+  /** 0 = April. */
+  monthIndex: number;
+  amountPaisa: number;
+  dueOn: string;
+  paidOn: string | null;
+  paidAt: string | null;
+  receipt: string | null;
+  method: PaymentMethod | null;
+};
+
+type StaffRole = "teacher" | "accountant" | "admin" | "guard";
+type StaffStatus = "present" | "leave" | "absent";
+type StaffMember = {
+  id: string;
+  name: string;
+  role: StaffRole;
+  status: StaffStatus;
+  /** For an absent teacher: who covers their classes, if anyone. */
+  substitute: string | null;
+};
+
+export type ResultStatus = "draft" | "ready" | "published";
+type Exam = {
+  id: string;
+  name: string;
+  grades: readonly [number, number];
+  date: string;
+  status: ResultStatus;
+  appeared?: number;
+  passed?: number;
+};
+
+type Notice = {
+  id: string;
+  title: string;
+  audience: "everyone" | "parents" | "staff";
+  sentOn: string;
+};
+
+// ---------------------------------------------------------------------------
+// The school
+// ---------------------------------------------------------------------------
+
+const FIRST = [
+  "Ayesha",
+  "Ali",
+  "Fatima",
+  "Hamza",
+  "Zainab",
+  "Usman",
+  "Maryam",
+  "Bilal",
+  "Hira",
+  "Ahmed",
+  "Iqra",
+  "Saad",
+  "Noor",
+  "Hassan",
+  "Amna",
+  "Umar",
+  "Mahnoor",
+  "Talha",
+  "Areeba",
+  "Zain",
+];
+const LAST = [
+  "Khan",
+  "Ahmed",
+  "Raza",
+  "Siddiqui",
+  "Malik",
+  "Butt",
+  "Chaudhry",
+  "Qureshi",
+  "Javed",
+  "Iqbal",
+  "Sheikh",
+  "Rauf",
+  "Akram",
+  "Anwar",
+  "Mirza",
+];
+const nameOf = (a: number, b: number) =>
+  `${FIRST[a % FIRST.length]} ${LAST[b % LAST.length]}`;
+
+/** Classes whose challans for the current month are not generated yet. */
+const CHALLANS_PENDING = new Set(["9-B", "10-A"]);
+/** Classes whose attendance is not marked yet today. */
+const ATTENDANCE_PENDING = new Set(["4-B", "7-A"]);
+/** Classes with weaker attendance. */
+const ATTENDANCE_BIAS: Record<string, number> = { "8-A": 0.84, "3-B": 0.87 };
+
+/** Students who left this month (already off the roll). */
+const WITHDRAWN_THIS_MONTH = 5;
+
+function buildClasses(): ClassRoom[] {
+  return Array.from({ length: 20 }, (_, i) => {
+    const grade = Math.floor(i / 2) + 1;
+    const name = `${grade}-${i % 2 === 0 ? "A" : "B"}`;
+    return {
+      id: `c-${name}`,
+      grade,
+      name,
+      feePaisa: (1400 + grade * 100) * 100,
+      challanGenerated: !CHALLANS_PENDING.has(name),
+      attendanceMarked: !ATTENDANCE_PENDING.has(name),
+      attendanceBias: ATTENDANCE_BIAS[name] ?? 0.95,
+    };
+  });
+}
+
+function buildStudents(classes: ClassRoom[], currentMonth: number) {
+  const students: Student[] = [];
+  classes.forEach((c, ci) => {
+    const strength = 56 + Math.floor(rand(ci, 1) * 10);
+    for (let k = 1; k <= strength; k++) {
+      const index = students.length;
+      students.push({
+        id: `s-${pad(index + 1, 4)}`,
+        index,
+        name: nameOf(
+          Math.floor(rand(index, 3) * 1000),
+          Math.floor(rand(index, 4) * 1000),
+        ),
+        roll: pad(k, 3),
+        classId: c.id,
+        // Reserved-looking numbers, not real subscribers.
+        guardianPhone: `0300-0000${pad(index % 1000, 3)}`,
+        joinedMonth: rand(index, 2) < 0.015 ? currentMonth : 0,
+      });
+    }
+  });
+  return students;
+}
+
+function methodOf(r: number): PaymentMethod {
+  if (r < 0.55) return "cash";
+  return r < 0.8 ? "bank" : "wallet";
+}
+
+/**
+ * One invoice per student per month, from April to `lastMonth`. Most families
+ * pay every month, some are a month or two behind, and a few have not paid for
+ * several months. `partialMonth` is the current month: partly collected, and
+ * not billed for classes whose challans are pending.
+ */
+function buildInvoices(
+  students: readonly Student[],
+  classById: ReadonlyMap<string, ClassRoom>,
+  startYear: number,
+  lastMonth: number,
+  partialMonth: number | null,
+) {
+  const invoices: Invoice[] = [];
+  const today = Number(TODAY.slice(8));
+  for (const s of students) {
+    const c = classById.get(s.classId)!;
+    const profile = rand(s.index, startYear, 5);
+    const chronicFrom = 3 + Math.floor(rand(s.index, 6) * 5);
+    for (let m = s.joinedMonth; m <= lastMonth; m++) {
+      if (m === partialMonth && !c.challanGenerated) continue;
+      const { year, month } = academicMonth(startYear, m);
+      let paid: boolean;
+      if (m === partialMonth)
+        paid = profile < 0.84 && rand(s.index, m, 7) < 0.62;
+      else if (profile < 0.84) paid = true;
+      else if (profile < 0.95)
+        paid = m < lastMonth - 1 || rand(s.index, m, 8) < 0.4;
+      else paid = m < chronicFrom;
+
+      const day =
+        1 + Math.floor(rand(s.index, m, 9) * (m === partialMonth ? today : 26));
+      const paidOn = paid ? isoDate(year, month, day) : null;
+      const time = `${pad(8 + Math.floor(rand(s.index, m, 10) * 7))}:${pad(Math.floor(rand(s.index, m, 11) * 60))}`;
+      invoices.push({
+        studentId: s.id,
+        monthIndex: m,
+        amountPaisa: c.feePaisa,
+        dueOn: isoDate(year, month, FEE_DUE_DAY),
+        paidOn,
+        paidAt: paidOn ? `${paidOn}T${time}:00+05:00` : null,
+        receipt: null,
+        method: paid ? methodOf(rand(s.index, m, 12)) : null,
+      });
+    }
+  }
+  // Receipt numbers follow payment order.
+  invoices
+    .filter((i) => i.paidAt)
+    .sort((a, b) => (a.paidAt! < b.paidAt! ? -1 : 1))
+    .forEach((i, n) => {
+      i.receipt = `${String(startYear).slice(2)}-${pad(n + 1, 5)}`;
+    });
+  return invoices;
+}
+
+const STAFF_ROSTER: readonly Omit<StaffMember, "status" | "substitute">[] = [
+  ...Array.from({ length: 46 }, (_, i) => ({
+    id: `t-${pad(i + 1)}`,
+    name: nameOf(i * 7 + 2, i * 5 + 1),
+    role: "teacher" as const,
+  })),
+  { id: "a-01", name: "Kamran Butt", role: "accountant" },
+  { id: "a-02", name: "Saima Rauf", role: "accountant" },
+  ...Array.from({ length: 8 }, (_, i) => ({
+    id: `o-${pad(i + 1)}`,
+    name: nameOf(i * 3 + 1, i * 4 + 2),
+    role: "admin" as const,
+  })),
+  ...Array.from({ length: 4 }, (_, i) => ({
+    id: `g-${pad(i + 1)}`,
+    name: nameOf(i * 9 + 3, i * 2 + 7),
+    role: "guard" as const,
+  })),
+];
+
+/** Who is not in today. Everyone else is present. */
+const STAFF_AWAY: Record<
+  string,
+  { status: StaffStatus; substitute: string | null }
+> = {
+  "t-04": { status: "leave", substitute: null },
+  "t-11": { status: "absent", substitute: "t-19" },
+  "t-17": { status: "leave", substitute: null },
+  "t-23": { status: "absent", substitute: null },
+  "t-30": { status: "absent", substitute: "t-08" },
+  "t-38": { status: "absent", substitute: null },
+  "a-02": { status: "leave", substitute: null },
+  "g-03": { status: "absent", substitute: null },
+};
+
+/** Leave requests waiting for approval. */
+export const leaveRequests = [
+  { id: "lr-31", staffId: "t-06", from: "2026-12-14", to: "2026-12-15" },
+  { id: "lr-32", staffId: "t-27", from: "2026-12-16", to: "2026-12-16" },
+  { id: "lr-33", staffId: "o-03", from: "2026-12-18", to: "2026-12-19" },
+] as const;
+
+export const exams: readonly Exam[] = [
+  {
+    id: "e-21",
+    name: "November monthly test",
+    grades: [6, 10],
+    date: "2026-11-24",
+    status: "published",
+    appeared: 618,
+    passed: 562,
+  },
+  {
+    id: "e-22",
+    name: "November monthly test",
+    grades: [1, 5],
+    date: "2026-11-25",
+    status: "ready",
+  },
+  {
+    id: "e-23",
+    name: "Science practical",
+    grades: [9, 10],
+    date: "2026-12-05",
+    status: "ready",
+  },
+  {
+    id: "e-24",
+    name: "Second term examination",
+    grades: [1, 10],
+    date: "2026-12-15",
+    status: "draft",
+  },
+  {
+    id: "e-25",
+    name: "Urdu dictation",
+    grades: [1, 3],
+    date: "2026-12-17",
+    status: "draft",
+  },
+];
+
+export const notices: readonly Notice[] = [
+  {
+    id: "n-142",
+    title: "Winter vacation from 22 December to 2 January",
+    audience: "everyone",
+    sentOn: "2026-12-10",
+  },
+  {
+    id: "n-141",
+    title: "Second term date sheet for classes 6 to 10",
+    audience: "parents",
+    sentOn: "2026-12-08",
+  },
+  {
+    id: "n-140",
+    title: "Staff meeting on Friday after school",
+    audience: "staff",
+    sentOn: "2026-12-04",
+  },
+  {
+    id: "n-139",
+    title: "December fee challans issued",
+    audience: "parents",
+    sentOn: "2026-12-01",
+  },
+  {
+    id: "n-138",
+    title: "Parent-teacher meeting for classes 1 to 5",
+    audience: "parents",
+    sentOn: "2026-11-28",
+  },
+];
+
+export function buildSchool() {
+  const [current, previous] = academicYears;
+  const classes = buildClasses();
+  const classById = new Map(classes.map((c) => [c.id, c]));
+  const month = Number(TODAY.slice(5, 7));
+  const currentMonth = (month + 8) % 12; // April = 0
+  const students = buildStudents(classes, currentMonth);
+  const invoices = buildInvoices(
+    students,
+    classById,
+    current.startYear,
+    currentMonth,
+    currentMonth,
+  );
+  // Last year is fully billed. Its leftover balances are not part of this year's dues.
+  const previousInvoices = buildInvoices(
+    students.map((s) => ({ ...s, joinedMonth: 0 })),
+    classById,
+    previous.startYear,
+    11,
+    null,
+  );
+  const staff: StaffMember[] = STAFF_ROSTER.map((m) => ({
+    ...m,
+    status: STAFF_AWAY[m.id]?.status ?? "present",
+    substitute: STAFF_AWAY[m.id]?.substitute ?? null,
+  }));
+  return {
+    classes,
+    classById,
+    students,
+    invoices,
+    previousInvoices,
+    currentMonth,
+    staff,
+  };
+}
+
+export type School = ReturnType<typeof buildSchool>;
+
+// ---------------------------------------------------------------------------
+// Derived figures
+// ---------------------------------------------------------------------------
+
+/** Billed, collected and outstanding per academic month. Future months are null. */
+export function feeMonths(s: School, yearId: AcademicYearId) {
+  const isCurrent = yearId === CURRENT_YEAR;
+  const invoices = isCurrent ? s.invoices : s.previousInvoices;
+  const startYear = academicYears.find((y) => y.id === yearId)!.startYear;
+  return Array.from({ length: 12 }, (_, m) => {
+    const { year, month } = academicMonth(startYear, m);
+    if (isCurrent && m > s.currentMonth) {
+      return {
+        year,
+        month,
+        billedPaisa: null,
+        collectedPaisa: null,
+        outstandingPaisa: null,
+        monthToDate: false,
+      };
+    }
+    const rows = invoices.filter((i) => i.monthIndex === m);
+    const billedPaisa = sum(rows, (i) => i.amountPaisa);
+    const collectedPaisa = sum(rows, (i) => (i.paidOn ? i.amountPaisa : 0));
+    return {
+      year,
+      month,
+      billedPaisa,
+      collectedPaisa,
+      outstandingPaisa: billedPaisa - collectedPaisa,
+      monthToDate: isCurrent && m === s.currentMonth,
+    };
+  });
+}
+
+/** Every student with an unpaid balance this academic year, largest first. */
+export function dues(s: School) {
+  const unpaid = new Map<string, Invoice[]>();
+  for (const i of s.invoices) {
+    if (i.paidOn) continue;
+    unpaid.set(i.studentId, [...(unpaid.get(i.studentId) ?? []), i]);
+  }
+  return s.students
+    .filter((st) => unpaid.has(st.id))
+    .map((st) => {
+      const rows = unpaid.get(st.id)!;
+      const oldest = rows.reduce((a, b) => (a.dueOn < b.dueOn ? a : b));
+      return {
+        id: st.id,
+        name: st.name,
+        roll: st.roll,
+        className: s.classById.get(st.classId)!.name,
+        guardianPhone: st.guardianPhone,
+        months: rows.length,
+        paisa: sum(rows, (i) => i.amountPaisa),
+        overdueDays: Math.max(0, daysBetween(oldest.dueOn, TODAY)),
+      };
+    })
+    .sort((a, b) => b.paisa - a.paisa || b.overdueDays - a.overdueDays);
+}
+
+const AGING_BUCKETS = [
+  { id: "0-30", min: 0, max: 30 },
+  { id: "31-60", min: 31, max: 60 },
+  { id: "61-90", min: 61, max: 90 },
+  { id: "90+", min: 91, max: Infinity },
+] as const;
+
+/** Students with dues, grouped by how overdue their oldest unpaid invoice is. */
+export function aging(s: School) {
+  const all = dues(s);
+  return AGING_BUCKETS.map((b) => {
+    const rows = all.filter(
+      (d) => d.overdueDays >= b.min && d.overdueDays <= b.max,
+    );
+    return { id: b.id, count: rows.length, paisa: sum(rows, (d) => d.paisa) };
+  });
+}
+
+/** Payments received this year, newest first. */
+export function payments(s: School) {
+  const studentById = new Map(s.students.map((st) => [st.id, st]));
+  return s.invoices
+    .filter((i) => i.paidAt)
+    .sort((a, b) => (a.paidAt! < b.paidAt! ? 1 : -1))
+    .map((i) => {
+      const st = studentById.get(i.studentId)!;
+      return {
+        receipt: i.receipt!,
+        student: st.name,
+        className: s.classById.get(st.classId)!.name,
+        paisa: i.amountPaisa,
+        method: i.method!,
+        paidAt: i.paidAt!,
+      };
+    });
+}
+
+/** Present count for one school day (index into the trend window) over the given students. */
+function presentOn(s: School, day: number, students: readonly Student[]) {
+  return students.filter(
+    (st) =>
+      rand(st.index, day, 15) < s.classById.get(st.classId)!.attendanceBias,
+  ).length;
+}
+
+/** Today's attendance per class. Unmarked classes have no counts yet. */
+export function classAttendance(s: School) {
+  const today = TREND_DAYS - 1;
+  return s.classes.map((c) => {
+    const roll = s.students.filter((st) => st.classId === c.id);
+    if (!c.attendanceMarked) {
+      return {
+        id: c.id,
+        name: c.name,
+        strength: roll.length,
+        marked: false as const,
+        present: 0,
+      };
+    }
+    return {
+      id: c.id,
+      name: c.name,
+      strength: roll.length,
+      marked: true as const,
+      present: presentOn(s, today, roll),
+    };
+  });
+}
+
+/** School-wide share present for the last 30 school days, oldest first. Today counts marked classes only. */
+export function attendanceTrend(s: School) {
+  const marked = s.students.filter(
+    (st) => s.classById.get(st.classId)!.attendanceMarked,
+  );
+  return schoolDays(TREND_DAYS).map((date, d) => {
+    const roll = d === TREND_DAYS - 1 ? marked : s.students;
+    return { date, rate: presentOn(s, d, roll) / roll.length };
+  });
+}
+
+/** Staff counts and who is away, with substitutes for absent teachers. */
+export function staffToday(s: School) {
+  const nameById = new Map(s.staff.map((m) => [m.id, m.name]));
+  const away = s.staff
+    .filter((m) => m.status !== "present")
+    .map((m) => ({
+      ...m,
+      substituteName: m.substitute ? nameById.get(m.substitute)! : null,
+    }));
+  return {
+    total: s.staff.length,
+    present: s.staff.filter((m) => m.status === "present").length,
+    leave: s.staff.filter((m) => m.status === "leave").length,
+    absent: s.staff.filter((m) => m.status === "absent").length,
+    away,
+    pendingLeave: leaveRequests.length,
+    uncovered: away.filter(
+      (m) => m.role === "teacher" && m.status === "absent" && !m.substitute,
+    ).length,
+  };
+}
+
+/** The four headline figures, each with its comparison. */
+export function kpis(s: School) {
+  const joined = s.students.filter(
+    (st) => st.joinedMonth === s.currentMonth,
+  ).length;
+  const marked = classAttendance(s).filter((c) => c.marked);
+  const present = sum(marked, (c) => c.present);
+  const strength = sum(marked, (c) => c.strength);
+  const trend = attendanceTrend(s);
+
+  const day = Number(TODAY.slice(8));
+  const collectedByDay = (m: number) =>
+    sum(
+      s.invoices.filter(
+        (i) =>
+          i.monthIndex === m && i.paidOn && Number(i.paidOn.slice(8)) <= day,
+      ),
+      (i) => i.amountPaisa,
+    );
+
+  const all = dues(s);
+  return {
+    students: {
+      enrolled: s.students.length,
+      joined,
+      withdrawn: WITHDRAWN_THIS_MONTH,
+      change: joined - WITHDRAWN_THIS_MONTH,
+    },
+    attendance: {
+      present,
+      strength,
+      rate: present / strength,
+      yesterday: trend[TREND_DAYS - 2]!.rate,
+    },
+    collected: {
+      paisa: collectedByDay(s.currentMonth),
+      lastMonthSamePeriod: collectedByDay(s.currentMonth - 1),
+    },
+    outstanding: {
+      paisa: sum(all, (d) => d.paisa),
+      students: all.length,
+      // Balance at the end of last month: unpaid invoices of earlier months.
+      lastMonth: sum(
+        s.invoices.filter((i) => i.monthIndex < s.currentMonth && !i.paidOn),
+        (i) => i.amountPaisa,
+      ),
+    },
+  };
+}
+
+/** People and classes at the school, for the overview cards. */
+export function headcount(s: School) {
+  const teachers = s.staff.filter((m) => m.role === "teacher").length;
+  return {
+    students: s.students.length,
+    teachers,
+    staff: s.staff.length - teachers,
+    classes: s.classes.length,
+  };
+}
+
+/** Items the owner should act on, each with its count. */
+export function needsAttention(s: School) {
+  const staff = staffToday(s);
+  return {
+    attendanceNotMarked: s.classes.filter((c) => !c.attendanceMarked).length,
+    teachersUncovered: staff.uncovered,
+    duesOverdue: dues(s).filter((d) => d.overdueDays > OVERDUE_ATTENTION_DAYS)
+      .length,
+    challansPending: s.classes.filter((c) => !c.challanGenerated).length,
+    resultsReady: exams.filter((e) => e.status === "ready").length,
+    leaveRequests: staff.pendingLeave,
+  };
+}

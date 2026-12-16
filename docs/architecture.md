@@ -15,22 +15,22 @@ component  ->  hook  ->  service  ->  apiClient  ->  hazri-api
 
 ## Folders
 
-| Path                                 | Purpose                                                                           |
-| ------------------------------------ | --------------------------------------------------------------------------------- |
-| `src/app/[locale]/(marketing)`       | Public landing site                                                               |
-| `src/app/[locale]/(app)`             | The product. Everything behind or leading to sign-in lives here                   |
-| `src/app/[locale]/(app)/(auth)`      | Login and signup, plain centred layout, no session guard                          |
-| `src/app/[locale]/(app)/(protected)` | Logged-in shell with the session guard. Role sections are added here              |
-| `src/features/<name>`                | One folder per backend module: components, hooks, services, schemas, types, utils |
-| `src/components/ui`                  | shadcn components                                                                 |
-| `src/components/layout`              | Sidebar, header, language switcher                                                |
-| `src/lib`, `src/config`              | Shared helpers, API client, validated env, brand config                           |
-| `src/i18n`, `messages/`              | Locale routing and translation files                                              |
-| `e2e/` (later)                       | Playwright tests                                                                  |
+| Path                                 | Purpose                                                                                                                                                                                                             |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/[locale]/(marketing)`       | Public landing site                                                                                                                                                                                                 |
+| `src/app/[locale]/(app)`             | The product. Everything behind or leading to sign-in lives here                                                                                                                                                     |
+| `src/app/[locale]/(app)/(auth)`      | Login and signup, plain centred layout, no session guard                                                                                                                                                            |
+| `src/app/[locale]/(app)/(protected)` | Logged-in shell with the session guard. Role sections are added here                                                                                                                                                |
+| `src/features/<name>`                | One folder per module (marketing site features). Product features live in `src/features/(app)/<name>`; product UI shared across pages in `src/components/(app)`: components, hooks, services, schemas, types, utils |
+| `src/components/ui`                  | shadcn components. The only source of UI primitives                                                                                                                                                                 |
+| `src/components/layout`              | Sidebar, header, language switcher                                                                                                                                                                                  |
+| `src/lib`, `src/config`              | Shared helpers, API client, validated env, brand config                                                                                                                                                             |
+| `src/i18n`, `messages/`              | Locale routing and translation files                                                                                                                                                                                |
+| `e2e/` (later)                       | Playwright tests                                                                                                                                                                                                    |
 
 ## Feature rules
 
-- Code outside a feature imports only from `@/features/<name>` (its `index.ts`). ESLint blocks deep imports.
+- Code outside a feature imports only from `@/features/<name>` or `@/features/(app)/<name>` (its `index.ts`). ESLint blocks deep imports.
 - Inside a feature use relative imports.
 - A feature never reaches into another feature's internals. Shared code goes in `src/components`, `src/lib` or `src/hooks`.
 - Forms: react-hook-form with a Zod schema in `schemas/`.

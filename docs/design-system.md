@@ -183,8 +183,10 @@ Mobile first, using Tailwind's default breakpoints (`sm` 640, `md` 768, `lg` 102
 
 ### 3.1 Primitives (shadcn/ui, installed as needed)
 
-Button, Input, Textarea, Label, Form (react-hook-form + Zod), Select, Checkbox, Radio group, Switch, Dialog, Alert dialog, Sheet, Dropdown menu, Popover, Tooltip, Tabs, Table, Card, Badge, Avatar, Skeleton, Separator, Calendar and Date picker, Command, Pagination, Breadcrumb, Sidebar, Toast (Sonner).
+Button, Input, Textarea, Label, Form (react-hook-form + Zod), Select, Checkbox, Radio group, Switch, Dialog, Alert dialog, Sheet, Dropdown menu, Popover, Tooltip, Tabs, Table, Card, Badge, Avatar, Skeleton, Empty, Progress, Input group, Separator, Calendar and Date picker, Command, Pagination, Breadcrumb, Sidebar, Toast (Sonner).
 
+- **Use only shadcn components for UI primitives.** No native `<select>`, `<input>`, `<textarea>`, `<button>`, `<progress>` or `<table>`, and no hand-styled chips, cards, bars or empty messages. Use Select, Input, Textarea, Checkbox, Radio group, Switch, Button, Progress, Table, Badge, Card and Empty instead. If the one you need is missing, add it with `npx shadcn@latest add <name>` rather than building it by hand. Marketing-only effects (Magic UI) are the one exception.
+- Every card that loads data has three designed states: a skeleton while loading, an `Empty` when there is nothing to show, and an error state with a retry.
 - They live in `src/components/ui`. Edit them for tokens, RTL and accessibility, but keep the structure so upstream updates remain easy.
 - After adding any shadcn component, **convert physical classes to logical ones** (`ml-` to `ms-`, `pl-` to `ps-`, `left-` to `start-`, `text-left` to `text-start`) and check it in Urdu.
 

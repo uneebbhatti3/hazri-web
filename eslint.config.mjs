@@ -31,15 +31,20 @@ const eslintConfig = defineConfig([
       "@typescript-eslint/no-unsafe-return": "error",
       "@typescript-eslint/no-unsafe-argument": "error",
       // Feature boundaries: outside a feature, import only its public API
-      // ("@/features/auth"). Inside a feature, use relative imports.
+      // ("@/features/marketing", or "@/features/(app)/auth" for product
+      // features). Inside a feature, use relative imports.
       "no-restricted-imports": [
         "error",
         {
           patterns: [
             {
-              group: ["@/features/*/*"],
+              group: [
+                "@/features/*/*",
+                "!@/features/(app)/*",
+                "@/features/(app)/*/*",
+              ],
               message:
-                "Import from the feature's public API (@/features/<name>) instead of its internals.",
+                "Import from the feature's public API (@/features/<name> or @/features/(app)/<name>) instead of its internals.",
             },
           ],
         },

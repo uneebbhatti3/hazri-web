@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { LoginForm } from "@/features/auth";
+import { LoginForm } from "@/features/(app)/auth";
 import { resolvePageLocale } from "@/i18n/page";
 import { buildMetadata } from "@/lib/seo";
 

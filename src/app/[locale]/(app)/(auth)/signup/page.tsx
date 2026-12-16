@@ -1,4 +1,4 @@
-import { SignupForm } from "@/features/auth";
+import { SignupForm } from "@/features/(app)/auth";
 import { resolvePageLocale } from "@/i18n/page";
 import { buildMetadata } from "@/lib/seo";
 

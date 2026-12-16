@@ -127,7 +127,192 @@
     "orContinue": "Or continue with"
   },
   "Dashboard": {
-    "title": "Dashboard"
+    "account": "Account",
+    "settings": "Settings",
+    "money": "Rs {amount}",
+    "loading": "Loading",
+    "viewAll": "View all",
+    "roles": {
+      "owner": "Owner"
+    },
+    "error": {
+      "title": "This card could not load",
+      "description": "Something went wrong. Try again.",
+      "retry": "Try again"
+    },
+    "header": {
+      "search": "Search",
+      "notificationsTitle": "Notifications",
+      "emptyTitle": "No notifications",
+      "emptyDescription": "You are all caught up. New alerts will show here.",
+      "userMenu": "Account menu",
+      "term": "{year} · Term {term}",
+      "notifications": "{count, plural, one {# unread notification} other {# unread notifications}}"
+    },
+    "stats": {
+      "label": "School overview",
+      "students": "Total students",
+      "teachers": "Total teachers",
+      "staff": "Other staff",
+      "classes": "Classes and sections"
+    },
+    "hero": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "students": "Students",
+      "admitted": "{count} admitted this month",
+      "withdrawn": "{count} withdrawn this month",
+      "attendance": "Today's attendance",
+      "studentsPresent": "{present} of {total} students",
+      "staffPresent": "{present} of {total} staff",
+      "fees": "Fees collection",
+      "collected": "Collected {amount}",
+      "billed": "Billed {amount}"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "description": "Exam days are marked",
+      "exam": "Exam day"
+    },
+    "attention": {
+      "emptyTitle": "Nothing needs attention",
+      "emptyDescription": "Every task for today is done.",
+      "title": "Needs attention",
+      "description": "Open items across the school today",
+      "attendanceNotMarked": "Classes with attendance not marked today",
+      "teachersUncovered": "Absent teachers with no substitute",
+      "duesOverdue": "Dues overdue more than {days} days",
+      "challansPending": "Classes without this month's fee challans",
+      "resultsReady": "Exam results ready to publish",
+      "leaveRequests": "Staff leave requests pending"
+    },
+    "actions": {
+      "title": "Quick actions",
+      "collectFee": "Collect a fee",
+      "markAttendance": "Mark attendance",
+      "addStudent": "Add a student",
+      "sendNotice": "Send a notice"
+    },
+    "feeChart": {
+      "emptyTitle": "No fees billed yet",
+      "emptyDescription": "Collection figures appear once fee challans are issued.",
+      "title": "Fee collection",
+      "description": "{from} to {to}",
+      "year": "Academic year",
+      "collected": "Collected",
+      "outstanding": "Outstanding",
+      "rate": "{rate} of billed fees collected",
+      "collectionRate": "Collection rate",
+      "monthToDate": "Month to date",
+      "mtdNote": "* {month} is month to date"
+    },
+    "dues": {
+      "emptyTitle": "No dues",
+      "emptyDescription": "Every student is paid up for this year.",
+      "title": "Students with dues",
+      "description": "{count} students owe {amount}",
+      "student": "Student",
+      "due": "Due",
+      "action": "Reminder",
+      "classRoll": "{className} · Roll no. {roll}",
+      "overdue": "{days, plural, =0 {Due today} one {# day overdue} other {# days overdue}}",
+      "remind": "Send reminder",
+      "reminded": "Reminder sent",
+      "remindedTo": "Reminder sent to the guardian of {name}",
+      "showing": "Largest {count} of {total}",
+      "aging": {
+        "title": "Dues by age",
+        "0-30": "0–30 days",
+        "31-60": "31–60 days",
+        "61-90": "61–90 days",
+        "90+": "Over 90 days",
+        "students": "{count, plural, one {# student} other {# students}}"
+      }
+    },
+    "trend": {
+      "emptyTitle": "No attendance yet",
+      "emptyDescription": "The trend appears after attendance is marked.",
+      "title": "Attendance trend",
+      "description": "Last 30 school days",
+      "average": "{rate} average",
+      "threshold": "Low: under {rate}",
+      "present": "Present"
+    },
+    "classAttendance": {
+      "emptyTitle": "No classes yet",
+      "emptyDescription": "Classes appear here once they are added.",
+      "title": "Attendance by class",
+      "description": "{present} of {total} students present in marked classes",
+      "class": "Class {name}",
+      "strength": "{count} students",
+      "absent": "{count} absent",
+      "low": "Low",
+      "legend": "Low means under {rate} of the class present",
+      "notMarked": "Not marked yet"
+    },
+    "payments": {
+      "emptyTitle": "No payments yet",
+      "emptyDescription": "Fee receipts appear here as they are recorded.",
+      "title": "Recent payments",
+      "description": "Latest fee receipts",
+      "receipt": "Receipt",
+      "student": "Student",
+      "amount": "Amount",
+      "method": "Method",
+      "time": "Time",
+      "methods": {
+        "cash": "Cash",
+        "bank": "Bank transfer",
+        "wallet": "Mobile wallet"
+      }
+    },
+    "staffToday": {
+      "emptyTitle": "No staff added",
+      "emptyDescription": "Add staff members to see who is in today.",
+      "title": "Staff today",
+      "description": "{total} staff members",
+      "present": "Present",
+      "leave": "On leave",
+      "absent": "Absent",
+      "away": "Not in today",
+      "role": {
+        "teacher": "Teacher",
+        "accountant": "Accountant",
+        "admin": "Office staff",
+        "guard": "Security guard"
+      },
+      "covered": "Covered by {name}",
+      "noSubstitute": "No substitute",
+      "pendingLeave": "{count, plural, one {# leave request} other {# leave requests}} pending"
+    },
+    "exams": {
+      "emptyTitle": "No exams yet",
+      "emptyDescription": "Scheduled exams and results appear here.",
+      "title": "Exams and results",
+      "description": "Recent and upcoming exams",
+      "gradeOne": "Class {grade}",
+      "gradeRange": "Classes {from}–{to}",
+      "status": {
+        "draft": "Draft",
+        "ready": "Ready to publish",
+        "published": "Published"
+      },
+      "latest": "Latest published result",
+      "passRate": "{rate} passed",
+      "passDetail": "{passed} of {appeared} students · {name}, {classes}"
+    },
+    "notices": {
+      "emptyTitle": "No notices yet",
+      "emptyDescription": "Notices you send appear here.",
+      "title": "Recent notices",
+      "description": "Latest notices sent from the school",
+      "audience": {
+        "everyone": "Parents and staff",
+        "parents": "Parents",
+        "staff": "Staff"
+      }
+    }
   },
   "Nav": {
     "mainLabel": "Main",
@@ -1741,5 +1926,31 @@
       "sentBody": "We have your details and will reply within one working day.",
       "failed": "We could not send your request. Please email us at {email}."
     }
+  },
+  "AppNav": {
+    "administration": "Administration",
+    "student": "Student",
+    "exam": "Exam",
+    "hr": "HR",
+    "accounts": "Accounts",
+    "utilities": "Utilities",
+    "report": "Report",
+    "settingsSection": "Settings",
+    "dashboard": "Dashboard",
+    "reports": "Reports",
+    "students": "Students",
+    "staff": "Staff",
+    "classes": "Classes and sections",
+    "attendance": "Attendance",
+    "timetable": "Timetable",
+    "exams": "Exams and results",
+    "fees": "Fees",
+    "challans": "Challans",
+    "receipts": "Receipts",
+    "ledger": "Ledger",
+    "notices": "Notices",
+    "settings": "Settings",
+    "schoolProfile": "School profile",
+    "roles": "Roles and permissions"
   }
 }

@@ -127,7 +127,192 @@
     "orContinue": "یا اس کے ذریعے جاری رکھیں"
   },
   "Dashboard": {
-    "title": "ڈیش بورڈ"
+    "account": "اکاؤنٹ",
+    "settings": "ترتیبات",
+    "money": "Rs {amount}",
+    "loading": "لوڈ ہو رہا ہے",
+    "viewAll": "سب دیکھیں",
+    "roles": {
+      "owner": "مالک"
+    },
+    "error": {
+      "title": "یہ کارڈ لوڈ نہیں ہو سکا",
+      "description": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
+      "retry": "دوبارہ کوشش کریں"
+    },
+    "header": {
+      "search": "تلاش کریں",
+      "notificationsTitle": "اطلاعات",
+      "emptyTitle": "کوئی اطلاع نہیں",
+      "emptyDescription": "سب کچھ دیکھ لیا گیا ہے۔ نئی اطلاعات یہاں نظر آئیں گی۔",
+      "userMenu": "اکاؤنٹ مینو",
+      "term": "{year} · ٹرم {term}",
+      "notifications": "{count} نئی اطلاعات"
+    },
+    "stats": {
+      "label": "اسکول کا جائزہ",
+      "students": "کل طلبہ",
+      "teachers": "کل اساتذہ",
+      "staff": "دیگر عملہ",
+      "classes": "کلاسیں اور سیکشن"
+    },
+    "hero": {
+      "morning": "صبح بخیر",
+      "afternoon": "سلام",
+      "evening": "شام بخیر",
+      "students": "طلبہ",
+      "admitted": "اس ماہ {count} داخلے",
+      "withdrawn": "اس ماہ {count} اخراج",
+      "attendance": "آج کی حاضری",
+      "studentsPresent": "{total} میں سے {present} طلبہ",
+      "staffPresent": "{total} میں سے {present} عملہ",
+      "fees": "فیس کی وصولی",
+      "collected": "وصول شدہ {amount}",
+      "billed": "کل بل {amount}"
+    },
+    "calendar": {
+      "title": "کیلنڈر",
+      "description": "امتحان کے دن نشان زد ہیں",
+      "exam": "امتحان کا دن"
+    },
+    "attention": {
+      "emptyTitle": "کوئی کام باقی نہیں",
+      "emptyDescription": "آج کے تمام کام مکمل ہیں۔",
+      "title": "توجہ طلب",
+      "description": "آج اسکول میں زیرِ التوا کام",
+      "attendanceNotMarked": "جماعتیں جن کی آج حاضری نہیں لگی",
+      "teachersUncovered": "غیر حاضر اساتذہ جن کا متبادل نہیں",
+      "duesOverdue": "{days} دن سے زیادہ پرانے واجبات",
+      "challansPending": "جماعتیں جن کے اس ماہ کے چالان نہیں بنے",
+      "resultsReady": "نتائج جو شائع کرنے کے لیے تیار ہیں",
+      "leaveRequests": "عملے کی زیرِ التوا چھٹی کی درخواستیں"
+    },
+    "actions": {
+      "title": "فوری کام",
+      "collectFee": "فیس وصول کریں",
+      "markAttendance": "حاضری لگائیں",
+      "addStudent": "طالب علم شامل کریں",
+      "sendNotice": "نوٹس بھیجیں"
+    },
+    "feeChart": {
+      "emptyTitle": "ابھی کوئی فیس بل نہیں بنا",
+      "emptyDescription": "چالان جاری ہونے کے بعد وصولی کے اعداد و شمار یہاں نظر آئیں گے۔",
+      "title": "فیس کی وصولی",
+      "description": "{from} تا {to}",
+      "year": "تعلیمی سال",
+      "collected": "وصول شدہ",
+      "outstanding": "واجب الادا",
+      "rate": "بل شدہ فیس کا {rate} وصول ہوا",
+      "collectionRate": "وصولی کی شرح",
+      "monthToDate": "ماہ میں اب تک",
+      "mtdNote": "* {month} کے اعداد و شمار اب تک کے ہیں"
+    },
+    "dues": {
+      "emptyTitle": "کوئی واجبات نہیں",
+      "emptyDescription": "اس سال تمام طلبہ نے فیس ادا کر دی ہے۔",
+      "title": "واجبات والے طلبہ",
+      "description": "{count} طلبہ پر {amount} واجب الادا",
+      "student": "طالب علم",
+      "due": "واجب",
+      "action": "یاد دہانی",
+      "classRoll": "{className} · رول نمبر {roll}",
+      "overdue": "{days, plural, =0 {آج واجب} other {# دن سے واجب}}",
+      "remind": "یاد دہانی بھیجیں",
+      "reminded": "یاد دہانی بھیج دی",
+      "remindedTo": "{name} کے سرپرست کو یاد دہانی بھیج دی گئی",
+      "showing": "{total} میں سے سب سے بڑے {count}",
+      "aging": {
+        "title": "مدت کے لحاظ سے واجبات",
+        "0-30": "0 تا 30 دن",
+        "31-60": "31 تا 60 دن",
+        "61-90": "61 تا 90 دن",
+        "90+": "90 دن سے زیادہ",
+        "students": "{count} طلبہ"
+      }
+    },
+    "trend": {
+      "emptyTitle": "ابھی حاضری نہیں لگی",
+      "emptyDescription": "حاضری لگنے کے بعد رجحان یہاں نظر آئے گا۔",
+      "title": "حاضری کا رجحان",
+      "description": "پچھلے 30 تعلیمی دن",
+      "average": "اوسط {rate}",
+      "threshold": "کم: {rate} سے نیچے",
+      "present": "حاضر"
+    },
+    "classAttendance": {
+      "emptyTitle": "ابھی کوئی جماعت نہیں",
+      "emptyDescription": "جماعتیں شامل ہونے کے بعد یہاں نظر آئیں گی۔",
+      "title": "جماعت وار حاضری",
+      "description": "حاضری لگنے والی جماعتوں میں {total} میں سے {present} طلبہ حاضر",
+      "class": "جماعت {name}",
+      "strength": "{count} طلبہ",
+      "absent": "{count} غیر حاضر",
+      "low": "کم",
+      "legend": "کم کا مطلب ہے جماعت کے {rate} سے کم طلبہ حاضر",
+      "notMarked": "ابھی حاضری نہیں لگی"
+    },
+    "payments": {
+      "emptyTitle": "ابھی کوئی ادائیگی نہیں",
+      "emptyDescription": "فیس کی رسیدیں درج ہوتے ہی یہاں نظر آئیں گی۔",
+      "title": "حالیہ ادائیگیاں",
+      "description": "تازہ ترین فیس رسیدیں",
+      "receipt": "رسید",
+      "student": "طالب علم",
+      "amount": "رقم",
+      "method": "طریقہ",
+      "time": "وقت",
+      "methods": {
+        "cash": "نقد",
+        "bank": "بینک ٹرانسفر",
+        "wallet": "موبائل والٹ"
+      }
+    },
+    "staffToday": {
+      "emptyTitle": "کوئی عملہ شامل نہیں",
+      "emptyDescription": "عملہ شامل کریں تاکہ آج کی حاضری نظر آئے۔",
+      "title": "آج کا عملہ",
+      "description": "عملے کے {total} ارکان",
+      "present": "حاضر",
+      "leave": "چھٹی پر",
+      "absent": "غیر حاضر",
+      "away": "آج موجود نہیں",
+      "role": {
+        "teacher": "استاد",
+        "accountant": "اکاؤنٹنٹ",
+        "admin": "دفتری عملہ",
+        "guard": "سیکیورٹی گارڈ"
+      },
+      "covered": "متبادل: {name}",
+      "noSubstitute": "کوئی متبادل نہیں",
+      "pendingLeave": "{count} چھٹی کی درخواستیں زیرِ التوا"
+    },
+    "exams": {
+      "emptyTitle": "ابھی کوئی امتحان نہیں",
+      "emptyDescription": "مقررہ امتحانات اور نتائج یہاں نظر آئیں گے۔",
+      "title": "امتحانات اور نتائج",
+      "description": "حالیہ اور آنے والے امتحانات",
+      "gradeOne": "جماعت {grade}",
+      "gradeRange": "جماعت {from} تا {to}",
+      "status": {
+        "draft": "مسودہ",
+        "ready": "شائع کرنے کے لیے تیار",
+        "published": "شائع شدہ"
+      },
+      "latest": "تازہ ترین شائع شدہ نتیجہ",
+      "passRate": "{rate} کامیاب",
+      "passDetail": "{appeared} میں سے {passed} طلبہ · {name}، {classes}"
+    },
+    "notices": {
+      "emptyTitle": "ابھی کوئی نوٹس نہیں",
+      "emptyDescription": "آپ کے بھیجے گئے نوٹس یہاں نظر آئیں گے۔",
+      "title": "حالیہ نوٹس",
+      "description": "اسکول کی طرف سے بھیجے گئے تازہ نوٹس",
+      "audience": {
+        "everyone": "والدین اور عملہ",
+        "parents": "والدین",
+        "staff": "عملہ"
+      }
+    }
   },
   "Nav": {
     "mainLabel": "مرکزی",
@@ -1741,5 +1926,31 @@
       "sentBody": "آپ کی تفصیل ہمیں مل گئی ہے، ہم ایک کاروباری دن کے اندر جواب دیں گے۔",
       "failed": "آپ کی درخواست نہیں بھیجی جا سکی۔ براہ کرم ہمیں {email} پر ای میل کریں۔"
     }
+  },
+  "AppNav": {
+    "administration": "انتظامیہ",
+    "student": "طالب علم",
+    "exam": "امتحان",
+    "hr": "انسانی وسائل",
+    "accounts": "حسابات",
+    "utilities": "سہولیات",
+    "report": "رپورٹ",
+    "settingsSection": "ترتیبات",
+    "dashboard": "ڈیش بورڈ",
+    "reports": "رپورٹس",
+    "students": "طلبہ",
+    "staff": "عملہ",
+    "classes": "کلاسیں اور سیکشن",
+    "attendance": "حاضری",
+    "timetable": "ٹائم ٹیبل",
+    "exams": "امتحانات اور نتائج",
+    "fees": "فیس",
+    "challans": "چالان",
+    "receipts": "رسیدیں",
+    "ledger": "لیجر",
+    "notices": "نوٹس",
+    "settings": "ترتیبات",
+    "schoolProfile": "اسکول پروفائل",
+    "roles": "کردار اور اجازتیں"
   }
 }
