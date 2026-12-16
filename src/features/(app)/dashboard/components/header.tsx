@@ -118,7 +118,7 @@ export async function NotificationsBell() {
         )}
         {can("notices.view") && (
           <Link
-            href="/dashboard/notices"
+            href="/notices"
             className="text-primary hover:bg-muted focus-visible:ring-ring flex items-center justify-center gap-1 border-t px-4 py-3 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
           >
             {td("viewAll")}

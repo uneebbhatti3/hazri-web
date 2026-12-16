@@ -15,12 +15,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { CardEmpty } from "@/components/(app)/card-empty";
 import { cn } from "@/lib/utils";
 
 import { getExams } from "../../data/queries";
 import { simulate } from "../../data/simulate";
-import type { ResultStatus } from "../../data/school";
-import { CardEmpty } from "../card-empty";
+import type { ResultStatus } from "@/lib/mock/school";
 import { ViewAll } from "../view-all";
 
 const STATUS: Record<ResultStatus, { icon: LucideIcon; tone: string }> = {
@@ -63,7 +63,7 @@ export async function Exams() {
         <CardTitle>{t("title")}</CardTitle>
         <CardDescription>{t("description")}</CardDescription>
         <CardAction>
-          <ViewAll href="/dashboard/exams" permission="exams.view" />
+          <ViewAll href="/exams" permission="exams.view" />
         </CardAction>
       </CardHeader>
       <CardContent className="grid gap-4">

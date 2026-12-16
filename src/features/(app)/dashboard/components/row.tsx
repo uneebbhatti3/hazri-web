@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { CardBoundary } from "./card-boundary";
+import { CardBoundary } from "@/components/(app)/card-boundary";
 
 /** Masonry: cards keep their own height and pack into columns, two from lg up. */
 export function Masonry({ children }: { children: React.ReactNode }) {

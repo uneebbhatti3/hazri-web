@@ -133,7 +133,9 @@
     "loading": "Loading",
     "viewAll": "View all",
     "roles": {
-      "owner": "Owner"
+      "owner": "Owner",
+      "principal": "Principal",
+      "teacher": "Teacher"
     },
     "error": {
       "title": "This card could not load",
@@ -1952,5 +1954,237 @@
     "settings": "Settings",
     "schoolProfile": "School profile",
     "roles": "Roles and permissions"
+  },
+  "Classes": {
+    "title": "Classes and sections",
+    "description": "Every class, its sections, teachers and strength in one place.",
+    "term": "{year} · Term {term}",
+    "addClass": "Add class",
+    "addSection": "Add section",
+    "money": "Rs {amount}",
+    "wings": {
+      "primary": "Primary",
+      "middle": "Middle",
+      "secondary": "Secondary"
+    },
+    "status": {
+      "over": "Over capacity",
+      "full": "Full",
+      "near": "Near full",
+      "available": "Seats available"
+    },
+    "summary": {
+      "label": "Classes overview",
+      "classes": "Classes",
+      "sections": "Sections",
+      "students": "Students",
+      "averageStrength": "Average section strength",
+      "capacityUsed": "Capacity used",
+      "withTeacher": "With a class teacher",
+      "ofTotal": "{n} of {total}"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "description": "Open items across sections today",
+      "noTeacher": "Sections without a class teacher",
+      "over": "Sections over capacity",
+      "notMarked": "Sections with attendance not marked today",
+      "emptyTitle": "Nothing needs attention",
+      "emptyDescription": "Every section has a class teacher, a seat for each student and attendance marked."
+    },
+    "chart": {
+      "title": "Strength by class",
+      "description": "Students against total seats in each class",
+      "students": "Students",
+      "free": "Free seats",
+      "overNote": "A class marked with ! has more students than seats.",
+      "label": "Students and seats for each class",
+      "summaryItem": "{name}: {students} students, {capacity} seats{over}",
+      "overWord": ", over capacity",
+      "emptyTitle": "No classes yet",
+      "emptyDescription": "Strength appears here once classes and sections are added."
+    },
+    "toolbar": {
+      "search": "Search class, section or teacher",
+      "wing": "Wing",
+      "allWings": "All wings",
+      "status": "Status",
+      "statuses": {
+        "all": "All sections",
+        "noTeacher": "No class teacher",
+        "over": "Over capacity",
+        "nearFull": "Near full or full",
+        "notMarked": "Attendance not marked"
+      },
+      "sort": "Sort by",
+      "sorts": {
+        "order": "Class order",
+        "strength": "Strength",
+        "attendance": "Attendance",
+        "fees": "Fee collection"
+      },
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "clear": "Clear filters"
+    },
+    "list": {
+      "title": "Classes",
+      "columns": {
+        "section": "Section",
+        "teacher": "Class teacher",
+        "room": "Room",
+        "students": "Students",
+        "attendance": "Attendance today",
+        "fees": "Fees collected"
+      },
+      "sectionName": "Section {name}",
+      "classMeta": "{wing} · {sections} · {students} students · {capacity} seats",
+      "sectionCount": "{count, plural, one {# section} other {# sections}}",
+      "assign": "Assign",
+      "noTeacher": "No class teacher",
+      "notMarked": "Not marked",
+      "noFees": "No challans",
+      "seats": "{n} of {capacity}",
+      "open": "Open {label}",
+      "addSectionTo": "Add section",
+      "menu": {
+        "more": "Actions for {label}",
+        "view": "View details",
+        "edit": "Edit",
+        "assign": "Assign class teacher",
+        "markAttendance": "Mark attendance",
+        "delete": "Delete",
+        "classActions": "Actions for {name}",
+        "editClass": "Edit class",
+        "deleteClass": "Delete class"
+      }
+    },
+    "empty": {
+      "noClassesTitle": "No classes yet",
+      "noClassesDescription": "Add your first class to start building the school.",
+      "noResultsTitle": "No sections match",
+      "noResultsDescription": "Try a different search, or clear the filters.",
+      "noSectionsTitle": "No sections yet",
+      "noSectionsDescription": "Add a section to this class."
+    },
+    "sheet": {
+      "description": "Details for the selected section",
+      "edit": "Edit section",
+      "notFound": "This section no longer exists",
+      "tabs": {
+        "overview": "Overview",
+        "students": "Students",
+        "subjects": "Subjects",
+        "attendance": "Attendance",
+        "fees": "Fees"
+      },
+      "overview": {
+        "teacher": "Class teacher",
+        "noTeacher": "Not assigned",
+        "room": "Room",
+        "strength": "Students",
+        "seats": "{n} of {capacity} seats",
+        "gender": "Boys and girls",
+        "split": "{boys} boys, {girls} girls",
+        "attendance": "Attendance today",
+        "notMarked": "Not marked",
+        "passRate": "Latest exam pass rate"
+      },
+      "students": {
+        "summary": "First {shown} by roll number, {total} in the section",
+        "viewAll": "View all students",
+        "emptyTitle": "No students yet",
+        "emptyDescription": "Students appear here once they are admitted to this section."
+      },
+      "subjects": {
+        "emptyTitle": "No subjects yet",
+        "emptyDescription": "Subjects and their teachers appear here once they are set up."
+      },
+      "attendance": {
+        "today": "Today",
+        "present": "{present} of {strength} present",
+        "notMarked": "Not marked",
+        "average": "30-day average",
+        "trend": "Last 30 school days",
+        "open": "Open attendance",
+        "emptyTitle": "No attendance yet",
+        "emptyDescription": "Attendance appears here once students are in this section and it is marked.",
+        "presentLabel": "Present"
+      },
+      "fees": {
+        "collected": "Collected this month",
+        "billed": "Billed this month",
+        "rate": "Collection rate",
+        "dues": "Students with dues",
+        "duesStudents": "{count, plural, one {# student} other {# students}}",
+        "open": "Open fees",
+        "emptyTitle": "No fees billed",
+        "emptyDescription": "Fees appear here once this month's challans are issued."
+      }
+    },
+    "dialog": {
+      "save": "Save",
+      "saving": "Saving",
+      "cancel": "Cancel",
+      "reassign": "Reassign and save",
+      "teacherBusy": "This teacher already leads {section}. Saving removes them from that section.",
+      "searchTeachers": "Search teachers",
+      "noTeacherOption": "Not assigned",
+      "noTeacherMatch": "No teacher matches",
+      "leads": "Leads {section}",
+      "class": {
+        "addTitle": "Add class",
+        "editTitle": "Edit class",
+        "description": "A class groups its sections and sets the order they appear in.",
+        "name": "Class name",
+        "wing": "Wing",
+        "order": "Display order",
+        "createSections": "Create sections now",
+        "sectionCount": "Number of sections",
+        "sectionCapacity": "Seats per section",
+        "created": "Class added",
+        "saved": "Class saved"
+      },
+      "section": {
+        "addTitle": "Add section",
+        "editTitle": "Edit section",
+        "description": "A section holds one group of students with its own class teacher and room.",
+        "class": "Class",
+        "name": "Section name",
+        "room": "Room",
+        "capacity": "Capacity",
+        "teacher": "Class teacher",
+        "overCapacity": "{count} students are enrolled, so this section will be over capacity.",
+        "created": "Section added",
+        "saved": "Section saved"
+      },
+      "assign": {
+        "title": "Assign class teacher",
+        "description": "Choose the class teacher for {section}.",
+        "saved": "Class teacher saved"
+      },
+      "delete": {
+        "title": "Delete {name}?",
+        "classBody": "This class has no sections. It will be removed and cannot be restored.",
+        "sectionBody": "This section has no students. It will be removed and cannot be restored.",
+        "hasSections": "Remove its {count, plural, one {# section} other {# sections}} first.",
+        "hasStudents": "Move or withdraw the {count} students first.",
+        "confirm": "Delete",
+        "deleted": "{name} deleted"
+      }
+    },
+    "errors": {
+      "summary": "Fix these to continue",
+      "required": "This is required",
+      "tooLong": "This is too long",
+      "range": "Enter a whole number in the allowed range",
+      "duplicate": "This name is already used",
+      "notFound": "It no longer exists",
+      "hasSections": "Remove its sections first",
+      "hasStudents": "Move or withdraw its students first",
+      "teacherBusy": "This teacher already leads another section",
+      "invalid": "Check the form and try again",
+      "forbidden": "You do not have permission for this"
+    }
   }
 }

@@ -133,7 +133,9 @@
     "loading": "لوڈ ہو رہا ہے",
     "viewAll": "سب دیکھیں",
     "roles": {
-      "owner": "مالک"
+      "owner": "مالک",
+      "principal": "پرنسپل",
+      "teacher": "استاد"
     },
     "error": {
       "title": "یہ کارڈ لوڈ نہیں ہو سکا",
@@ -1952,5 +1954,237 @@
     "settings": "ترتیبات",
     "schoolProfile": "اسکول پروفائل",
     "roles": "کردار اور اجازتیں"
+  },
+  "Classes": {
+    "title": "کلاسیں اور سیکشن",
+    "description": "تمام کلاسیں، ان کے سیکشن، اساتذہ اور تعداد ایک جگہ۔",
+    "term": "{year} · ٹرم {term}",
+    "addClass": "کلاس شامل کریں",
+    "addSection": "سیکشن شامل کریں",
+    "money": "Rs {amount}",
+    "wings": {
+      "primary": "پرائمری",
+      "middle": "مڈل",
+      "secondary": "سیکنڈری"
+    },
+    "status": {
+      "over": "گنجائش سے زیادہ",
+      "full": "بھرا ہوا",
+      "near": "تقریباً بھرا",
+      "available": "نشستیں دستیاب"
+    },
+    "summary": {
+      "label": "کلاسوں کا جائزہ",
+      "classes": "کلاسیں",
+      "sections": "سیکشن",
+      "students": "طلبہ",
+      "averageStrength": "اوسط سیکشن تعداد",
+      "capacityUsed": "استعمال شدہ گنجائش",
+      "withTeacher": "کلاس ٹیچر کے ساتھ",
+      "ofTotal": "{total} میں سے {n}"
+    },
+    "attention": {
+      "title": "توجہ طلب",
+      "description": "آج سیکشنز کے زیرِ التوا کام",
+      "noTeacher": "سیکشن جن کا کلاس ٹیچر نہیں",
+      "over": "گنجائش سے زیادہ سیکشن",
+      "notMarked": "سیکشن جن کی آج حاضری نہیں لگی",
+      "emptyTitle": "کوئی کام باقی نہیں",
+      "emptyDescription": "ہر سیکشن کا کلاس ٹیچر ہے، ہر طالب علم کے لیے نشست ہے اور حاضری لگ چکی ہے۔"
+    },
+    "chart": {
+      "title": "کلاس کے لحاظ سے تعداد",
+      "description": "ہر کلاس میں طلبہ اور کل نشستیں",
+      "students": "طلبہ",
+      "free": "خالی نشستیں",
+      "overNote": "! والی کلاس میں نشستوں سے زیادہ طلبہ ہیں۔",
+      "label": "ہر کلاس کے طلبہ اور نشستیں",
+      "summaryItem": "{name}: {students} طلبہ، {capacity} نشستیں{over}",
+      "overWord": "، گنجائش سے زیادہ",
+      "emptyTitle": "ابھی کوئی کلاس نہیں",
+      "emptyDescription": "کلاسیں اور سیکشن شامل ہونے کے بعد تعداد یہاں نظر آئے گی۔"
+    },
+    "toolbar": {
+      "search": "کلاس، سیکشن یا استاد تلاش کریں",
+      "wing": "شعبہ",
+      "allWings": "تمام شعبے",
+      "status": "حالت",
+      "statuses": {
+        "all": "تمام سیکشن",
+        "noTeacher": "کلاس ٹیچر نہیں",
+        "over": "گنجائش سے زیادہ",
+        "nearFull": "تقریباً بھرے یا بھرے",
+        "notMarked": "حاضری نہیں لگی"
+      },
+      "sort": "ترتیب",
+      "sorts": {
+        "order": "کلاس کی ترتیب",
+        "strength": "تعداد",
+        "attendance": "حاضری",
+        "fees": "فیس کی وصولی"
+      },
+      "expandAll": "سب کھولیں",
+      "collapseAll": "سب بند کریں",
+      "clear": "فلٹر صاف کریں"
+    },
+    "list": {
+      "title": "کلاسیں",
+      "columns": {
+        "section": "سیکشن",
+        "teacher": "کلاس ٹیچر",
+        "room": "کمرہ",
+        "students": "طلبہ",
+        "attendance": "آج کی حاضری",
+        "fees": "وصول شدہ فیس"
+      },
+      "sectionName": "سیکشن {name}",
+      "classMeta": "{wing} · {sections} · {students} طلبہ · {capacity} نشستیں",
+      "sectionCount": "{count} سیکشن",
+      "assign": "مقرر کریں",
+      "noTeacher": "کلاس ٹیچر نہیں",
+      "notMarked": "نہیں لگی",
+      "noFees": "چالان نہیں",
+      "seats": "{capacity} میں سے {n}",
+      "open": "{label} کھولیں",
+      "addSectionTo": "سیکشن شامل کریں",
+      "menu": {
+        "more": "{label} کے اختیارات",
+        "view": "تفصیل دیکھیں",
+        "edit": "ترمیم",
+        "assign": "کلاس ٹیچر مقرر کریں",
+        "markAttendance": "حاضری لگائیں",
+        "delete": "حذف کریں",
+        "classActions": "{name} کے اختیارات",
+        "editClass": "کلاس میں ترمیم",
+        "deleteClass": "کلاس حذف کریں"
+      }
+    },
+    "empty": {
+      "noClassesTitle": "ابھی کوئی کلاس نہیں",
+      "noClassesDescription": "اسکول بنانا شروع کرنے کے لیے پہلی کلاس شامل کریں۔",
+      "noResultsTitle": "کوئی سیکشن نہیں ملا",
+      "noResultsDescription": "دوسری تلاش آزمائیں یا فلٹر صاف کریں۔",
+      "noSectionsTitle": "ابھی کوئی سیکشن نہیں",
+      "noSectionsDescription": "اس کلاس میں سیکشن شامل کریں۔"
+    },
+    "sheet": {
+      "description": "منتخب سیکشن کی تفصیل",
+      "edit": "سیکشن میں ترمیم",
+      "notFound": "یہ سیکشن اب موجود نہیں",
+      "tabs": {
+        "overview": "جائزہ",
+        "students": "طلبہ",
+        "subjects": "مضامین",
+        "attendance": "حاضری",
+        "fees": "فیس"
+      },
+      "overview": {
+        "teacher": "کلاس ٹیچر",
+        "noTeacher": "مقرر نہیں",
+        "room": "کمرہ",
+        "strength": "طلبہ",
+        "seats": "{capacity} میں سے {n} نشستیں",
+        "gender": "لڑکے اور لڑکیاں",
+        "split": "{boys} لڑکے، {girls} لڑکیاں",
+        "attendance": "آج کی حاضری",
+        "notMarked": "نہیں لگی",
+        "passRate": "آخری امتحان میں کامیابی"
+      },
+      "students": {
+        "summary": "رول نمبر کے مطابق پہلے {shown}، سیکشن میں کل {total}",
+        "viewAll": "تمام طلبہ دیکھیں",
+        "emptyTitle": "ابھی کوئی طالب علم نہیں",
+        "emptyDescription": "داخلے کے بعد طلبہ یہاں نظر آئیں گے۔"
+      },
+      "subjects": {
+        "emptyTitle": "ابھی کوئی مضمون نہیں",
+        "emptyDescription": "مضامین اور ان کے اساتذہ ترتیب دینے کے بعد یہاں نظر آئیں گے۔"
+      },
+      "attendance": {
+        "today": "آج",
+        "present": "{strength} میں سے {present} حاضر",
+        "notMarked": "نہیں لگی",
+        "average": "30 دن کی اوسط",
+        "trend": "پچھلے 30 اسکولی دن",
+        "open": "حاضری کھولیں",
+        "presentLabel": "حاضر",
+        "emptyTitle": "ابھی حاضری نہیں",
+        "emptyDescription": "طلبہ کے آنے اور حاضری لگنے کے بعد یہاں نظر آئے گی۔"
+      },
+      "fees": {
+        "collected": "اس ماہ وصول شدہ",
+        "billed": "اس ماہ کا بل",
+        "rate": "وصولی کی شرح",
+        "dues": "واجبات والے طلبہ",
+        "duesStudents": "{count} طلبہ",
+        "open": "فیس کھولیں",
+        "emptyTitle": "کوئی فیس بل نہیں",
+        "emptyDescription": "اس ماہ کے چالان جاری ہونے کے بعد فیس یہاں نظر آئے گی۔"
+      }
+    },
+    "dialog": {
+      "save": "محفوظ کریں",
+      "saving": "محفوظ ہو رہا ہے",
+      "cancel": "منسوخ کریں",
+      "reassign": "دوبارہ مقرر کر کے محفوظ کریں",
+      "teacherBusy": "یہ استاد پہلے ہی {section} کے کلاس ٹیچر ہیں۔ محفوظ کرنے پر وہ اس سیکشن سے ہٹ جائیں گے۔",
+      "searchTeachers": "اساتذہ تلاش کریں",
+      "noTeacherOption": "مقرر نہیں",
+      "noTeacherMatch": "کوئی استاد نہیں ملا",
+      "leads": "{section} کے ٹیچر",
+      "class": {
+        "addTitle": "کلاس شامل کریں",
+        "editTitle": "کلاس میں ترمیم",
+        "description": "کلاس اپنے سیکشنز کو جمع کرتی ہے اور ان کی ترتیب طے کرتی ہے۔",
+        "name": "کلاس کا نام",
+        "wing": "شعبہ",
+        "order": "ترتیب نمبر",
+        "createSections": "ابھی سیکشن بنائیں",
+        "sectionCount": "سیکشن کی تعداد",
+        "sectionCapacity": "ہر سیکشن میں نشستیں",
+        "created": "کلاس شامل ہو گئی",
+        "saved": "کلاس محفوظ ہو گئی"
+      },
+      "section": {
+        "addTitle": "سیکشن شامل کریں",
+        "editTitle": "سیکشن میں ترمیم",
+        "description": "سیکشن طلبہ کا ایک گروپ ہے جس کا اپنا کلاس ٹیچر اور کمرہ ہوتا ہے۔",
+        "class": "کلاس",
+        "name": "سیکشن کا نام",
+        "room": "کمرہ",
+        "capacity": "گنجائش",
+        "teacher": "کلاس ٹیچر",
+        "overCapacity": "{count} طلبہ داخل ہیں، اس لیے یہ سیکشن گنجائش سے زیادہ ہو جائے گا۔",
+        "created": "سیکشن شامل ہو گیا",
+        "saved": "سیکشن محفوظ ہو گیا"
+      },
+      "assign": {
+        "title": "کلاس ٹیچر مقرر کریں",
+        "description": "{section} کے لیے کلاس ٹیچر منتخب کریں۔",
+        "saved": "کلاس ٹیچر محفوظ ہو گیا"
+      },
+      "delete": {
+        "title": "{name} حذف کریں؟",
+        "classBody": "اس کلاس میں کوئی سیکشن نہیں۔ یہ ہٹا دی جائے گی اور بحال نہیں ہو سکے گی۔",
+        "sectionBody": "اس سیکشن میں کوئی طالب علم نہیں۔ یہ ہٹا دیا جائے گا اور بحال نہیں ہو سکے گا۔",
+        "hasSections": "پہلے اس کے {count} سیکشن ہٹائیں۔",
+        "hasStudents": "پہلے {count} طلبہ کو منتقل کریں یا خارج کریں۔",
+        "confirm": "حذف کریں",
+        "deleted": "{name} حذف ہو گیا"
+      }
+    },
+    "errors": {
+      "summary": "جاری رکھنے کے لیے یہ ٹھیک کریں",
+      "required": "یہ ضروری ہے",
+      "tooLong": "یہ بہت لمبا ہے",
+      "range": "مقررہ حد میں پورا عدد درج کریں",
+      "duplicate": "یہ نام پہلے سے استعمال میں ہے",
+      "notFound": "یہ اب موجود نہیں",
+      "hasSections": "پہلے اس کے سیکشن ہٹائیں",
+      "hasStudents": "پہلے اس کے طلبہ کو منتقل کریں یا خارج کریں",
+      "teacherBusy": "یہ استاد پہلے ہی دوسرے سیکشن کے کلاس ٹیچر ہیں",
+      "invalid": "فارم دیکھیں اور دوبارہ کوشش کریں",
+      "forbidden": "آپ کو اس کی اجازت نہیں"
+    }
   }
 }

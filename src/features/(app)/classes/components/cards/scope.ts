@@ -1,0 +1,8 @@
+import { mockSession } from "@/config/permissions";
+import type { Scope } from "@/lib/mock/classes-shared";
+
+/** Who is looking, for the mock client's role scoping. */
+export const scope: Scope = {
+  role: mockSession.role,
+  teacherId: mockSession.teacherId,
+};

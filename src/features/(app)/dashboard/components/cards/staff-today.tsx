@@ -17,13 +17,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { CardEmpty } from "@/components/(app)/card-empty";
 import { can } from "@/config/permissions";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { getStaffToday } from "../../data/queries";
 import { simulate } from "../../data/simulate";
-import { CardEmpty } from "../card-empty";
 import { ViewAll } from "../view-all";
 
 const STATUS: Record<
@@ -63,7 +63,7 @@ export async function StaffToday() {
           {t("description", { total: format.number(staff.total) })}
         </CardDescription>
         <CardAction>
-          <ViewAll href="/dashboard/staff" permission="staff.view" />
+          <ViewAll href="/staff" permission="staff.view" />
         </CardAction>
       </CardHeader>
       <CardContent className="grid gap-4">
@@ -85,7 +85,7 @@ export async function StaffToday() {
         </dl>
         {can("staff.leave") && staff.pendingLeave > 0 && (
           <Link
-            href="/dashboard/staff"
+            href="/staff"
             className="bg-warning/10 text-warning focus-visible:ring-ring rounded-lg px-3 py-2 text-sm font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
           >
             {t("pendingLeave", { count: staff.pendingLeave })}

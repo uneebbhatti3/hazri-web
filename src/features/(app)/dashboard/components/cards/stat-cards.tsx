@@ -70,28 +70,28 @@ export async function StatCards() {
     >
       <Count
         icon={GraduationCap}
-        href="/dashboard/students"
+        href="/students"
         permission="students.view"
         label={t("students")}
         value={format.number(h.students)}
       />
       <Count
         icon={Users}
-        href="/dashboard/staff"
+        href="/staff"
         permission="staff.view"
         label={t("teachers")}
         value={format.number(h.teachers)}
       />
       <Count
         icon={Briefcase}
-        href="/dashboard/staff"
+        href="/staff"
         permission="staff.view"
         label={t("staff")}
         value={format.number(h.staff)}
       />
       <Count
         icon={School}
-        href="/dashboard/classes"
+        href="/classes"
         permission="students.view"
         label={t("classes")}
         value={format.number(h.classes)}

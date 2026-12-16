@@ -12,7 +12,7 @@ import { RecentNotices } from "./cards/recent-notices";
 import { RecentPayments } from "./cards/recent-payments";
 import { StaffToday } from "./cards/staff-today";
 import { StatCards } from "./cards/stat-cards";
-import { CardBoundary } from "./card-boundary";
+import { CardBoundary } from "@/components/(app)/card-boundary";
 import { Masonry, Tile } from "./row";
 import {
   AttendanceTrendSkeleton,

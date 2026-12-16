@@ -17,14 +17,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { CardEmpty } from "@/components/(app)/card-empty";
 import { can } from "@/config/permissions";
 import { cn } from "@/lib/utils";
 
 import { getDues } from "../../data/queries";
 import { simulate } from "../../data/simulate";
-import { OVERDUE_ATTENTION_DAYS } from "../../data/school";
+import { OVERDUE_ATTENTION_DAYS } from "@/lib/mock/school";
 import { getMoney } from "../../lib/money";
-import { CardEmpty } from "../card-empty";
 import { ViewAll } from "../view-all";
 
 import { SendReminderButton } from "./send-reminder-button";
@@ -65,7 +65,7 @@ export async function FeeDues() {
           })}
         </CardDescription>
         <CardAction>
-          <ViewAll href="/dashboard/fees/ledger" permission="fees.view" />
+          <ViewAll href="/fees/ledger" permission="fees.view" />
         </CardAction>
       </CardHeader>
       <CardContent className="grid gap-4">

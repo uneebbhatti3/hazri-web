@@ -91,11 +91,11 @@ export function NavUser({
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem render={<Link href="/dashboard/account" />}>
+          <DropdownMenuItem render={<Link href="/account" />}>
             <UserIcon />
             {t("account")}
           </DropdownMenuItem>
-          <DropdownMenuItem render={<Link href="/dashboard/settings" />}>
+          <DropdownMenuItem render={<Link href="/settings" />}>
             <Settings2Icon />
             {t("settings")}
           </DropdownMenuItem>

@@ -1,4 +1,4 @@
-// The one mock source for the owner dashboard. Every figure on the screen is
+// The one mock source for the school: the dashboard and the classes page both read it. Every figure on the screen is
 // derived from the model built here, so the cards cannot disagree.
 // No imports: node:test runs this file directly (see school.test.ts).
 
@@ -33,43 +33,43 @@ export const notifications: readonly {
     id: "nt-7",
     title: "Attendance is not marked for 4-B and 7-A",
     at: "2026-12-12T09:30:00+05:00",
-    href: "/dashboard/attendance",
+    href: "/attendance",
   },
   {
     id: "nt-6",
     title: "2 absent teachers have no substitute",
     at: "2026-12-12T09:12:00+05:00",
-    href: "/dashboard/staff",
+    href: "/staff",
   },
   {
     id: "nt-5",
     title: "3 staff leave requests are waiting for approval",
     at: "2026-12-12T08:50:00+05:00",
-    href: "/dashboard/staff",
+    href: "/staff",
   },
   {
     id: "nt-4",
     title: "Results for the November monthly test are ready to publish",
     at: "2026-12-11T16:20:00+05:00",
-    href: "/dashboard/exams",
+    href: "/exams",
   },
   {
     id: "nt-3",
     title: "December fee challans are pending for 9-B and 10-A",
     at: "2026-12-11T12:05:00+05:00",
-    href: "/dashboard/fees/challans",
+    href: "/fees/challans",
   },
   {
     id: "nt-2",
     title: "Fee payment received for Hira Khan, class 6-A",
     at: "2026-12-11T11:40:00+05:00",
-    href: "/dashboard/fees/receipts",
+    href: "/fees/receipts",
   },
   {
     id: "nt-1",
     title: "Winter vacation notice was sent to parents and staff",
     at: "2026-12-10T14:00:00+05:00",
-    href: "/dashboard/notices",
+    href: "/notices",
   },
 ];
 
@@ -655,6 +655,15 @@ export function attendanceTrend(s: School) {
     const roll = d === TREND_DAYS - 1 ? marked : s.students;
     return { date, rate: presentOn(s, d, roll) / roll.length };
   });
+}
+
+/** Share present on each of the last 30 school days for one class, oldest first. */
+export function classTrend(s: School, classId: string) {
+  const roll = s.students.filter((st) => st.classId === classId);
+  return schoolDays(TREND_DAYS).map((date, d) => ({
+    date,
+    rate: roll.length ? presentOn(s, d, roll) / roll.length : 0,
+  }));
 }
 
 /** Staff counts and who is away, with substitutes for absent teachers. */

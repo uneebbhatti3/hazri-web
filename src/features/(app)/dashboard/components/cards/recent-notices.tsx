@@ -10,9 +10,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
+import { CardEmpty } from "@/components/(app)/card-empty";
+
 import { getNotices } from "../../data/queries";
 import { simulate } from "../../data/simulate";
-import { CardEmpty } from "../card-empty";
 import { ViewAll } from "../view-all";
 
 /** The latest notices, with who they went to and when. */
@@ -41,7 +42,7 @@ export async function RecentNotices() {
         <CardTitle>{t("title")}</CardTitle>
         <CardDescription>{t("description")}</CardDescription>
         <CardAction>
-          <ViewAll href="/dashboard/notices" permission="notices.view" />
+          <ViewAll href="/notices" permission="notices.view" />
         </CardAction>
       </CardHeader>
       <CardContent>
