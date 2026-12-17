@@ -3,7 +3,7 @@
 // the things the school model does not hold live here: wings, rooms, capacities,
 // class teachers and subjects. The API replaces this file; see docs/mock-contract-classes.md.
 import {
-  buildSchool,
+  getSchool,
   classAttendance,
   classTrend,
   exams,
@@ -35,6 +35,7 @@ type SectionConfig = {
 };
 type Metrics = {
   strength: number;
+  boys: number;
   billed: number;
   collected: number;
   duesStudents: number;
@@ -49,6 +50,8 @@ type State = {
   sections: SectionConfig[];
   teachers: Teacher[];
   metrics: Map<string, Metrics>;
+  /** The school version the metrics were built for. */
+  metricsVersion: number;
   /** Teacher of each subject in each seeded section, `${sectionId}:${subject}`. */
   subjectTeachers: Map<string, string>;
 };
@@ -120,6 +123,9 @@ function computeMetrics(s: School) {
     const trend = classTrend(s, c.id);
     out.set(c.id, {
       strength: a.strength,
+      boys: s.students.filter(
+        (st) => st.classId === c.id && st.gender === "male",
+      ).length,
       billed: 0,
       collected: 0,
       duesStudents: 0,
@@ -146,7 +152,7 @@ function computeMetrics(s: School) {
 }
 
 function seed(): State {
-  const school = buildSchool();
+  const school = getSchool();
   const teachers = school.staff
     .filter((m) => m.role === "teacher")
     .map((m) => ({ id: m.id, name: m.name }));
@@ -183,8 +189,18 @@ function seed(): State {
     sections,
     teachers,
     metrics: computeMetrics(school),
+    metricsVersion: school.version,
     subjectTeachers,
   };
+}
+
+/** Strengths, attendance and fees, rebuilt when students were admitted, moved or withdrawn. */
+function metricsOf(st: State) {
+  if (st.metricsVersion !== st.school.version) {
+    st.metrics = computeMetrics(st.school);
+    st.metricsVersion = st.school.version;
+  }
+  return st.metrics;
 }
 
 // One copy per server, shared by pages and actions.
@@ -201,6 +217,7 @@ const state = () =>
 
 const ZERO: Metrics = {
   strength: 0,
+  boys: 0,
   billed: 0,
   collected: 0,
   duesStudents: 0,
@@ -217,8 +234,8 @@ export function statusOf(strength: number, capacity: number): SectionStatus {
 
 function view(st: State, cfg: SectionConfig): SectionView {
   const cls = st.classes.find((c) => c.id === cfg.classId)!;
-  const m = st.metrics.get(cfg.id) ?? ZERO;
-  const boys = Math.round(m.strength * (0.5 + ((hash(cfg.id) % 9) - 4) / 100));
+  const m = metricsOf(st).get(cfg.id) ?? ZERO;
+  const boys = m.boys;
   return {
     id: cfg.id,
     classId: cls.id,
@@ -458,7 +475,7 @@ export const getSectionAttendance = (id: string) =>
           marked: v.marked,
           present: v.present,
           strength: v.strength,
-          trend: st.metrics.get(id)?.trend ?? [],
+          trend: metricsOf(st).get(id)?.trend ?? [],
         }
       : null;
   });

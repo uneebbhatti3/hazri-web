@@ -137,7 +137,8 @@
       "principal": "Principal",
       "teacher": "Teacher",
       "student": "Student",
-      "parent": "Parent"
+      "parent": "Parent",
+      "accountant": "Accountant"
     },
     "error": {
       "title": "This card could not load",
@@ -2393,5 +2394,393 @@
       "forbidden": "You do not have permission for this"
     },
     "timingsButton": "Period timings"
+  },
+  "Students": {
+    "title": "Students",
+    "description": "Find a student, see who is behind on fees or at risk, and keep records complete.",
+    "add": "Add student",
+    "exportCsv": "Export CSV",
+    "summary": {
+      "label": "Students overview",
+      "money": "Rs {amount}",
+      "total": "Total students",
+      "thisMonth": "{admitted} admitted, {withdrawn} withdrawn this month",
+      "dues": "Students with dues",
+      "duesDetail": "{amount} owed in total",
+      "duesNone": "All fees are clear",
+      "lowAttendance": "Low attendance",
+      "streakDetail": "{count} absent 3 or more days in a row",
+      "incomplete": "Incomplete records",
+      "incompleteDetail": "Missing a guardian phone or a date of birth",
+      "emptyTitle": "No students yet",
+      "emptyDescription": "Add your first student to start the register."
+    },
+    "insights": {
+      "hide": "Hide insights",
+      "show": "Show insights",
+      "enrolment": {
+        "title": "Enrolment this academic year",
+        "emptyTitle": "No admissions or withdrawals yet",
+        "emptyDescription": "The trend appears once students are admitted or withdrawn.",
+        "admitted": "Admitted",
+        "withdrawn": "Withdrawn",
+        "net": "{admitted} admitted and {withdrawn} withdrawn: net {net} students since April",
+        "label": "Students admitted and withdrawn each month",
+        "summaryItem": "{month}: {admitted} admitted, {withdrawn} withdrawn"
+      },
+      "reasons": {
+        "title": "Why students leave",
+        "description": "{count, plural, one {# student} other {# students}} withdrawn this academic year",
+        "emptyTitle": "No withdrawals",
+        "emptyDescription": "Reasons appear here when a student is withdrawn.",
+        "reasons": {
+          "fees": "Fee issues",
+          "relocated": "Relocated",
+          "otherSchool": "Moved to another school",
+          "completed": "Completed school",
+          "disciplinary": "Disciplinary",
+          "other": "Other"
+        }
+      }
+    },
+    "toolbar": {
+      "search": "Search name, number or guardian",
+      "allClasses": "All classes",
+      "allSections": "All sections",
+      "class": "Class",
+      "section": "Section",
+      "status": "Status",
+      "statuses": {
+        "active": "Active",
+        "new": "New this month",
+        "withdrawn": "Withdrawn"
+      },
+      "fees": "Fees",
+      "feesOptions": {
+        "all": "All fees",
+        "dues": "Has dues",
+        "over30": "Over 30 days",
+        "over90": "Over 90 days",
+        "clear": "Clear"
+      },
+      "attendance": "Attendance",
+      "attendanceOptions": {
+        "all": "All attendance",
+        "low": "Low attendance",
+        "streak": "Absent 3+ days",
+        "absentToday": "Absent today"
+      },
+      "record": "Record",
+      "recordOptions": {
+        "all": "All records",
+        "incomplete": "Incomplete"
+      },
+      "sort": "Sort by",
+      "sorts": {
+        "name": "Name",
+        "class": "Class and roll",
+        "dues": "Dues",
+        "attendance": "Attendance",
+        "admitted": "Admission date"
+      },
+      "direction": "Order",
+      "asc": "Ascending",
+      "desc": "Descending"
+    },
+    "list": {
+      "title": "Students",
+      "emptyTitle": "No students yet",
+      "emptyDescription": "Add a student to start the register.",
+      "noWithdrawnTitle": "No withdrawn students",
+      "noWithdrawnDescription": "Students appear here after they are withdrawn.",
+      "noResultsTitle": "No students match",
+      "noResultsDescription": "Try a different search, or clear the filters.",
+      "clearFilters": "Clear filters",
+      "selected": "{count} selected",
+      "exportSelected": "Export selected",
+      "copyPhones": "Copy guardian phones",
+      "copied": "Copied",
+      "clearSelection": "Clear selection",
+      "selectPage": "Select every student on this page",
+      "pagination": "Pages",
+      "columns": {
+        "student": "Student",
+        "class": "Class and roll",
+        "guardian": "Guardian",
+        "attendance": "Attendance",
+        "fees": "Fees",
+        "status": "Status"
+      },
+      "range": "{from}–{to} of {total}",
+      "pageSize": "Students per page",
+      "perPage": "{count} per page",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "select": "Select {name}",
+      "roll": "Roll {roll}",
+      "call": "Call {name}",
+      "whatsapp": "WhatsApp {name}",
+      "noPhone": "No phone number",
+      "low": "Low",
+      "streak": "{count} days absent",
+      "today": {
+        "present": "Present today",
+        "late": "Late today",
+        "absent": "Absent today",
+        "notMarked": "Not marked",
+        "none": "No record"
+      },
+      "money": "Rs {amount}",
+      "overdue": "{days, plural, one {# day overdue} other {# days overdue}}",
+      "clear": "Clear",
+      "statuses": {
+        "active": "Active",
+        "new": "New",
+        "withdrawn": "Withdrawn"
+      },
+      "menu": {
+        "more": "Actions for {name}",
+        "view": "View profile",
+        "edit": "Edit",
+        "changeSection": "Change section",
+        "reminder": "Send reminder",
+        "withdraw": "Withdraw"
+      }
+    },
+    "sheet": {
+      "addTitle": "Add student",
+      "editTitle": "Edit student",
+      "addDescription": "Admit a student, link their guardian and place them in a section.",
+      "editDescription": "Update the student's details and primary guardian.",
+      "student": "Student",
+      "name": "Full name",
+      "gender": "Gender",
+      "male": "Boy",
+      "female": "Girl",
+      "dob": "Date of birth",
+      "ageWarning": "This age is unusual for Class {grade}. Check the date of birth.",
+      "previousSchool": "Previous school",
+      "bForm": "B-form number",
+      "bFormHint": "Format 12345-1234567-1",
+      "address": "Address",
+      "medical": "Medical notes",
+      "guardians": "Guardians",
+      "phone": "Primary guardian phone",
+      "phoneHint": "Format 03XX-XXXXXXX",
+      "guardianFound": "{name} already has a child here",
+      "children": "Children: {list}",
+      "noChildren": "No children at school yet",
+      "link": "Link to {name}",
+      "linked": "Linked to {name}. Their other children will show as siblings.",
+      "unlink": "Unlink",
+      "guardianName": "Primary guardian name",
+      "relation": "Relation",
+      "secondName": "Second guardian (optional)",
+      "secondPhone": "Second guardian phone",
+      "placement": "Placement",
+      "section": "Section",
+      "chooseSection": "Choose a section",
+      "seatsLeft": "{count, plural, one {# seat left} other {# seats left}}",
+      "overBy": "over capacity by {count}",
+      "roll": "Roll number",
+      "admittedOn": "Admission date",
+      "overCapacity": "This section is full. The student can still be admitted and the section will show as over capacity.",
+      "admissionNumber": "The admission number is generated when you save.",
+      "duplicate": "A student with this name and date of birth already exists.",
+      "admitAnyway": "Admit anyway",
+      "required": "required",
+      "saved": "{name} saved",
+      "admitted": "{name} admitted",
+      "save": "Save changes",
+      "admit": "Admit student",
+      "relations": {
+        "father": "Father",
+        "mother": "Mother",
+        "guardian": "Guardian"
+      }
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "saving": "Saving",
+      "section": {
+        "title": "Change section",
+        "description": "Move {name} from {from}.",
+        "section": "New section",
+        "choose": "Choose a section",
+        "seatsLeft": "{count, plural, one {# seat left} other {# seats left}}",
+        "overBy": "over capacity by {count}",
+        "overCapacity": "This section is full. The move is still allowed.",
+        "roll": "Roll number",
+        "today": "The move takes effect today.",
+        "save": "Move student",
+        "saved": "Section changed"
+      },
+      "withdraw": {
+        "title": "Withdraw {name}?",
+        "description": "The record is kept. Withdrawn students leave the register and all counts.",
+        "dues": "{amount} is still owed. Withdrawing does not clear dues.",
+        "money": "Rs {amount}",
+        "reason": "Reason",
+        "reasons": {
+          "fees": "Fee issues",
+          "relocated": "Relocated",
+          "otherSchool": "Moved to another school",
+          "completed": "Completed school",
+          "disciplinary": "Disciplinary",
+          "other": "Other"
+        },
+        "date": "Date",
+        "notes": "Notes",
+        "confirm": "Withdraw",
+        "saved": "{name} withdrawn"
+      },
+      "reminder": {
+        "title": "Fee reminder",
+        "description": "For {guardian}. Edit the message, then copy it or open it in WhatsApp.",
+        "money": "Rs {amount}",
+        "template": {
+          "en": "Dear parent, the school fee of {amount} for {name} is {days, plural, one {# day} other {# days}} overdue. Please pay at your earliest convenience. Thank you.",
+          "ur": "محترم والدین، {name} کی اسکول فیس {amount} {days} دن سے واجب الادا ہے۔ براہِ کرم جلد ادا کریں۔ شکریہ۔"
+        },
+        "english": "English",
+        "urdu": "Urdu",
+        "language": "Language",
+        "message": "Message",
+        "copy": "Copy message",
+        "copied": "Message copied",
+        "whatsapp": "Open WhatsApp",
+        "note": "Nothing is sent from here. Copy the message or open it in WhatsApp to send it yourself."
+      }
+    },
+    "errors": {
+      "summary": "Fix these to continue",
+      "notFound": "It no longer exists",
+      "invalid": "Check the details and try again",
+      "duplicate": "A student with this name and date of birth already exists",
+      "rollTaken": "This roll number is taken in that section",
+      "phoneTaken": "This phone belongs to another guardian. Link them above instead",
+      "alreadyWithdrawn": "This student is already withdrawn",
+      "forbidden": "You do not have permission for this",
+      "required": "This is required",
+      "tooLong": "This is too long",
+      "phone": "Use the format 03XX-XXXXXXX",
+      "bForm": "Use the format 12345-1234567-1",
+      "roll": "Enter a roll number of up to three digits"
+    },
+    "profile": {
+      "edit": "Edit",
+      "changeSection": "Change section",
+      "reminder": "Send reminder",
+      "withdraw": "Withdraw",
+      "print": "Print profile",
+      "roll": "Roll {roll}",
+      "admitted": "Admitted {date}",
+      "status": {
+        "active": "Active",
+        "withdrawn": "Withdrawn"
+      },
+      "withdrawnBanner": "Withdrawn on {date}. Reason: {reason}.",
+      "reasons": {
+        "fees": "Fee issues",
+        "relocated": "Relocated",
+        "otherSchool": "Moved to another school",
+        "completed": "Completed school",
+        "disciplinary": "Disciplinary",
+        "other": "Other"
+      },
+      "notFoundTitle": "Student not found",
+      "notFoundDescription": "This student does not exist or you cannot see them.",
+      "backToStudents": "Back to students",
+      "tabs": {
+        "overview": "Overview",
+        "attendance": "Attendance",
+        "fees": "Fees",
+        "results": "Results"
+      },
+      "overview": {
+        "personal": "Personal details",
+        "gender": "Gender",
+        "genders": {
+          "male": "Boy",
+          "female": "Girl"
+        },
+        "dob": "Date of birth",
+        "address": "Address",
+        "previousSchool": "Previous school",
+        "none": "None",
+        "missing": "Missing",
+        "bForm": "B-form number",
+        "medical": "Medical notes",
+        "hidden": "Hidden",
+        "reveal": "Reveal",
+        "hide": "Hide",
+        "revealFailed": "Not allowed",
+        "guardians": "Guardians",
+        "primary": "Primary",
+        "relations": {
+          "father": "Father",
+          "mother": "Mother",
+          "guardian": "Guardian"
+        },
+        "call": "Call {name}",
+        "whatsapp": "WhatsApp {name}",
+        "noPhone": "No phone number",
+        "siblings": "Siblings",
+        "noSiblingsTitle": "No siblings",
+        "noSiblingsDescription": "Children of the same guardian appear here.",
+        "withdrawn": "withdrawn"
+      },
+      "attendance": {
+        "emptyTitle": "No attendance yet",
+        "emptyDescription": "Attendance appears here once this student is marked.",
+        "percent": "Last 30 school days",
+        "streak": "Absent in a row now",
+        "days": "{count, plural, one {# day} other {# days}}",
+        "absencesYear": "Absences this academic year",
+        "status": {
+          "present": "Present",
+          "late": "Late",
+          "absent": "Absent",
+          "notMarked": "Not marked",
+          "none": "No record"
+        }
+      },
+      "fees": {
+        "emptyTitle": "No fee record",
+        "emptyDescription": "Fees appear here once this student is billed.",
+        "money": "Rs {amount}",
+        "billed": "Billed this month",
+        "collected": "Collected this month",
+        "dues": "Total dues",
+        "overdue": "{days, plural, one {# day overdue} other {# days overdue}}",
+        "clear": "All fees are clear",
+        "payments": "Recent payments",
+        "noPaymentsTitle": "No payments yet",
+        "noPaymentsDescription": "Receipts appear here as fees are paid.",
+        "receipt": "Receipt",
+        "date": "Date",
+        "method": "Method",
+        "amount": "Amount",
+        "methods": {
+          "cash": "Cash",
+          "bank": "Bank transfer",
+          "wallet": "Mobile wallet"
+        },
+        "open": "Open fees"
+      },
+      "results": {
+        "emptyTitle": "No results yet",
+        "emptyDescription": "Results appear here once exams are published.",
+        "exams": "Last three exams",
+        "exam": "Exam",
+        "date": "Date",
+        "percent": "Percentage",
+        "grade": "Grade",
+        "latest": "Marks in {name}",
+        "subject": "Subject",
+        "marks": "Marks"
+      }
+    }
   }
 }

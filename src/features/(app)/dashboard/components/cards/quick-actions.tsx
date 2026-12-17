@@ -32,7 +32,7 @@ const ACTIONS: readonly {
   {
     key: "addStudent",
     icon: UserPlus,
-    href: "/students",
+    href: "/students?add=1",
     permission: "students.create",
   },
   {

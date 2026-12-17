@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/table";
 import { CardEmpty } from "@/components/(app)/card-empty";
 import { can } from "@/config/permissions";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { getDues } from "../../data/queries";
@@ -115,18 +116,27 @@ export async function FeeDues() {
             {rows.slice(0, SHOWN).map((d) => (
               <TableRow key={d.id}>
                 <TableCell className="align-top whitespace-normal">
-                  <div className="font-medium">{d.name}</div>
+                  <div className="font-medium">
+                    <Link
+                      href={`/students/${d.id}`}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {d.name}
+                    </Link>
+                  </div>
                   <div className="text-muted-foreground text-xs">
                     {t("classRoll", { className: d.className, roll: d.roll })}
                   </div>
-                  <a
-                    href={`tel:${d.guardianPhone.replace(/-/g, "")}`}
-                    className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs tabular-nums underline-offset-2 hover:underline"
-                    dir="ltr"
-                  >
-                    <Phone aria-hidden="true" className="size-3" />
-                    {d.guardianPhone}
-                  </a>
+                  {d.guardianPhone ? (
+                    <a
+                      href={`tel:${d.guardianPhone.replace(/-/g, "")}`}
+                      className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs tabular-nums underline-offset-2 hover:underline"
+                      dir="ltr"
+                    >
+                      <Phone aria-hidden="true" className="size-3" />
+                      {d.guardianPhone}
+                    </a>
+                  ) : null}
                 </TableCell>
                 <TableCell className="text-end align-top">
                   <div className="font-medium tabular-nums">

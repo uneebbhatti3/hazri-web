@@ -1,3 +1,9 @@
+import {
+  WITHDRAWAL_REASONS,
+  type WithdrawalReason,
+} from "./students-shared.ts";
+export type { WithdrawalReason };
+
 // The one mock source for the school: the dashboard and the classes page both read it. Every figure on the screen is
 // derived from the model built here, so the cards cannot disagree.
 // No imports: node:test runs this file directly (see school.test.ts).
@@ -6,10 +12,8 @@
 // Settings
 // ---------------------------------------------------------------------------
 
-/** Today, in the school's time zone (Asia/Karachi). A Saturday. */
-export const TODAY = "2026-12-12";
-/** When this snapshot of the school was taken. */
-export const SNAPSHOT_AT = "2026-12-12T09:42:00+05:00";
+import { SNAPSHOT_AT, TODAY } from "./today.ts";
+export { SNAPSHOT_AT, TODAY };
 /** Monthly fee invoices fall due on this day of the month. */
 const FEE_DUE_DAY = 10;
 /** A class below this share present is flagged "Low". */
@@ -88,7 +92,7 @@ export function termOf(date: string) {
 }
 
 /** Calendar year and month (1-12) of month `index` (0 = April) of an academic year. */
-function academicMonth(startYear: number, index: number) {
+export function academicMonth(startYear: number, index: number) {
   const month = ((3 + index) % 12) + 1;
   return { year: index >= 9 ? startYear + 1 : startYear, month };
 }
@@ -98,7 +102,7 @@ function academicMonth(startYear: number, index: number) {
 // ---------------------------------------------------------------------------
 
 /** Deterministic number in [0, 1) from integer seeds. */
-function rand(...seeds: number[]) {
+export function rand(...seeds: number[]) {
   let h = 2166136261;
   for (const s of seeds) {
     h ^= s;
@@ -110,8 +114,9 @@ function rand(...seeds: number[]) {
   return (h >>> 0) / 4294967296;
 }
 
-const pad = (n: number, width = 2) => String(n).padStart(width, "0");
-const isoDate = (y: number, m: number, d: number) => `${y}-${pad(m)}-${pad(d)}`;
+export const pad = (n: number, width = 2) => String(n).padStart(width, "0");
+export const isoDate = (y: number, m: number, d: number) =>
+  `${y}-${pad(m)}-${pad(d)}`;
 const dayNumber = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / 86_400_000;
 const daysBetween = (from: string, to: string) =>
   dayNumber(to) - dayNumber(from);
@@ -119,7 +124,7 @@ const sum = <T>(items: readonly T[], f: (item: T) => number) =>
   items.reduce((n, item) => n + f(item), 0);
 
 /** The `count` school days (Monday to Saturday) ending today, oldest first. */
-function schoolDays(count: number) {
+export function schoolDays(count: number) {
   const days: string[] = [];
   let t = Date.parse(`${TODAY}T00:00:00Z`);
   while (days.length < count) {
@@ -130,7 +135,7 @@ function schoolDays(count: number) {
   }
   return days;
 }
-const TREND_DAYS = 30;
+export const TREND_DAYS = 30;
 
 // ---------------------------------------------------------------------------
 // Types
@@ -150,7 +155,7 @@ type ClassRoom = {
   attendanceBias: number;
 };
 
-type Student = {
+export type Student = {
   id: string;
   index: number;
   name: string;
@@ -159,6 +164,7 @@ type Student = {
   guardianPhone: string;
   /** Academic month the student joined in (0 = April). */
   joinedMonth: number;
+  gender: "male" | "female";
 };
 
 type PaymentMethod = "cash" | "bank" | "wallet";
@@ -257,8 +263,44 @@ const ATTENDANCE_PENDING = new Set(["4-B", "7-A"]);
 /** Classes with weaker attendance. */
 const ATTENDANCE_BIAS: Record<string, number> = { "8-A": 0.84, "3-B": 0.87 };
 
-/** Students who left this month (already off the roll). */
-const WITHDRAWN_THIS_MONTH = 5;
+export type Withdrawal = {
+  id: string;
+  /** The withdrawn student's id (they are no longer in `students`). */
+  studentId: string;
+  date: string;
+  reason: WithdrawalReason;
+  notes: string;
+};
+
+/** Students withdrawn this academic year, by calendar month (April to November), plus 5 in December. */
+const EARLIER_WITHDRAWALS = [3, 4, 2, 5, 6, 4, 5, 4];
+
+function buildWithdrawals(
+  startYear: number,
+  currentMonth: number,
+): Withdrawal[] {
+  const out: Withdrawal[] = [];
+  const add = (month: number, year: number, count: number) => {
+    for (let n = 0; n < count; n++) {
+      const day = 1 + Math.floor(rand(month, n, 61) * (month === 12 ? 11 : 27));
+      const r = rand(month, n, 62);
+      out.push({
+        id: `w-${pad(out.length + 1, 3)}`,
+        studentId: `x-${pad(out.length + 1, 3)}`,
+        date: isoDate(year, month, day),
+        reason: WITHDRAWAL_REASONS[Math.floor(r * 5.99)]!,
+        notes: "",
+      });
+    }
+  };
+  EARLIER_WITHDRAWALS.forEach((count, i) => {
+    const { year, month } = academicMonth(startYear, i);
+    add(month, year, count);
+  });
+  const now = academicMonth(startYear, currentMonth);
+  add(now.month, now.year, 5);
+  return out;
+}
 
 function buildClasses(): ClassRoom[] {
   return Array.from({ length: 20 }, (_, i) => {
@@ -282,13 +324,13 @@ function buildStudents(classes: ClassRoom[], currentMonth: number) {
     const strength = 56 + Math.floor(rand(ci, 1) * 10);
     for (let k = 1; k <= strength; k++) {
       const index = students.length;
+      const first = Math.floor(rand(index, 3) * 1000);
       students.push({
         id: `s-${pad(index + 1, 4)}`,
         index,
-        name: nameOf(
-          Math.floor(rand(index, 3) * 1000),
-          Math.floor(rand(index, 4) * 1000),
-        ),
+        // The names alternate girl, boy in FIRST, so the first name gives the gender.
+        gender: (first % FIRST.length) % 2 === 0 ? "female" : "male",
+        name: nameOf(first, Math.floor(rand(index, 4) * 1000)),
         roll: pad(k, 3),
         classId: c.id,
         // Reserved-looking numbers, not real subscribers.
@@ -508,10 +550,21 @@ export function buildSchool() {
     previousInvoices,
     currentMonth,
     staff,
+    withdrawals: buildWithdrawals(current.startYear, currentMonth),
+    /** Bumped whenever a student is admitted, moved or withdrawn, so derived figures are rebuilt. */
+    version: 0,
   };
 }
 
 export type School = ReturnType<typeof buildSchool>;
+
+// One school for the whole server, shared by every page and action. A dev
+// server keeps it across hot reloads, so it is rebuilt when its shape changes.
+const shared = globalThis as unknown as { __hazriSchool?: School };
+export const getSchool = () =>
+  (shared.__hazriSchool = shared.__hazriSchool?.withdrawals
+    ? shared.__hazriSchool
+    : buildSchool());
 
 // ---------------------------------------------------------------------------
 // Derived figures
@@ -703,6 +756,9 @@ export function kpis(s: School) {
   const joined = s.students.filter(
     (st) => st.joinedMonth === s.currentMonth,
   ).length;
+  const withdrawn = s.withdrawals.filter(
+    (w) => w.date.slice(0, 7) === TODAY.slice(0, 7),
+  ).length;
   const marked = classAttendance(s).filter((c) => c.marked);
   const present = sum(marked, (c) => c.present);
   const strength = sum(marked, (c) => c.strength);
@@ -723,8 +779,8 @@ export function kpis(s: School) {
     students: {
       enrolled: s.students.length,
       joined,
-      withdrawn: WITHDRAWN_THIS_MONTH,
-      change: joined - WITHDRAWN_THIS_MONTH,
+      withdrawn,
+      change: joined - withdrawn,
     },
     attendance: {
       present,

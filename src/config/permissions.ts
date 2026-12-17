@@ -5,6 +5,12 @@
 const PERMISSIONS = [
   "students.view",
   "students.create",
+  "students.update",
+  "students.change_section",
+  "students.withdraw",
+  "students.view_fees",
+  "students.view_guardian_contact",
+  "students.view_sensitive",
   "attendance.view",
   "attendance.mark",
   "fees.view",
@@ -32,6 +38,7 @@ export const ROLES = [
   "owner",
   "principal",
   "teacher",
+  "accountant",
   "student",
   "parent",
 ] as const;
@@ -47,6 +54,16 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "attendance.mark",
     "notices.view",
     "timetable.view",
+    "exams.view",
+    "students.view",
+    "students.view_guardian_contact",
+  ],
+  // The accountant sees students with their fees, and nothing about attendance, results or sensitive details.
+  accountant: [
+    "students.view",
+    "students.view_fees",
+    "students.view_guardian_contact",
+    "fees.view",
   ],
   // A student or parent sees the timetable of their own section, read-only.
   student: ["timetable.view"],
