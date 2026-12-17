@@ -34,6 +34,8 @@
   --warning: #b45309;
   --danger: #dc2626;
   --info: #1a5cf0;
+  --gold: #b8860b;
+  --orange: #dd5a0b;
 
   --paper: #ffffff;
   --highlight: var(--primary);
@@ -62,6 +64,8 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-info: var(--info);
+  --color-gold: var(--gold);
+  --color-orange: var(--orange);
   --color-paper: var(--paper);
   --color-highlight: var(--highlight);
 

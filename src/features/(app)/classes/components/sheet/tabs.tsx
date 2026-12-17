@@ -153,7 +153,12 @@ export async function StudentsTab({ id }: { id: string }) {
             <span className="text-muted-foreground w-10 tabular-nums">
               {s.roll}
             </span>
-            <span className="font-medium">{s.name}</span>
+            <Link
+              href={`/students/${s.id}`}
+              className="font-medium underline-offset-4 hover:underline"
+            >
+              {s.name}
+            </Link>
             <span
               className="text-muted-foreground ms-auto text-xs tabular-nums"
               dir="ltr"
@@ -252,7 +257,7 @@ export async function AttendanceTab({ id }: { id: string }) {
         <TrendChart days={a.trend} />
       </div>
       <Link
-        href="/attendance"
+        href={`/attendance?view=register&section=${id}`}
         className="text-primary text-sm font-medium underline-offset-4 hover:underline"
       >
         {t("open")}

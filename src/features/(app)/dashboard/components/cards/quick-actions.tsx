@@ -26,13 +26,13 @@ const ACTIONS: readonly {
   {
     key: "markAttendance",
     icon: CalendarCheck,
-    href: "/attendance",
+    href: "/attendance?mark=",
     permission: "attendance.mark",
   },
   {
     key: "addStudent",
     icon: UserPlus,
-    href: "/students",
+    href: "/students?add=1",
     permission: "students.create",
   },
   {

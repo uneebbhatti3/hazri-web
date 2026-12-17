@@ -4,7 +4,7 @@ import {
   academicYears,
   aging,
   attendanceTrend,
-  buildSchool,
+  getSchool,
   classAttendance,
   CURRENT_YEAR,
   dues,
@@ -25,11 +25,8 @@ import {
 } from "@/lib/mock/school";
 import { coverFor } from "@/lib/mock/timetable";
 
-let model: School | undefined;
-
 async function load<T>(pick: (s: School) => T): Promise<T> {
-  model ??= buildSchool();
-  return pick(model);
+  return pick(getSchool());
 }
 
 /** School name and city for the shell. Not delayed: the sidebar always needs it. */

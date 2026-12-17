@@ -137,7 +137,8 @@
       "principal": "پرنسپل",
       "teacher": "استاد",
       "student": "طالب علم",
-      "parent": "والدین"
+      "parent": "والدین",
+      "accountant": "اکاؤنٹنٹ"
     },
     "error": {
       "title": "یہ کارڈ لوڈ نہیں ہو سکا",
@@ -2393,5 +2394,653 @@
       "forbidden": "آپ کو اس کی اجازت نہیں"
     },
     "timingsButton": "پیریڈ کے اوقات"
+  },
+  "Students": {
+    "title": "طلبہ",
+    "description": "طالب علم تلاش کریں، فیس میں پیچھے یا خطرے میں موجود طلبہ دیکھیں اور ریکارڈ مکمل رکھیں۔",
+    "add": "طالب علم شامل کریں",
+    "exportCsv": "CSV برآمد کریں",
+    "summary": {
+      "label": "طلبہ کا جائزہ",
+      "money": "Rs {amount}",
+      "total": "کل طلبہ",
+      "thisMonth": "اس ماہ {admitted} داخلے، {withdrawn} اخراج",
+      "dues": "واجبات والے طلبہ",
+      "duesDetail": "کل {amount} واجب الادا",
+      "duesNone": "تمام فیس ادا ہے",
+      "lowAttendance": "کم حاضری",
+      "streakDetail": "{count} مسلسل 3 یا زیادہ دن غیر حاضر",
+      "incomplete": "نامکمل ریکارڈ",
+      "incompleteDetail": "سرپرست کا فون یا تاریخِ پیدائش نہیں",
+      "emptyTitle": "ابھی کوئی طالب علم نہیں",
+      "emptyDescription": "رجسٹر شروع کرنے کے لیے پہلا طالب علم شامل کریں۔"
+    },
+    "insights": {
+      "hide": "تجزیہ چھپائیں",
+      "show": "تجزیہ دکھائیں",
+      "enrolment": {
+        "title": "اس تعلیمی سال کے داخلے",
+        "emptyTitle": "ابھی کوئی داخلہ یا اخراج نہیں",
+        "emptyDescription": "داخلے یا اخراج کے بعد رجحان یہاں نظر آئے گا۔",
+        "admitted": "داخل",
+        "withdrawn": "خارج",
+        "net": "{admitted} داخل اور {withdrawn} خارج: اپریل سے خالص {net} طلبہ",
+        "label": "ہر ماہ داخل اور خارج طلبہ",
+        "summaryItem": "{month}: {admitted} داخل، {withdrawn} خارج"
+      },
+      "reasons": {
+        "title": "طلبہ کیوں چھوڑتے ہیں",
+        "description": "اس تعلیمی سال {count} طلبہ خارج",
+        "emptyTitle": "کوئی اخراج نہیں",
+        "emptyDescription": "طالب علم کے اخراج پر وجوہات یہاں نظر آئیں گی۔",
+        "reasons": {
+          "fees": "فیس کے مسائل",
+          "relocated": "رہائش تبدیل",
+          "otherSchool": "دوسرے اسکول میں منتقل",
+          "completed": "اسکول مکمل",
+          "disciplinary": "نظم و ضبط",
+          "other": "دیگر"
+        }
+      }
+    },
+    "toolbar": {
+      "search": "نام، نمبر یا سرپرست تلاش کریں",
+      "allClasses": "تمام کلاسیں",
+      "allSections": "تمام سیکشن",
+      "class": "کلاس",
+      "section": "سیکشن",
+      "status": "حالت",
+      "statuses": {
+        "active": "فعال",
+        "new": "اس ماہ نئے",
+        "withdrawn": "خارج"
+      },
+      "fees": "فیس",
+      "feesOptions": {
+        "all": "تمام فیس",
+        "dues": "واجبات ہیں",
+        "over30": "30 دن سے زیادہ",
+        "over90": "90 دن سے زیادہ",
+        "clear": "ادا شدہ"
+      },
+      "attendance": "حاضری",
+      "attendanceOptions": {
+        "all": "تمام حاضری",
+        "low": "کم حاضری",
+        "streak": "3+ دن غیر حاضر",
+        "absentToday": "آج غیر حاضر"
+      },
+      "record": "ریکارڈ",
+      "recordOptions": {
+        "all": "تمام ریکارڈ",
+        "incomplete": "نامکمل"
+      },
+      "sort": "ترتیب",
+      "sorts": {
+        "name": "نام",
+        "class": "کلاس اور رول",
+        "dues": "واجبات",
+        "attendance": "حاضری",
+        "admitted": "داخلے کی تاریخ"
+      },
+      "direction": "ترتیب کا رخ",
+      "asc": "بڑھتی",
+      "desc": "گھٹتی"
+    },
+    "list": {
+      "title": "طلبہ",
+      "emptyTitle": "ابھی کوئی طالب علم نہیں",
+      "emptyDescription": "رجسٹر شروع کرنے کے لیے طالب علم شامل کریں۔",
+      "noWithdrawnTitle": "کوئی خارج طالب علم نہیں",
+      "noWithdrawnDescription": "اخراج کے بعد طلبہ یہاں نظر آئیں گے۔",
+      "noResultsTitle": "کوئی طالب علم نہیں ملا",
+      "noResultsDescription": "دوسری تلاش آزمائیں یا فلٹر صاف کریں۔",
+      "clearFilters": "فلٹر صاف کریں",
+      "selected": "{count} منتخب",
+      "exportSelected": "منتخب برآمد کریں",
+      "copyPhones": "سرپرستوں کے فون کاپی کریں",
+      "copied": "کاپی ہو گیا",
+      "clearSelection": "انتخاب صاف کریں",
+      "selectPage": "اس صفحے کے تمام طلبہ منتخب کریں",
+      "pagination": "صفحات",
+      "columns": {
+        "student": "طالب علم",
+        "class": "کلاس اور رول",
+        "guardian": "سرپرست",
+        "attendance": "حاضری",
+        "fees": "فیس",
+        "status": "حالت"
+      },
+      "range": "{total} میں سے {from}–{to}",
+      "pageSize": "فی صفحہ طلبہ",
+      "perPage": "فی صفحہ {count}",
+      "previous": "پچھلا",
+      "next": "اگلا",
+      "pageOf": "صفحہ {page} از {pages}",
+      "select": "{name} منتخب کریں",
+      "roll": "رول {roll}",
+      "call": "{name} کو کال کریں",
+      "whatsapp": "{name} کو واٹس ایپ",
+      "noPhone": "فون نمبر نہیں",
+      "low": "کم",
+      "streak": "{count} دن غیر حاضر",
+      "today": {
+        "present": "آج حاضر",
+        "late": "آج تاخیر سے",
+        "absent": "آج غیر حاضر",
+        "notMarked": "نہیں لگی",
+        "none": "کوئی ریکارڈ نہیں",
+        "leave": "آج چھٹی پر"
+      },
+      "money": "Rs {amount}",
+      "overdue": "{days} دن سے واجب الادا",
+      "clear": "ادا شدہ",
+      "statuses": {
+        "active": "فعال",
+        "new": "نیا",
+        "withdrawn": "خارج"
+      },
+      "menu": {
+        "more": "{name} کے اختیارات",
+        "view": "پروفائل دیکھیں",
+        "edit": "ترمیم",
+        "changeSection": "سیکشن تبدیل کریں",
+        "reminder": "یاد دہانی بھیجیں",
+        "withdraw": "اخراج"
+      }
+    },
+    "sheet": {
+      "addTitle": "طالب علم شامل کریں",
+      "editTitle": "طالب علم میں ترمیم",
+      "addDescription": "طالب علم کو داخل کریں، سرپرست کو جوڑیں اور سیکشن میں رکھیں۔",
+      "editDescription": "طالب علم اور بنیادی سرپرست کی تفصیل اپ ڈیٹ کریں۔",
+      "student": "طالب علم",
+      "name": "پورا نام",
+      "gender": "جنس",
+      "male": "لڑکا",
+      "female": "لڑکی",
+      "dob": "تاریخِ پیدائش",
+      "ageWarning": "کلاس {grade} کے لیے یہ عمر غیر معمولی ہے۔ تاریخِ پیدائش دیکھ لیں۔",
+      "previousSchool": "سابقہ اسکول",
+      "bForm": "ب فارم نمبر",
+      "bFormHint": "فارمیٹ 12345-1234567-1",
+      "address": "پتہ",
+      "medical": "طبی نوٹ",
+      "guardians": "سرپرست",
+      "phone": "بنیادی سرپرست کا فون",
+      "phoneHint": "فارمیٹ 03XX-XXXXXXX",
+      "guardianFound": "{name} کا بچہ پہلے سے یہاں ہے",
+      "children": "بچے: {list}",
+      "noChildren": "ابھی اسکول میں کوئی بچہ نہیں",
+      "link": "{name} سے جوڑیں",
+      "linked": "{name} سے جڑ گیا۔ ان کے دوسرے بچے بہن بھائی کے طور پر نظر آئیں گے۔",
+      "unlink": "جوڑ ہٹائیں",
+      "guardianName": "بنیادی سرپرست کا نام",
+      "relation": "رشتہ",
+      "secondName": "دوسرا سرپرست (اختیاری)",
+      "secondPhone": "دوسرے سرپرست کا فون",
+      "placement": "سیکشن میں تقرری",
+      "section": "سیکشن",
+      "chooseSection": "سیکشن منتخب کریں",
+      "seatsLeft": "{count} نشستیں باقی",
+      "overBy": "گنجائش سے {count} زیادہ",
+      "roll": "رول نمبر",
+      "admittedOn": "داخلے کی تاریخ",
+      "overCapacity": "یہ سیکشن بھرا ہوا ہے۔ داخلہ پھر بھی ہو سکتا ہے اور سیکشن گنجائش سے زیادہ دکھائی دے گا۔",
+      "admissionNumber": "محفوظ کرنے پر داخلہ نمبر خود بن جائے گا۔",
+      "duplicate": "اس نام اور تاریخِ پیدائش کا طالب علم پہلے سے موجود ہے۔",
+      "admitAnyway": "پھر بھی داخل کریں",
+      "required": "ضروری",
+      "saved": "{name} محفوظ ہو گیا",
+      "admitted": "{name} داخل ہو گیا",
+      "save": "تبدیلیاں محفوظ کریں",
+      "admit": "طالب علم داخل کریں",
+      "relations": {
+        "father": "والد",
+        "mother": "والدہ",
+        "guardian": "سرپرست"
+      }
+    },
+    "dialog": {
+      "cancel": "منسوخ کریں",
+      "saving": "محفوظ ہو رہا ہے",
+      "section": {
+        "title": "سیکشن تبدیل کریں",
+        "description": "{name} کو {from} سے منتقل کریں۔",
+        "section": "نیا سیکشن",
+        "choose": "سیکشن منتخب کریں",
+        "seatsLeft": "{count} نشستیں باقی",
+        "overBy": "گنجائش سے {count} زیادہ",
+        "overCapacity": "یہ سیکشن بھرا ہوا ہے۔ منتقلی پھر بھی ہو سکتی ہے۔",
+        "roll": "رول نمبر",
+        "today": "منتقلی آج سے نافذ ہو گی۔",
+        "save": "طالب علم منتقل کریں",
+        "saved": "سیکشن تبدیل ہو گیا"
+      },
+      "withdraw": {
+        "title": "{name} کو خارج کریں؟",
+        "description": "ریکارڈ محفوظ رہتا ہے۔ خارج طلبہ رجسٹر اور تمام گنتی سے نکل جاتے ہیں۔",
+        "dues": "{amount} ابھی واجب الادا ہیں۔ اخراج سے واجبات ختم نہیں ہوتے۔",
+        "money": "Rs {amount}",
+        "reason": "وجہ",
+        "reasons": {
+          "fees": "فیس کے مسائل",
+          "relocated": "رہائش تبدیل",
+          "otherSchool": "دوسرے اسکول میں منتقل",
+          "completed": "اسکول مکمل",
+          "disciplinary": "نظم و ضبط",
+          "other": "دیگر"
+        },
+        "date": "تاریخ",
+        "notes": "نوٹ",
+        "confirm": "اخراج",
+        "saved": "{name} خارج ہو گیا"
+      },
+      "reminder": {
+        "title": "فیس کی یاد دہانی",
+        "description": "{guardian} کے لیے۔ پیغام میں ترمیم کریں، پھر کاپی کریں یا واٹس ایپ میں کھولیں۔",
+        "money": "Rs {amount}",
+        "template": {
+          "en": "Dear parent, the school fee of {amount} for {name} is {days, plural, one {# day} other {# days}} overdue. Please pay at your earliest convenience. Thank you.",
+          "ur": "محترم والدین، {name} کی اسکول فیس {amount} {days} دن سے واجب الادا ہے۔ براہِ کرم جلد ادا کریں۔ شکریہ۔"
+        },
+        "english": "انگریزی",
+        "urdu": "اردو",
+        "language": "زبان",
+        "message": "پیغام",
+        "copy": "پیغام کاپی کریں",
+        "copied": "پیغام کاپی ہو گیا",
+        "whatsapp": "واٹس ایپ کھولیں",
+        "note": "یہاں سے کچھ نہیں بھیجا جاتا۔ پیغام کاپی کریں یا واٹس ایپ میں کھول کر خود بھیجیں۔"
+      }
+    },
+    "errors": {
+      "summary": "جاری رکھنے کے لیے یہ ٹھیک کریں",
+      "notFound": "یہ اب موجود نہیں",
+      "invalid": "تفصیل دیکھیں اور دوبارہ کوشش کریں",
+      "duplicate": "اس نام اور تاریخِ پیدائش کا طالب علم پہلے سے موجود ہے",
+      "rollTaken": "اس سیکشن میں یہ رول نمبر لیا جا چکا ہے",
+      "phoneTaken": "یہ فون کسی اور سرپرست کا ہے۔ اوپر انہیں جوڑیں",
+      "alreadyWithdrawn": "یہ طالب علم پہلے ہی خارج ہے",
+      "forbidden": "آپ کو اس کی اجازت نہیں",
+      "required": "یہ ضروری ہے",
+      "tooLong": "یہ بہت لمبا ہے",
+      "phone": "فارمیٹ 03XX-XXXXXXX استعمال کریں",
+      "bForm": "فارمیٹ 12345-1234567-1 استعمال کریں",
+      "roll": "زیادہ سے زیادہ تین ہندسوں کا رول نمبر درج کریں"
+    },
+    "profile": {
+      "edit": "ترمیم",
+      "changeSection": "سیکشن تبدیل کریں",
+      "reminder": "یاد دہانی بھیجیں",
+      "withdraw": "اخراج",
+      "print": "پروفائل پرنٹ کریں",
+      "roll": "رول {roll}",
+      "admitted": "داخلہ {date}",
+      "status": {
+        "active": "فعال",
+        "withdrawn": "خارج"
+      },
+      "withdrawnBanner": "{date} کو خارج کیا گیا۔ وجہ: {reason}۔",
+      "reasons": {
+        "fees": "فیس کے مسائل",
+        "relocated": "رہائش تبدیل",
+        "otherSchool": "دوسرے اسکول میں منتقل",
+        "completed": "اسکول مکمل",
+        "disciplinary": "نظم و ضبط",
+        "other": "دیگر"
+      },
+      "notFoundTitle": "طالب علم نہیں ملا",
+      "notFoundDescription": "یہ طالب علم موجود نہیں یا آپ انہیں نہیں دیکھ سکتے۔",
+      "backToStudents": "طلبہ پر واپس",
+      "tabs": {
+        "overview": "جائزہ",
+        "attendance": "حاضری",
+        "fees": "فیس",
+        "results": "نتائج"
+      },
+      "overview": {
+        "personal": "ذاتی تفصیل",
+        "gender": "جنس",
+        "genders": {
+          "male": "لڑکا",
+          "female": "لڑکی"
+        },
+        "dob": "تاریخِ پیدائش",
+        "address": "پتہ",
+        "previousSchool": "سابقہ اسکول",
+        "none": "کوئی نہیں",
+        "missing": "درج نہیں",
+        "bForm": "ب فارم نمبر",
+        "medical": "طبی نوٹ",
+        "hidden": "چھپا ہوا",
+        "reveal": "دکھائیں",
+        "hide": "چھپائیں",
+        "revealFailed": "اجازت نہیں",
+        "guardians": "سرپرست",
+        "primary": "بنیادی",
+        "relations": {
+          "father": "والد",
+          "mother": "والدہ",
+          "guardian": "سرپرست"
+        },
+        "call": "{name} کو کال کریں",
+        "whatsapp": "{name} کو واٹس ایپ",
+        "noPhone": "فون نمبر نہیں",
+        "siblings": "بہن بھائی",
+        "noSiblingsTitle": "کوئی بہن بھائی نہیں",
+        "noSiblingsDescription": "ایک ہی سرپرست کے بچے یہاں نظر آئیں گے۔",
+        "withdrawn": "خارج"
+      },
+      "attendance": {
+        "emptyTitle": "ابھی حاضری نہیں",
+        "emptyDescription": "حاضری لگنے کے بعد یہاں نظر آئے گی۔",
+        "percent": "پچھلے 30 اسکولی دن",
+        "streak": "اب مسلسل غیر حاضر",
+        "days": "{count} دن",
+        "absencesYear": "اس تعلیمی سال کی غیر حاضریاں",
+        "status": {
+          "present": "حاضر",
+          "late": "تاخیر سے",
+          "absent": "غیر حاضر",
+          "notMarked": "نہیں لگی",
+          "none": "کوئی ریکارڈ نہیں",
+          "leave": "چھٹی"
+        }
+      },
+      "fees": {
+        "emptyTitle": "فیس کا ریکارڈ نہیں",
+        "emptyDescription": "فیس کا بل بننے پر یہاں نظر آئے گا۔",
+        "money": "Rs {amount}",
+        "billed": "اس ماہ کا بل",
+        "collected": "اس ماہ وصول",
+        "dues": "کل واجبات",
+        "overdue": "{days} دن سے واجب الادا",
+        "clear": "تمام فیس ادا ہے",
+        "payments": "حالیہ ادائیگیاں",
+        "noPaymentsTitle": "ابھی کوئی ادائیگی نہیں",
+        "noPaymentsDescription": "فیس ادا ہونے پر رسیدیں یہاں نظر آئیں گی۔",
+        "receipt": "رسید",
+        "date": "تاریخ",
+        "method": "طریقہ",
+        "amount": "رقم",
+        "methods": {
+          "cash": "نقد",
+          "bank": "بینک ٹرانسفر",
+          "wallet": "موبائل والیٹ"
+        },
+        "open": "فیس کھولیں"
+      },
+      "results": {
+        "emptyTitle": "ابھی کوئی نتیجہ نہیں",
+        "emptyDescription": "امتحانات شائع ہونے پر نتائج یہاں نظر آئیں گے۔",
+        "exams": "آخری تین امتحانات",
+        "exam": "امتحان",
+        "date": "تاریخ",
+        "percent": "فیصد",
+        "grade": "گریڈ",
+        "latest": "{name} کے نمبر",
+        "subject": "مضمون",
+        "marks": "نمبر"
+      }
+    }
+  },
+  "Attendance": {
+    "title": "حاضری",
+    "description": "دیکھیں کہ ہر کلاس کی حاضری لگی ہے، کون پیچھے رہ رہا ہے اور رجسٹر درست رکھیں۔",
+    "view": "منظر",
+    "views": {
+      "overview": "جائزہ",
+      "register": "ماہانہ رجسٹر"
+    },
+    "mark": "حاضری لگائیں",
+    "markNow": "ابھی لگائیں",
+    "exportCsv": "CSV برآمد کریں",
+    "print": "پرنٹ",
+    "date": {
+      "previous": "پچھلا اسکولی دن",
+      "next": "اگلا اسکولی دن",
+      "disabled": "اتوار، چھٹیاں اور آنے والے دن منتخب نہیں ہو سکتے۔ تعطیلات: {vacations}۔",
+      "sunday": "اتوار"
+    },
+    "summary": {
+      "label": "دن کی حاضری",
+      "rate": "حاضری کی شرح",
+      "rateDetail": "{marked} میں سے {attended} طلبہ حاضر",
+      "absent": "غیر حاضر",
+      "absentDetail": "ان میں سے {leave} چھٹی پر",
+      "late": "تاخیر سے",
+      "lateDetail": "حاضر شمار ہوتے ہیں",
+      "sections": "حاضری شدہ سیکشن",
+      "ofTotal": "{total} میں سے {n}",
+      "allMarked": "ہر سیکشن کی حاضری لگ چکی ہے",
+      "notMarkedDetail": "{count} سیکشن کی حاضری نہیں لگی",
+      "noSchoolTitle": "اس تاریخ کو اسکول نہیں",
+      "sunday": "اتوار اسکول کا دن نہیں۔",
+      "holiday": "{name}: اسکول بند ہے۔"
+    },
+    "notMarked": {
+      "title": "ابھی حاضری نہیں لگی",
+      "description": "حاضری کے منتظر سیکشن",
+      "emptyTitle": "ہر سیکشن کی حاضری لگ چکی ہے",
+      "emptyDescription": "اس تاریخ کے لیے کچھ یاد دلانے کی ضرورت نہیں۔",
+      "noTeacher": "کلاس ٹیچر نہیں",
+      "overdue": "{time} منٹ تاخیر",
+      "notYet": "ابھی نہیں لگی",
+      "call": "{name} کو کال کریں",
+      "whatsapp": "{name} کو واٹس ایپ",
+      "markNow": "ابھی لگائیں"
+    },
+    "atRisk": {
+      "title": "خطرے میں طلبہ",
+      "description": "{count} طلبہ مسلسل 3 اسکولی دن غیر حاضر یا کم حد سے نیچے",
+      "viewAll": "سب دیکھیں",
+      "emptyTitle": "کسی طالب علم پر توجہ کی ضرورت نہیں",
+      "emptyDescription": "اس مدت میں کوئی طویل غیر حاضری یا کم حاضری نہیں۔",
+      "absentDays": "{count} دن غیر حاضر",
+      "streak": "{count} مسلسل",
+      "call": "{name} کو کال کریں",
+      "whatsapp": "{name} کو واٹس ایپ",
+      "message": "غیر حاضری کا پیغام"
+    },
+    "message": {
+      "title": "غیر حاضری کا پیغام",
+      "description": "{guardian} کے لیے۔ پیغام میں ترمیم کریں، پھر کاپی کریں یا واٹس ایپ میں کھولیں۔",
+      "template": {
+        "en": "Dear parent, {name} has been absent for {days, plural, one {# school day} other {# school days}}. Please let us know the reason and when to expect them back. Thank you.",
+        "ur": "محترم والدین، {name} {days} اسکولی دن سے غیر حاضر ہے۔ براہِ کرم وجہ اور واپسی کے بارے میں آگاہ کریں۔ شکریہ۔"
+      },
+      "english": "انگریزی",
+      "urdu": "اردو",
+      "language": "زبان",
+      "message": "پیغام",
+      "copy": "پیغام کاپی کریں",
+      "copied": "پیغام کاپی ہو گیا",
+      "whatsapp": "واٹس ایپ کھولیں",
+      "note": "یہاں سے کچھ نہیں بھیجا جاتا۔ پیغام کاپی کریں یا واٹس ایپ میں کھول کر خود بھیجیں۔"
+    },
+    "sections": {
+      "title": "سیکشن کے لحاظ سے حاضری",
+      "mine": "آج میرے سیکشن",
+      "filter": "دکھائیں",
+      "sort": "ترتیب",
+      "filters": {
+        "all": "تمام سیکشن",
+        "not-marked": "حاضری نہیں لگی",
+        "low": "کم حاضری"
+      },
+      "sorts": {
+        "section": "سیکشن",
+        "rate": "شرح",
+        "absent": "غیر حاضر"
+      },
+      "columns": {
+        "section": "سیکشن",
+        "teacher": "کلاس ٹیچر",
+        "marked": "طلبہ",
+        "present": "حاضر",
+        "absent": "غیر حاضر",
+        "late": "تاخیر",
+        "leave": "چھٹی",
+        "rate": "شرح",
+        "trend": "10 دن",
+        "markedBy": "لگانے والا"
+      },
+      "status": {
+        "ok": "ٹھیک",
+        "low": "کم",
+        "notMarked": "نہیں لگی"
+      },
+      "spark": "پچھلے 10 دن کی حاضری، تازہ {rate}",
+      "by": "{name}، {time}",
+      "open": "{label} کھولیں",
+      "markNow": "لگائیں",
+      "edit": "ترمیم",
+      "view": "دیکھیں",
+      "emptyTitle": "کوئی سیکشن نہیں",
+      "emptyDescription": "اس فلٹر سے کچھ نہیں ملتا۔",
+      "noSchoolTitle": "اس تاریخ کو اسکول نہیں",
+      "sunday": "اتوار اسکول کا دن نہیں۔",
+      "holiday": "{name}: اسکول بند ہے۔"
+    },
+    "trend": {
+      "title": "حاضری کا رجحان",
+      "rate": "حاضری",
+      "summary": "اوسط {average}۔ سب سے کم دن {low}۔",
+      "lowLine": "کم {n}%",
+      "label": "ہر اسکولی دن کی پورے اسکول کی حاضری",
+      "ranges": {
+        "30d": "30 دن",
+        "term": "یہ ٹرم",
+        "year": "تعلیمی سال"
+      },
+      "emptyTitle": "کوئی ریکارڈ نہیں",
+      "emptyDescription": "اس مدت میں کوئی ریکارڈ نہیں۔"
+    },
+    "weekday": {
+      "title": "ہفتے کے دنوں کا رجحان",
+      "average": "اوسط حاضری",
+      "summary": "سب سے کم دن {day} ہے، {rate}۔",
+      "item": "{day}: {rate}",
+      "label": "ہر دن کی اوسط حاضری",
+      "emptyTitle": "کوئی ریکارڈ نہیں",
+      "emptyDescription": "اس مدت میں کوئی ریکارڈ نہیں۔"
+    },
+    "register": {
+      "title": "ماہانہ رجسٹر",
+      "section": "سیکشن",
+      "month": "مہینہ",
+      "roll": "رول",
+      "student": "طالب علم",
+      "teacher": "کلاس ٹیچر",
+      "room": "کمرہ",
+      "average": "ماہ کی اوسط",
+      "presentDays": "حاضر",
+      "absentDays": "غیر حاضر",
+      "percent": "%",
+      "dayTotal": "حاضر",
+      "legend": {
+        "present": "حاضر",
+        "absent": "غیر حاضر",
+        "late": "تاخیر",
+        "leave": "چھٹی",
+        "closed": "شیڈ: اسکول کا دن نہیں"
+      },
+      "sunday": "اتوار",
+      "gridLabel": "{label} کا رجسٹر، {month}",
+      "printTitle": "حاضری رجسٹر، {label}، {month}",
+      "classTeacher": "کلاس ٹیچر: {name}",
+      "principal": "پرنسپل",
+      "emptyTitle": "کوئی رجسٹر نہیں",
+      "emptyDescription": "رجسٹر دیکھنے کے لیے طلبہ والا سیکشن منتخب کریں۔",
+      "legendLabel": "نشانات",
+      "layoutLabel": "رجسٹر کی شکل",
+      "layout": {
+        "grid": "جدول",
+        "calendar": "کیلنڈر"
+      },
+      "calendar": {
+        "attended": "{attended}/{counted}",
+        "open": "{date} کی حاضری کھولیں"
+      }
+    },
+    "sheet": {
+      "title": "حاضری لگائیں",
+      "titleFor": "{label} کی حاضری",
+      "status": {
+        "present": "حاضر",
+        "absent": "غیر حاضر",
+        "late": "تاخیر",
+        "leave": "چھٹی"
+      },
+      "statusOf": "{name} کی حالت",
+      "note": "نوٹ (اختیاری)",
+      "noteFor": "{name} کے لیے نوٹ",
+      "edited": "ترمیم شدہ",
+      "allPresent": "سب کو حاضر کریں",
+      "save": "حاضری محفوظ کریں",
+      "saved": "{label} کی حاضری محفوظ ہو گئی",
+      "markedBy": "{name} نے {time} پر لگائی",
+      "future": "یہ تاریخ آنے والی ہے، حاضری نہیں لگ سکتی۔",
+      "notSchoolDay": "{reason}: اسکول کا دن نہیں، حاضری نہیں لگ سکتی۔",
+      "sunday": "اتوار",
+      "readOnly": "آپ یہ دن دیکھ سکتے ہیں، بدل نہیں سکتے۔",
+      "noStudents": "اس تاریخ کو اس سیکشن میں کوئی طالب علم نہیں۔",
+      "discardTitle": "تبدیلیاں ختم کریں؟",
+      "discardBody": "اس شیٹ کی تبدیلیاں محفوظ نہیں ہوئیں۔",
+      "keepEditing": "ترمیم جاری رکھیں",
+      "discard": "ختم کریں",
+      "allAbsentTitle": "سب غیر حاضر ہیں",
+      "allAbsentBody": "کیا {label} کو سب طلبہ غیر حاضر کے ساتھ محفوظ کریں؟",
+      "saveAnyway": "پھر بھی محفوظ کریں",
+      "reset": "واپس کریں"
+    },
+    "dialog": {
+      "cancel": "منسوخ کریں",
+      "saving": "محفوظ ہو رہا ہے",
+      "pick": {
+        "title": "حاضری لگائیں",
+        "description": "سیکشن منتخب کریں۔",
+        "section": "سیکشن",
+        "choose": "سیکشن منتخب کریں",
+        "open": "کھولیں",
+        "cancel": "منسوخ کریں"
+      },
+      "correct": {
+        "title": "{name} کی درستی",
+        "status": "حالت",
+        "note": "نوٹ",
+        "reason": "تبدیلی کی وجہ",
+        "reasonRequired": "آج کے علاوہ کسی دن کے لیے وجہ ضروری ہے۔",
+        "save": "درستی محفوظ کریں",
+        "saved": "ریکارڈ درست ہو گیا"
+      }
+    },
+    "student": {
+      "title": "میری حاضری",
+      "children": "بچے",
+      "percent": "پچھلے 30 اسکولی دن",
+      "streak": "اب مسلسل غیر حاضر",
+      "absences": "اس تعلیمی سال کی غیر حاضریاں",
+      "days": "{count} دن",
+      "emptyTitle": "ابھی حاضری نہیں",
+      "emptyDescription": "حاضری لگنا شروع ہونے پر یہاں نظر آئے گی۔"
+    },
+    "errors": {
+      "notFound": "یہ اب موجود نہیں",
+      "invalid": "تفصیل دیکھیں اور دوبارہ کوشش کریں",
+      "forbidden": "آپ کو اس کی اجازت نہیں",
+      "notSchoolDay": "یہ اسکول کا دن نہیں ({detail})",
+      "future": "یہ تاریخ آنے والی ہے",
+      "windowClosed": "کلاس ٹیچر صرف آج کی حاضری بدل سکتا ہے۔ پرانے دن کی درستی مالک سے کروائیں۔",
+      "reasonRequired": "وجہ ضروری ہے"
+    },
+    "markPage": {
+      "back": "حاضری پر واپس",
+      "title": "حاضری لگائیں",
+      "monthTitle": "اس مہینے کی حاضری",
+      "emptyTitle": "کوئی رجسٹر نہیں",
+      "emptyDescription": "اس سیکشن کا اس مہینے کا رجسٹر نہیں۔"
+    }
   }
 }
