@@ -257,7 +257,7 @@ export async function AttendanceTab({ id }: { id: string }) {
         <TrendChart days={a.trend} />
       </div>
       <Link
-        href="/attendance"
+        href={`/attendance?view=register&section=${id}`}
         className="text-primary text-sm font-medium underline-offset-4 hover:underline"
       >
         {t("open")}

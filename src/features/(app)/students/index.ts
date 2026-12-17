@@ -5,3 +5,4 @@ export {
   ProfileLoading,
   StudentsLoading,
 } from "./components/skeleton/students-loading";
+export { AttendanceCalendar } from "./components/profile/attendance-calendar";

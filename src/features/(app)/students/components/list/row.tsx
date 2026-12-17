@@ -6,6 +6,7 @@ import {
   MessageCircle,
   MoreHorizontal,
   Phone,
+  Plane,
   X,
 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -57,6 +58,7 @@ const TODAY_ICON = {
   present: Check,
   late: Clock,
   absent: X,
+  leave: Plane,
   notMarked: Clock,
   none: Clock,
 } as const;

@@ -12,6 +12,13 @@ export type { WithdrawalReason };
 // Settings
 // ---------------------------------------------------------------------------
 
+import {
+  attendedOf,
+  newAttendanceStore,
+  sectionDay,
+} from "./attendance-core.ts";
+import { lastSchoolDays } from "./calendar.ts";
+import { isoDate, pad, rand } from "./random.ts";
 import { SNAPSHOT_AT, TODAY } from "./today.ts";
 export { SNAPSHOT_AT, TODAY };
 /** Monthly fee invoices fall due on this day of the month. */
@@ -101,40 +108,15 @@ export function academicMonth(startYear: number, index: number) {
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** Deterministic number in [0, 1) from integer seeds. */
-export function rand(...seeds: number[]) {
-  let h = 2166136261;
-  for (const s of seeds) {
-    h ^= s;
-    h = Math.imul(h, 16777619);
-  }
-  h ^= h >>> 13;
-  h = Math.imul(h, 0x5bd1e995);
-  h ^= h >>> 15;
-  return (h >>> 0) / 4294967296;
-}
-
-export const pad = (n: number, width = 2) => String(n).padStart(width, "0");
-export const isoDate = (y: number, m: number, d: number) =>
-  `${y}-${pad(m)}-${pad(d)}`;
+export { isoDate, pad, rand };
 const dayNumber = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / 86_400_000;
 const daysBetween = (from: string, to: string) =>
   dayNumber(to) - dayNumber(from);
 const sum = <T>(items: readonly T[], f: (item: T) => number) =>
   items.reduce((n, item) => n + f(item), 0);
 
-/** The `count` school days (Monday to Saturday) ending today, oldest first. */
-export function schoolDays(count: number) {
-  const days: string[] = [];
-  let t = Date.parse(`${TODAY}T00:00:00Z`);
-  while (days.length < count) {
-    if (new Date(t).getUTCDay() !== 0) {
-      days.unshift(new Date(t).toISOString().slice(0, 10));
-    }
-    t -= 86_400_000;
-  }
-  return days;
-}
+/** The `count` school days (no Sundays or holidays) ending today, oldest first. */
+export const schoolDays = (count: number) => lastSchoolDays(count);
 export const TREND_DAYS = 30;
 
 // ---------------------------------------------------------------------------
@@ -165,6 +147,8 @@ export type Student = {
   /** Academic month the student joined in (0 = April). */
   joinedMonth: number;
   gender: "male" | "female";
+  /** Date the student was admitted: a student counts for attendance only from then. */
+  admittedOn: string;
 };
 
 type PaymentMethod = "cash" | "bank" | "wallet";
@@ -318,6 +302,24 @@ function buildClasses(): ClassRoom[] {
   });
 }
 
+/** When a student was admitted: this month, earlier this academic year (April to early November), or before. */
+function admissionDate(index: number, newThisMonth: boolean) {
+  if (newThisMonth)
+    return isoDate(2026, 12, 1 + Math.floor(rand(index, 71) * 11));
+  if (rand(index, 70) < 0.035) {
+    const m = Math.floor(rand(index, 72) * 8);
+    const { year, month } = academicMonth(academicYears[0].startYear, m);
+    // Nothing is admitted inside the 30-day window except this month's students, so the dashboard's figures hold.
+    const last = m === 7 ? 6 : 26;
+    return isoDate(year, month, 1 + Math.floor(rand(index, 73) * last));
+  }
+  return isoDate(
+    2020 + Math.floor(rand(index, 74) * 6),
+    4 + Math.floor(rand(index, 75) * 3),
+    1 + Math.floor(rand(index, 76) * 26),
+  );
+}
+
 function buildStudents(classes: ClassRoom[], currentMonth: number) {
   const students: Student[] = [];
   classes.forEach((c, ci) => {
@@ -336,6 +338,7 @@ function buildStudents(classes: ClassRoom[], currentMonth: number) {
         // Reserved-looking numbers, not real subscribers.
         guardianPhone: `0300-0000${pad(index % 1000, 3)}`,
         joinedMonth: rand(index, 2) < 0.015 ? currentMonth : 0,
+        admittedOn: admissionDate(index, rand(index, 2) < 0.015),
       });
     }
   });
@@ -551,6 +554,7 @@ export function buildSchool() {
     currentMonth,
     staff,
     withdrawals: buildWithdrawals(current.startYear, currentMonth),
+    attendance: newAttendanceStore(),
     /** Bumped whenever a student is admitted, moved or withdrawn, so derived figures are rebuilt. */
     version: 0,
   };
@@ -562,7 +566,7 @@ export type School = ReturnType<typeof buildSchool>;
 // server keeps it across hot reloads, so it is rebuilt when its shape changes.
 const shared = globalThis as unknown as { __hazriSchool?: School };
 export const getSchool = () =>
-  (shared.__hazriSchool = shared.__hazriSchool?.withdrawals
+  (shared.__hazriSchool = shared.__hazriSchool?.attendance
     ? shared.__hazriSchool
     : buildSchool());
 
@@ -664,56 +668,48 @@ export function payments(s: School) {
     });
 }
 
-/** Present count for one school day (index into the trend window) over the given students. */
-function presentOn(s: School, day: number, students: readonly Student[]) {
-  return students.filter(
-    (st) =>
-      rand(st.index, day, 15) < s.classById.get(st.classId)!.attendanceBias,
-  ).length;
-}
-
 /** Today's attendance per class. Unmarked classes have no counts yet. */
 export function classAttendance(s: School) {
-  const today = TREND_DAYS - 1;
   return s.classes.map((c) => {
-    const roll = s.students.filter((st) => st.classId === c.id);
-    if (!c.attendanceMarked) {
-      return {
-        id: c.id,
-        name: c.name,
-        strength: roll.length,
-        marked: false as const,
-        present: 0,
-      };
-    }
-    return {
-      id: c.id,
-      name: c.name,
-      strength: roll.length,
-      marked: true as const,
-      present: presentOn(s, today, roll),
-    };
+    const d = sectionDay(s, c.id, TODAY);
+    return d.marked
+      ? {
+          id: c.id,
+          name: c.name,
+          strength: d.strength,
+          marked: true as const,
+          present: attendedOf(d),
+        }
+      : {
+          id: c.id,
+          name: c.name,
+          strength: s.students.filter((st) => st.classId === c.id).length,
+          marked: false as const,
+          present: 0,
+        };
   });
 }
 
-/** School-wide share present for the last 30 school days, oldest first. Today counts marked classes only. */
+/** School-wide share attended for the last 30 school days, oldest first. Today counts marked classes only. */
 export function attendanceTrend(s: School) {
-  const marked = s.students.filter(
-    (st) => s.classById.get(st.classId)!.attendanceMarked,
-  );
-  return schoolDays(TREND_DAYS).map((date, d) => {
-    const roll = d === TREND_DAYS - 1 ? marked : s.students;
-    return { date, rate: presentOn(s, d, roll) / roll.length };
+  return schoolDays(TREND_DAYS).map((date) => {
+    let attended = 0;
+    let counted = 0;
+    for (const c of s.classes) {
+      const d = sectionDay(s, c.id, date);
+      attended += attendedOf(d);
+      counted += d.strength;
+    }
+    return { date, rate: counted ? attended / counted : 0 };
   });
 }
 
-/** Share present on each of the last 30 school days for one class, oldest first. */
+/** Share attended on each of the last 30 school days for one class, oldest first. */
 export function classTrend(s: School, classId: string) {
-  const roll = s.students.filter((st) => st.classId === classId);
-  return schoolDays(TREND_DAYS).map((date, d) => ({
-    date,
-    rate: roll.length ? presentOn(s, d, roll) / roll.length : 0,
-  }));
+  return schoolDays(TREND_DAYS).map((date) => {
+    const d = sectionDay(s, classId, date);
+    return { date, rate: d.strength ? attendedOf(d) / d.strength : 0 };
+  });
 }
 
 /** Staff counts and who is away, with substitutes for absent teachers. */

@@ -13,6 +13,9 @@ const PERMISSIONS = [
   "students.view_sensitive",
   "attendance.view",
   "attendance.mark",
+  "attendance.view_all",
+  "attendance.edit_past",
+  "attendance.export",
   "fees.view",
   "fees.collect",
   "fees.remind",
@@ -66,8 +69,8 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "fees.view",
   ],
   // A student or parent sees the timetable of their own section, read-only.
-  student: ["timetable.view"],
-  parent: ["timetable.view"],
+  student: ["timetable.view", "attendance.view"],
+  parent: ["timetable.view", "attendance.view"],
 };
 
 // shortcut: the session does not carry a role yet, so everyone is the owner. Read it from the session once the API returns it.
@@ -79,6 +82,9 @@ export const mockSession = {
   teacherId: "t-03",
   /** The section a student or parent belongs to. */
   sectionId: "c-5-A",
+  /** The student and guardian a student or parent session belongs to. */
+  studentId: "s-0001",
+  guardianId: "g-0001",
 } as const;
 
 export function can(permission: Permission, role: Role = currentRole) {

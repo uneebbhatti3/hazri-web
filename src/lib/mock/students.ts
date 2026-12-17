@@ -3,6 +3,14 @@
 // pages. Admitting, moving or withdrawing changes the shared school, so the
 // dashboard and the Classes page follow. The API replaces this file; see
 // docs/mock-contract-students.md.
+import {
+  attended,
+  recordKey,
+  rosterOf,
+  statusOn,
+  type AttendanceStatus,
+} from "./attendance-core.ts";
+import { YEAR_SCHOOL_DAYS } from "./calendar.ts";
 import { peekSections, peekSubjects } from "./classes.ts";
 import type { SectionView } from "./classes-shared.ts";
 import {
@@ -75,16 +83,12 @@ type Former = {
   withdrawal: { date: string; reason: WithdrawalReason; notes: string };
 };
 
-/** 0 absent, 1 present, 2 late, 3 not marked, one per school day, oldest first. */
-type Days = Uint8Array;
-
 type Store = {
   /** The school these records were built for. */
   school: School;
   profiles: Map<string, Profile>;
   guardians: Map<string, Guardian>;
   former: Map<string, Former>;
-  attendance: Map<string, Days>;
   facts?: { version: number; map: Map<string, Facts> };
   nextAdmission: number;
   nextGuardian: number;
@@ -187,11 +191,9 @@ function seed(): Store {
     profiles: new Map(),
     guardians: new Map(),
     former: new Map(),
-    attendance: new Map(),
     nextAdmission: 0,
     nextGuardian: 0,
   };
-  const academicStart = academicYears[0].startYear;
 
   // Families: about 18% of guardians have two or three children at school.
   const order = [...school.students].sort(
@@ -238,27 +240,7 @@ function seed(): Store {
     for (const st of family) {
       st.guardianPhone = phone;
       const grade = gradeOf(st.classId);
-      const newThisMonth = st.joinedMonth === school.currentMonth;
-      let admittedOn: string;
-      if (newThisMonth)
-        admittedOn = isoDate(2026, 12, 1 + Math.floor(rand(st.index, 71) * 11));
-      else if (rand(st.index, 70) < 0.035) {
-        const m = academicMonth(
-          academicStart,
-          Math.floor(rand(st.index, 72) * 8),
-        );
-        admittedOn = isoDate(
-          m.year,
-          m.month,
-          1 + Math.floor(rand(st.index, 73) * 26),
-        );
-      } else {
-        admittedOn = isoDate(
-          2020 + Math.floor(rand(st.index, 74) * 6),
-          4 + Math.floor(rand(st.index, 75) * 3),
-          1 + Math.floor(rand(st.index, 76) * 26),
-        );
-      }
+      const admittedOn = st.admittedOn;
       store.profiles.set(st.id, {
         id: st.id,
         admissionNo: `HZ-${admittedOn.slice(2, 4)}-${pad(st.index + 1, 4)}`,
@@ -283,9 +265,7 @@ function seed(): Store {
     }
   }
   store.nextAdmission = school.students.length;
-  for (const st of school.students)
-    store.attendance.set(st.id, new Uint8Array(TREND_DAYS));
-  buildAttendance(school, store);
+  seedAtRisk(school);
 
   // Students who left this academic year, one per withdrawal record.
   const sectionIds = school.classes.map((c) => c.id);
@@ -330,48 +310,27 @@ function seed(): Store {
   return store;
 }
 
-const lateOf = (index: number, d: number) => rand(index, d, 31) < 0.05;
-
 /**
- * The last 30 school days for every student, from the same random numbers the
- * dashboard counts with, so a class's daily present total never changes. A few
- * students are then made at-risk by swapping absences with classmates, which
- * keeps every class total on every day the same.
+ * A few students are made at-risk by swapping absences with classmates on the
+ * same day, which keeps every class total on every day the same.
  */
-function buildAttendance(school: School, store: Store) {
-  const byClass = new Map<string, Student[]>();
-  for (const st of school.students)
-    byClass.set(st.classId, [...(byClass.get(st.classId) ?? []), st]);
-  for (const [classId, students] of byClass) {
-    const cls = school.classById.get(classId)!;
-    for (let d = 0; d < TREND_DAYS; d++) {
-      for (const st of students) {
-        const present = rand(st.index, d, 15) < cls.attendanceBias;
-        store.attendance.get(st.id)![d] =
-          d === TREND_DAYS - 1 && !cls.attendanceMarked
-            ? 3
-            : present
-              ? lateOf(st.index, d)
-                ? 2
-                : 1
-              : 0;
-      }
-    }
-  }
-  const swapAbsent = (student: Student, d: number) => {
-    const mine = store.attendance.get(student.id)!;
-    if (mine[d] === 0 || mine[d] === 3) return;
-    const partner = (byClass.get(student.classId) ?? []).find(
+function seedAtRisk(school: School) {
+  const overrides = school.attendance.overrides;
+  const days = schoolDays(TREND_DAYS);
+  const AT_RISK = new Set<string>();
+  const swapAbsent = (student: Student, date: string) => {
+    const mine = statusOn(school, student, date);
+    if (mine === null || !attended(mine)) return;
+    const partner = rosterOf(school, student.classId).find(
       (p) =>
         p.id !== student.id &&
-        store.attendance.get(p.id)![d] === 0 &&
-        !AT_RISK.has(p.id),
+        !AT_RISK.has(p.id) &&
+        statusOn(school, p, date) === "absent",
     );
     if (!partner) return;
-    store.attendance.get(partner.id)![d] = 1;
-    mine[d] = 0;
+    overrides.set(recordKey(partner.id, date), "present");
+    overrides.set(recordKey(student.id, date), "absent");
   };
-  const AT_RISK = new Set<string>();
   const pool = school.students
     .filter((st) =>
       [
@@ -390,14 +349,14 @@ function buildAttendance(school: School, store: Store) {
   pool.forEach((st) => AT_RISK.add(st.id));
   pool.forEach((st, i) => {
     const cls = school.classById.get(st.classId)!;
-    const last = cls.attendanceMarked ? TREND_DAYS - 1 : TREND_DAYS - 2;
+    const last = days.length - (cls.attendanceMarked ? 1 : 2);
     if (i < 14) {
       // Absent for the last 3 to 8 school days.
       const run = ABSENCE_STREAK + (i % 6);
-      for (let d = last - run + 1; d <= last; d++) swapAbsent(st, d);
+      for (let k = last - run + 1; k <= last; k++) swapAbsent(st, days[k]!);
     } else {
       // Absent on 9 of the 30 days: below the low-attendance line.
-      for (let d = 1; d < TREND_DAYS - 1; d += 3) swapAbsent(st, d);
+      for (let k = 1; k < days.length - 1; k += 3) swapAbsent(st, days[k]!);
     }
   });
 }
@@ -413,39 +372,30 @@ const store = () => {
 // Derived facts
 // ---------------------------------------------------------------------------
 
-const DAY_STATUS: DayStatus[] = ["absent", "present", "late", "notMarked"];
+const toDay = (v: AttendanceStatus | null): DayStatus => v ?? "notMarked";
 
 function factsOf(st: Store, school: School) {
   if (st.facts?.version === school.version) return st.facts.map;
   const owing = new Map(dues(school).map((d) => [d.id, d]));
+  const dates = schoolDays(TREND_DAYS);
   const map = new Map<string, Facts>();
   for (const s of school.students) {
-    const days = st.attendance.get(s.id);
     const due = owing.get(s.id);
-    if (!days) {
-      map.set(s.id, {
-        attendance: null,
-        today: "none",
-        streak: 0,
-        duesPaisa: due?.paisa ?? 0,
-        overdueDays: due?.overdueDays ?? 0,
-      });
-      continue;
-    }
     let marked = 0;
     let present = 0;
-    for (const v of days) {
-      if (v === 3) continue;
+    const history = dates.map((date) => statusOn(school, s, date));
+    for (const v of history) {
+      if (v === null) continue;
       marked++;
-      if (v !== 0) present++;
+      if (attended(v)) present++;
     }
     let streak = 0;
-    let d = TREND_DAYS - 1;
-    if (days[d] === 3) d--;
-    for (; d >= 0 && days[d] === 0; d--) streak++;
+    let k = history.length - 1;
+    if (history[k] === null) k--;
+    for (; k >= 0 && history[k] === "absent"; k--) streak++;
     map.set(s.id, {
       attendance: marked ? present / marked : null,
-      today: DAY_STATUS[days[TREND_DAYS - 1]!]!,
+      today: marked ? toDay(history[history.length - 1] ?? null) : "none",
       streak,
       duesPaisa: due?.paisa ?? 0,
       overdueDays: due?.overdueDays ?? 0,
@@ -864,21 +814,23 @@ export const getStudentAttendance = (id: string) =>
   load((scenario) => {
     const st = store();
     const school = getSchool();
-    const days = st.attendance.get(id);
     const student = school.students.find((s) => s.id === id);
-    if (!days || !student || scenario === "empty") return null;
-    const dates = schoolDays(TREND_DAYS);
+    if (!student || scenario === "empty") return null;
     const month = TODAY.slice(0, 7);
     const facts = factsOf(st, school).get(id)!;
-    const absent = [...days].filter((v) => v === 0).length;
+    const year = YEAR_SCHOOL_DAYS.map((date) =>
+      statusOn(school, student, date),
+    );
     return {
-      month: dates
-        .map((date, i) => ({ date, status: DAY_STATUS[days[i]!]! }))
-        .filter((d) => d.date.startsWith(month)),
+      month: YEAR_SCHOOL_DAYS.filter((d) => d.startsWith(month)).map(
+        (date) => ({
+          date,
+          status: toDay(statusOn(school, student, date)),
+        }),
+      ),
       percent: facts.attendance,
       streak: facts.streak,
-      // The mock keeps 30 days; the rest of the year is an estimate from the same student.
-      absencesYear: absent + Math.floor(rand(student.index, 130) * 12),
+      absencesYear: year.filter((v) => v === "absent" || v === "leave").length,
     };
   });
 
@@ -1103,6 +1055,7 @@ export async function admitStudent(input: AdmitInput): Promise<MutationResult> {
     guardianPhone: guardian.phone,
     joinedMonth: school.currentMonth,
     gender: input.gender,
+    admittedOn: input.admittedOn,
   });
   st.profiles.set(id, {
     id,
@@ -1116,7 +1069,6 @@ export async function admitStudent(input: AdmitInput): Promise<MutationResult> {
     bForm: input.bForm,
     guardianIds: ids,
   });
-  st.attendance.set(id, new Uint8Array(TREND_DAYS).fill(3));
   school.version++;
   return { ok: true, id };
 }

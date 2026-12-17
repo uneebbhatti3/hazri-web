@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Clock, Minus, X } from "lucide-react";
+import { Check, Clock, Minus, Plane, X } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { createContext, useContext } from "react";
 import type { DayButton } from "react-day-picker";
@@ -12,6 +12,7 @@ const MARK = {
   present: Check,
   late: Clock,
   absent: X,
+  leave: Plane,
   notMarked: Minus,
   none: Minus,
 } as const;
@@ -81,15 +82,17 @@ export function AttendanceCalendar({
         />
       </Statuses.Provider>
       <ul className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-xs">
-        {(["present", "late", "absent", "notMarked"] as const).map((s) => {
-          const Icon = MARK[s];
-          return (
-            <li key={s} className="flex items-center gap-1">
-              <Icon aria-hidden="true" className="size-3" />
-              {t(s)}
-            </li>
-          );
-        })}
+        {(["present", "late", "absent", "leave", "notMarked"] as const).map(
+          (s) => {
+            const Icon = MARK[s];
+            return (
+              <li key={s} className="flex items-center gap-1">
+                <Icon aria-hidden="true" className="size-3" />
+                {t(s)}
+              </li>
+            );
+          },
+        )}
       </ul>
     </div>
   );

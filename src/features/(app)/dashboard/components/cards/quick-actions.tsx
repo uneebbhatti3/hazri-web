@@ -26,7 +26,7 @@ const ACTIONS: readonly {
   {
     key: "markAttendance",
     icon: CalendarCheck,
-    href: "/attendance",
+    href: "/attendance?mark=",
     permission: "attendance.mark",
   },
   {

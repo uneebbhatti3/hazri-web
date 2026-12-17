@@ -2529,7 +2529,8 @@
         "late": "آج تاخیر سے",
         "absent": "آج غیر حاضر",
         "notMarked": "نہیں لگی",
-        "none": "کوئی ریکارڈ نہیں"
+        "none": "کوئی ریکارڈ نہیں",
+        "leave": "آج چھٹی پر"
       },
       "money": "Rs {amount}",
       "overdue": "{days} دن سے واجب الادا",
@@ -2743,7 +2744,8 @@
           "late": "تاخیر سے",
           "absent": "غیر حاضر",
           "notMarked": "نہیں لگی",
-          "none": "کوئی ریکارڈ نہیں"
+          "none": "کوئی ریکارڈ نہیں",
+          "leave": "چھٹی"
         }
       },
       "fees": {
@@ -2781,6 +2783,240 @@
         "subject": "مضمون",
         "marks": "نمبر"
       }
+    }
+  },
+  "Attendance": {
+    "title": "حاضری",
+    "description": "دیکھیں کہ ہر کلاس کی حاضری لگی ہے، کون پیچھے رہ رہا ہے اور رجسٹر درست رکھیں۔",
+    "view": "منظر",
+    "views": {
+      "overview": "جائزہ",
+      "register": "ماہانہ رجسٹر"
+    },
+    "mark": "حاضری لگائیں",
+    "markNow": "ابھی لگائیں",
+    "exportCsv": "CSV برآمد کریں",
+    "print": "پرنٹ",
+    "date": {
+      "previous": "پچھلا اسکولی دن",
+      "next": "اگلا اسکولی دن",
+      "disabled": "اتوار، چھٹیاں اور آنے والے دن منتخب نہیں ہو سکتے۔ تعطیلات: {vacations}۔",
+      "sunday": "اتوار"
+    },
+    "summary": {
+      "label": "دن کی حاضری",
+      "rate": "حاضری کی شرح",
+      "rateDetail": "{marked} میں سے {attended} طلبہ حاضر",
+      "absent": "غیر حاضر",
+      "absentDetail": "ان میں سے {leave} چھٹی پر",
+      "late": "تاخیر سے",
+      "lateDetail": "حاضر شمار ہوتے ہیں",
+      "sections": "حاضری شدہ سیکشن",
+      "ofTotal": "{total} میں سے {n}",
+      "allMarked": "ہر سیکشن کی حاضری لگ چکی ہے",
+      "notMarkedDetail": "{count} سیکشن کی حاضری نہیں لگی",
+      "noSchoolTitle": "اس تاریخ کو اسکول نہیں",
+      "sunday": "اتوار اسکول کا دن نہیں۔",
+      "holiday": "{name}: اسکول بند ہے۔"
+    },
+    "notMarked": {
+      "title": "ابھی حاضری نہیں لگی",
+      "description": "حاضری کے منتظر سیکشن",
+      "emptyTitle": "ہر سیکشن کی حاضری لگ چکی ہے",
+      "emptyDescription": "اس تاریخ کے لیے کچھ یاد دلانے کی ضرورت نہیں۔",
+      "noTeacher": "کلاس ٹیچر نہیں",
+      "overdue": "{time} منٹ تاخیر",
+      "notYet": "ابھی نہیں لگی",
+      "call": "{name} کو کال کریں",
+      "whatsapp": "{name} کو واٹس ایپ",
+      "markNow": "ابھی لگائیں"
+    },
+    "atRisk": {
+      "title": "خطرے میں طلبہ",
+      "description": "{count} طلبہ مسلسل 3 اسکولی دن غیر حاضر یا کم حد سے نیچے",
+      "viewAll": "سب دیکھیں",
+      "emptyTitle": "کسی طالب علم پر توجہ کی ضرورت نہیں",
+      "emptyDescription": "اس مدت میں کوئی طویل غیر حاضری یا کم حاضری نہیں۔",
+      "absentDays": "{count} دن غیر حاضر",
+      "streak": "{count} مسلسل",
+      "call": "{name} کو کال کریں",
+      "whatsapp": "{name} کو واٹس ایپ",
+      "message": "غیر حاضری کا پیغام"
+    },
+    "message": {
+      "title": "غیر حاضری کا پیغام",
+      "description": "{guardian} کے لیے۔ پیغام میں ترمیم کریں، پھر کاپی کریں یا واٹس ایپ میں کھولیں۔",
+      "template": {
+        "en": "Dear parent, {name} has been absent for {days, plural, one {# school day} other {# school days}}. Please let us know the reason and when to expect them back. Thank you.",
+        "ur": "محترم والدین، {name} {days} اسکولی دن سے غیر حاضر ہے۔ براہِ کرم وجہ اور واپسی کے بارے میں آگاہ کریں۔ شکریہ۔"
+      },
+      "english": "انگریزی",
+      "urdu": "اردو",
+      "language": "زبان",
+      "message": "پیغام",
+      "copy": "پیغام کاپی کریں",
+      "copied": "پیغام کاپی ہو گیا",
+      "whatsapp": "واٹس ایپ کھولیں",
+      "note": "یہاں سے کچھ نہیں بھیجا جاتا۔ پیغام کاپی کریں یا واٹس ایپ میں کھول کر خود بھیجیں۔"
+    },
+    "sections": {
+      "title": "سیکشن کے لحاظ سے حاضری",
+      "mine": "آج میرے سیکشن",
+      "filter": "دکھائیں",
+      "sort": "ترتیب",
+      "filters": {
+        "all": "تمام سیکشن",
+        "not-marked": "حاضری نہیں لگی",
+        "low": "کم حاضری"
+      },
+      "sorts": {
+        "section": "سیکشن",
+        "rate": "شرح",
+        "absent": "غیر حاضر"
+      },
+      "columns": {
+        "section": "سیکشن",
+        "teacher": "کلاس ٹیچر",
+        "marked": "طلبہ",
+        "present": "حاضر",
+        "absent": "غیر حاضر",
+        "late": "تاخیر",
+        "leave": "چھٹی",
+        "rate": "شرح",
+        "trend": "10 دن",
+        "markedBy": "لگانے والا"
+      },
+      "status": {
+        "ok": "ٹھیک",
+        "low": "کم",
+        "notMarked": "نہیں لگی"
+      },
+      "spark": "پچھلے 10 دن کی حاضری، تازہ {rate}",
+      "by": "{name}، {time}",
+      "open": "{label} کھولیں",
+      "markNow": "لگائیں",
+      "edit": "ترمیم",
+      "view": "دیکھیں",
+      "emptyTitle": "کوئی سیکشن نہیں",
+      "emptyDescription": "اس فلٹر سے کچھ نہیں ملتا۔",
+      "noSchoolTitle": "اس تاریخ کو اسکول نہیں",
+      "sunday": "اتوار اسکول کا دن نہیں۔",
+      "holiday": "{name}: اسکول بند ہے۔"
+    },
+    "trend": {
+      "title": "حاضری کا رجحان",
+      "rate": "حاضری",
+      "summary": "اوسط {average}۔ سب سے کم دن {low}۔",
+      "lowLine": "کم {n}%",
+      "label": "ہر اسکولی دن کی پورے اسکول کی حاضری",
+      "ranges": {
+        "30d": "30 دن",
+        "term": "یہ ٹرم",
+        "year": "تعلیمی سال"
+      },
+      "emptyTitle": "کوئی ریکارڈ نہیں",
+      "emptyDescription": "اس مدت میں کوئی ریکارڈ نہیں۔"
+    },
+    "weekday": {
+      "title": "ہفتے کے دنوں کا رجحان",
+      "average": "اوسط حاضری",
+      "summary": "سب سے کم دن {day} ہے، {rate}۔",
+      "item": "{day}: {rate}",
+      "label": "ہر دن کی اوسط حاضری",
+      "emptyTitle": "کوئی ریکارڈ نہیں",
+      "emptyDescription": "اس مدت میں کوئی ریکارڈ نہیں۔"
+    },
+    "register": {
+      "title": "ماہانہ رجسٹر",
+      "section": "سیکشن",
+      "month": "مہینہ",
+      "roll": "رول",
+      "student": "طالب علم",
+      "teacher": "کلاس ٹیچر",
+      "room": "کمرہ",
+      "average": "ماہ کی اوسط",
+      "presentDays": "حاضر",
+      "absentDays": "غیر حاضر",
+      "percent": "%",
+      "dayTotal": "حاضر",
+      "legend": "P حاضر، A غیر حاضر، Lt تاخیر، L چھٹی۔ شیڈ والے دن اسکول کے دن نہیں۔",
+      "sunday": "اتوار",
+      "gridLabel": "{label} کا رجسٹر، {month}",
+      "printTitle": "حاضری رجسٹر، {label}، {month}",
+      "classTeacher": "کلاس ٹیچر: {name}",
+      "principal": "پرنسپل",
+      "emptyTitle": "کوئی رجسٹر نہیں",
+      "emptyDescription": "رجسٹر دیکھنے کے لیے طلبہ والا سیکشن منتخب کریں۔"
+    },
+    "sheet": {
+      "title": "حاضری لگائیں",
+      "titleFor": "{label} کی حاضری",
+      "status": {
+        "present": "حاضر",
+        "absent": "غیر حاضر",
+        "late": "تاخیر",
+        "leave": "چھٹی"
+      },
+      "statusOf": "{name} کی حالت",
+      "note": "نوٹ (اختیاری)",
+      "noteFor": "{name} کے لیے نوٹ",
+      "edited": "ترمیم شدہ",
+      "allPresent": "سب کو حاضر کریں",
+      "save": "حاضری محفوظ کریں",
+      "saved": "{label} کی حاضری محفوظ ہو گئی",
+      "markedBy": "{name} نے {time} پر لگائی",
+      "future": "یہ تاریخ آنے والی ہے، حاضری نہیں لگ سکتی۔",
+      "notSchoolDay": "{reason}: اسکول کا دن نہیں، حاضری نہیں لگ سکتی۔",
+      "sunday": "اتوار",
+      "readOnly": "آپ یہ دن دیکھ سکتے ہیں، بدل نہیں سکتے۔",
+      "noStudents": "اس تاریخ کو اس سیکشن میں کوئی طالب علم نہیں۔",
+      "discardTitle": "تبدیلیاں ختم کریں؟",
+      "discardBody": "اس شیٹ کی تبدیلیاں محفوظ نہیں ہوئیں۔",
+      "keepEditing": "ترمیم جاری رکھیں",
+      "discard": "ختم کریں",
+      "allAbsentTitle": "سب غیر حاضر ہیں",
+      "allAbsentBody": "کیا {label} کو سب طلبہ غیر حاضر کے ساتھ محفوظ کریں؟",
+      "saveAnyway": "پھر بھی محفوظ کریں"
+    },
+    "dialog": {
+      "cancel": "منسوخ کریں",
+      "saving": "محفوظ ہو رہا ہے",
+      "pick": {
+        "title": "حاضری لگائیں",
+        "description": "سیکشن منتخب کریں۔",
+        "section": "سیکشن",
+        "choose": "سیکشن منتخب کریں",
+        "open": "کھولیں",
+        "cancel": "منسوخ کریں"
+      },
+      "correct": {
+        "title": "{name} کی درستی",
+        "status": "حالت",
+        "note": "نوٹ",
+        "reason": "تبدیلی کی وجہ",
+        "reasonRequired": "آج کے علاوہ کسی دن کے لیے وجہ ضروری ہے۔",
+        "save": "درستی محفوظ کریں",
+        "saved": "ریکارڈ درست ہو گیا"
+      }
+    },
+    "student": {
+      "title": "میری حاضری",
+      "children": "بچے",
+      "percent": "پچھلے 30 اسکولی دن",
+      "streak": "اب مسلسل غیر حاضر",
+      "absences": "اس تعلیمی سال کی غیر حاضریاں",
+      "days": "{count} دن",
+      "emptyTitle": "ابھی حاضری نہیں",
+      "emptyDescription": "حاضری لگنا شروع ہونے پر یہاں نظر آئے گی۔"
+    },
+    "errors": {
+      "notFound": "یہ اب موجود نہیں",
+      "invalid": "تفصیل دیکھیں اور دوبارہ کوشش کریں",
+      "forbidden": "آپ کو اس کی اجازت نہیں",
+      "notSchoolDay": "یہ اسکول کا دن نہیں ({detail})",
+      "future": "یہ تاریخ آنے والی ہے",
+      "windowClosed": "کلاس ٹیچر صرف آج کی حاضری بدل سکتا ہے۔ پرانے دن کی درستی مالک سے کروائیں۔",
+      "reasonRequired": "وجہ ضروری ہے"
     }
   }
 }

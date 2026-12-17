@@ -2,7 +2,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { statusOn } from "./attendance-core.ts";
 import { peekSections } from "./classes.ts";
+import { TODAY } from "./today.ts";
 import {
   aging,
   attendanceTrend,
@@ -86,8 +88,8 @@ test("attendance: class totals and the 30-day average are unchanged", () => {
   for (const [id, c] of today) {
     const students = school.students.filter((s) => s.classId === id);
     const present = students.filter((s) => {
-      const v = store.attendance.get(s.id)![29]!;
-      return v === 1 || v === 2;
+      const v = statusOn(school, s, TODAY);
+      return v === "present" || v === "late";
     }).length;
     assert.equal(c.marked ? present : 0, c.present, id);
   }

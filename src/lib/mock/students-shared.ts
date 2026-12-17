@@ -88,7 +88,8 @@ export type Scope = {
   teacherId: string;
 };
 
-export type DayStatus = "present" | "absent" | "late" | "notMarked" | "none";
+export type DayStatus =
+  "present" | "absent" | "late" | "leave" | "notMarked" | "none";
 
 export type StudentRow = {
   id: string;

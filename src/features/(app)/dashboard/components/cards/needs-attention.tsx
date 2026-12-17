@@ -38,7 +38,7 @@ const ITEMS: readonly Item[] = [
   {
     key: "attendanceNotMarked",
     icon: CalendarX,
-    href: "/attendance",
+    href: "/attendance?status=not-marked",
     permission: "attendance.mark",
   },
   {
