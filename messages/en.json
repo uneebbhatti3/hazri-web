@@ -2939,14 +2939,30 @@
       "absentDays": "Absent",
       "percent": "%",
       "dayTotal": "Attended",
-      "legend": "P present, A absent, Lt late, L leave. Shaded days are not school days.",
+      "legend": {
+        "present": "Present",
+        "absent": "Absent",
+        "late": "Late",
+        "leave": "Leave",
+        "closed": "Shaded: not a school day"
+      },
       "sunday": "Sunday",
       "gridLabel": "Register for {label}, {month}",
       "printTitle": "Attendance register, {label}, {month}",
       "classTeacher": "Class teacher: {name}",
       "principal": "Principal",
       "emptyTitle": "No register",
-      "emptyDescription": "Choose a section with students to see its register."
+      "emptyDescription": "Choose a section with students to see its register.",
+      "legendLabel": "Legend",
+      "layoutLabel": "Register layout",
+      "layout": {
+        "grid": "Grid",
+        "calendar": "Calendar"
+      },
+      "calendar": {
+        "attended": "{attended}/{counted}",
+        "open": "Open attendance for {date}"
+      }
     },
     "sheet": {
       "title": "Mark attendance",
@@ -2976,7 +2992,8 @@
       "discard": "Discard",
       "allAbsentTitle": "Everyone is marked absent",
       "allAbsentBody": "Save {label} with every student absent?",
-      "saveAnyway": "Save anyway"
+      "saveAnyway": "Save anyway",
+      "reset": "Reset"
     },
     "dialog": {
       "cancel": "Cancel",
@@ -3017,6 +3034,13 @@
       "future": "This date is in the future",
       "windowClosed": "Only today can be changed by a class teacher. Ask the owner to correct an older day.",
       "reasonRequired": "A reason is required"
+    },
+    "markPage": {
+      "back": "Back to attendance",
+      "title": "Mark attendance",
+      "monthTitle": "Attendance this month",
+      "emptyTitle": "No register",
+      "emptyDescription": "This section has no register for the month."
     }
   }
 }

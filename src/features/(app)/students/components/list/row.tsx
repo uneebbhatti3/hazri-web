@@ -182,7 +182,10 @@ export const StudentRowItem = memo(function StudentRowItem({
                 {r.attendance < LOW_ATTENDANCE_PERCENT ? ` · ${t("low")}` : ""}
               </span>
               <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
-                <TodayIcon aria-hidden="true" className="size-3" />
+                <TodayIcon
+                  aria-hidden="true"
+                  className={cn("size-3", r.today === "leave" && "text-gold")}
+                />
                 {t(`today.${r.today}`)}
                 {r.streak >= 3 ? ` · ${t("streak", { count: r.streak })}` : ""}
               </span>

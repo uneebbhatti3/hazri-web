@@ -3,6 +3,10 @@
 import { CircleCheck } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
+
+import { useRouter } from "@/i18n/navigation";
+
+import { markHref } from "../lib/params";
 import {
   createContext,
   useCallback,
@@ -39,12 +43,10 @@ export type Permissions = { mark: boolean; export: boolean };
 
 // Each dialog is its own chunk. Hovering or focusing a trigger loads it ahead of the click.
 const loaders = {
-  mark: () => import("./sheet/marking-sheet"),
   pick: () => import("./sheet/section-picker"),
   correct: () => import("./sheet/correct-dialog"),
   message: () => import("./cards/absence-message"),
 };
-const MarkingSheet = dynamic(() => loaders.mark().then((m) => m.MarkingSheet));
 const SectionPicker = dynamic(() =>
   loaders.pick().then((m) => m.SectionPicker),
 );
@@ -75,7 +77,7 @@ export function useAttendanceActions() {
   return ctx;
 }
 
-/** Holds the one open sheet or dialog and the saved message. ?mark=<section> opens the marking sheet. */
+/** Holds the one open sheet or dialog and the saved message. ?mark=<section> opens the section picker. */
 export function AttendanceActionsProvider({
   permissions,
   today,
@@ -87,23 +89,30 @@ export function AttendanceActionsProvider({
   children: React.ReactNode;
 }) {
   const params = useSearchParams();
+  const router = useRouter();
   const [action, setAction] = useState<DialogAction | null>(() => {
-    const mark = params.get("mark");
-    if (mark === null) return null;
-    return mark
-      ? { type: "mark", sectionId: mark, date: today }
-      : { type: "pick", date: today };
+    // An empty ?mark= asks for the section picker.
+    return params.get("mark") === "" ? { type: "pick", date: today } : null;
   });
   const [message, setMessage] = useState<string | null>(null);
   const returnTo = useRef<HTMLElement | null>(null);
 
-  const open = useCallback((a: DialogAction, el?: HTMLElement | null) => {
-    returnTo.current = el ?? (document.activeElement as HTMLElement | null);
-    setAction(a);
-  }, []);
+  const open = useCallback(
+    (a: DialogAction, el?: HTMLElement | null) => {
+      // Marking is its own page.
+      if (a.type === "mark")
+        return router.push(markHref(a.sectionId, a.date, today));
+      returnTo.current = el ?? (document.activeElement as HTMLElement | null);
+      setAction(a);
+    },
+    [router, today],
+  );
   const preload = useCallback(
-    (type: DialogAction["type"]) => void loaders[type](),
-    [],
+    (type: DialogAction["type"]) => {
+      if (type === "mark") router.prefetch("/attendance");
+      else void loaders[type]();
+    },
+    [router],
   );
   const announce = useCallback((m: string) => setMessage(m), []);
   const exportData = useRef<{ name: string; rows: string[][] } | null>(null);
@@ -153,9 +162,6 @@ export function AttendanceActionsProvider({
   return (
     <ActionsContext.Provider value={value}>
       {children}
-      {action?.type === "mark" ? (
-        <MarkingSheet action={action} onClose={close} finalFocus={focusBack} />
-      ) : null}
       {action?.type === "pick" ? (
         <SectionPicker action={action} onClose={close} finalFocus={focusBack} />
       ) : null}

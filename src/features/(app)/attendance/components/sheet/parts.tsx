@@ -44,17 +44,19 @@ export function SubmitButtons({
   label,
   disabled,
   onCancel,
+  cancelLabel,
 }: {
   pending: boolean;
   label: string;
   disabled?: boolean;
   onCancel: () => void;
+  cancelLabel?: string;
 }) {
   const t = useTranslations("Attendance.dialog");
   return (
     <div className="flex justify-end gap-2">
       <Button type="button" variant="outline" onClick={onCancel}>
-        {t("cancel")}
+        {cancelLabel ?? t("cancel")}
       </Button>
       <Button type="submit" disabled={pending || disabled}>
         {pending ? (

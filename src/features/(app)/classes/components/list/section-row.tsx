@@ -174,9 +174,7 @@ export function SectionRow({
                 {t("menu.assign")}
               </DropdownMenuItem>
             ) : null}
-            <DropdownMenuItem
-              render={<Link href={`/attendance?mark=${s.id}`} />}
-            >
+            <DropdownMenuItem render={<Link href={`/attendance/${s.id}`} />}>
               {t("menu.markAttendance")}
             </DropdownMenuItem>
             {permissions.manageSections ? (

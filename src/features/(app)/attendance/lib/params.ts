@@ -89,6 +89,10 @@ export function attendanceHref(
   return text ? `/attendance?${text}` : "/attendance";
 }
 
+/** The mark page for a section; today is the default date. */
+export const markHref = (sectionId: string, date: string, today: string) =>
+  `/attendance/${sectionId}${date === today ? "" : `?date=${date}`}`;
+
 export const stepSchoolDay = (date: string, step: 1 | -1) =>
   nearestSchoolDay(date, step);
 export { isSchoolDay };

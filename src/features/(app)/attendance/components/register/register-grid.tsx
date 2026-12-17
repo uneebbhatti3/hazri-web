@@ -1,13 +1,24 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { memo, useCallback, useEffect } from "react";
+import { memo, useCallback, useEffect, useState } from "react";
 
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import type { AttendanceStatus, Register } from "@/lib/mock/attendance-shared";
 import { cn } from "@/lib/utils";
 
 import { useAttendanceActions } from "../actions-provider";
 
+import { HATCH } from "./hatch";
+import { RegisterCalendar } from "./register-calendar";
+
+const TONE: Record<AttendanceStatus, string> = {
+  present: "text-success",
+  absent: "text-danger",
+  late: "text-orange",
+  leave: "text-gold",
+};
 const CODE: Record<AttendanceStatus, string> = {
   present: "P",
   absent: "A",
@@ -49,8 +60,8 @@ const Cell = memo(function Cell({
       className={cn(
         "focus-visible:ring-ring w-full rounded-sm px-0.5 py-1 text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
         status === "absent" && "text-danger",
-        status === "leave" && "text-info",
-        status === "late" && "text-warning",
+        status === "leave" && "text-gold",
+        status === "late" && "text-orange",
         actionable && "hover:bg-muted",
       )}
     >
@@ -65,6 +76,7 @@ export function RegisterGrid({ register }: { register: Register }) {
   const ts = useTranslations("Attendance.sheet.status");
   const format = useFormatter();
   const { open, permissions, setExport, today } = useAttendanceActions();
+  const [layout, setLayout] = useState<"grid" | "calendar">("grid");
   const actionable = register.editable && permissions.mark;
 
   const onOpen = useCallback(
@@ -141,7 +153,34 @@ export function RegisterGrid({ register }: { register: Register }) {
           </dd>
         </div>
       </dl>
-      <div className="max-h-[70vh] overflow-auto rounded-lg border print:max-h-none print:overflow-visible">
+      <div
+        role="group"
+        aria-label={t("layoutLabel")}
+        className="flex gap-1 print:hidden"
+      >
+        {(["grid", "calendar"] as const).map((l) => (
+          <Button
+            key={l}
+            size="sm"
+            variant={layout === l ? "default" : "outline"}
+            aria-pressed={layout === l}
+            onClick={() => setLayout(l)}
+          >
+            {t(`layout.${l}`)}
+          </Button>
+        ))}
+      </div>
+      {layout === "calendar" ? (
+        <div className="print:hidden">
+          <RegisterCalendar register={register} />
+        </div>
+      ) : null}
+      <div
+        className={cn(
+          "max-h-[70vh] overflow-auto rounded-lg border print:max-h-none print:overflow-visible",
+          layout === "calendar" && "hidden print:block",
+        )}
+      >
         <table
           className="w-full border-collapse text-sm"
           aria-label={t("gridLabel", {
@@ -170,7 +209,7 @@ export function RegisterGrid({ register }: { register: Register }) {
                   }
                   className={cn(
                     "bg-background sticky top-0 z-10 min-w-7 border-b p-1 text-center text-xs",
-                    d.reason && "bg-muted text-muted-foreground",
+                    d.reason && cn(HATCH, "text-muted-foreground"),
                   )}
                 >
                   {format.number(d.day)}
@@ -204,7 +243,7 @@ export function RegisterGrid({ register }: { register: Register }) {
                     key={d.date}
                     className={cn(
                       "border-b p-0 text-center",
-                      d.reason && "bg-muted",
+                      d.reason && HATCH,
                     )}
                   >
                     <Cell
@@ -260,7 +299,26 @@ export function RegisterGrid({ register }: { register: Register }) {
           </tfoot>
         </table>
       </div>
-      <p className="text-muted-foreground text-xs">{t("legend")}</p>
+      <ul
+        aria-label={t("legendLabel")}
+        className="flex flex-wrap gap-2 print:hidden"
+      >
+        {(["present", "absent", "late", "leave"] as const).map((k) => (
+          <li key={k}>
+            <Badge variant="outline" className={TONE[k]}>
+              {CODE[k]} · {t(`legend.${k}`)}
+            </Badge>
+          </li>
+        ))}
+        <li>
+          <Badge
+            variant="outline"
+            className={cn("text-muted-foreground", HATCH)}
+          >
+            {t("legend.closed")}
+          </Badge>
+        </li>
+      </ul>
     </div>
   );
 }

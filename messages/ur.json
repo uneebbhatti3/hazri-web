@@ -2939,14 +2939,30 @@
       "absentDays": "غیر حاضر",
       "percent": "%",
       "dayTotal": "حاضر",
-      "legend": "P حاضر، A غیر حاضر، Lt تاخیر، L چھٹی۔ شیڈ والے دن اسکول کے دن نہیں۔",
+      "legend": {
+        "present": "حاضر",
+        "absent": "غیر حاضر",
+        "late": "تاخیر",
+        "leave": "چھٹی",
+        "closed": "شیڈ: اسکول کا دن نہیں"
+      },
       "sunday": "اتوار",
       "gridLabel": "{label} کا رجسٹر، {month}",
       "printTitle": "حاضری رجسٹر، {label}، {month}",
       "classTeacher": "کلاس ٹیچر: {name}",
       "principal": "پرنسپل",
       "emptyTitle": "کوئی رجسٹر نہیں",
-      "emptyDescription": "رجسٹر دیکھنے کے لیے طلبہ والا سیکشن منتخب کریں۔"
+      "emptyDescription": "رجسٹر دیکھنے کے لیے طلبہ والا سیکشن منتخب کریں۔",
+      "legendLabel": "نشانات",
+      "layoutLabel": "رجسٹر کی شکل",
+      "layout": {
+        "grid": "جدول",
+        "calendar": "کیلنڈر"
+      },
+      "calendar": {
+        "attended": "{attended}/{counted}",
+        "open": "{date} کی حاضری کھولیں"
+      }
     },
     "sheet": {
       "title": "حاضری لگائیں",
@@ -2976,7 +2992,8 @@
       "discard": "ختم کریں",
       "allAbsentTitle": "سب غیر حاضر ہیں",
       "allAbsentBody": "کیا {label} کو سب طلبہ غیر حاضر کے ساتھ محفوظ کریں؟",
-      "saveAnyway": "پھر بھی محفوظ کریں"
+      "saveAnyway": "پھر بھی محفوظ کریں",
+      "reset": "واپس کریں"
     },
     "dialog": {
       "cancel": "منسوخ کریں",
@@ -3017,6 +3034,13 @@
       "future": "یہ تاریخ آنے والی ہے",
       "windowClosed": "کلاس ٹیچر صرف آج کی حاضری بدل سکتا ہے۔ پرانے دن کی درستی مالک سے کروائیں۔",
       "reasonRequired": "وجہ ضروری ہے"
+    },
+    "markPage": {
+      "back": "حاضری پر واپس",
+      "title": "حاضری لگائیں",
+      "monthTitle": "اس مہینے کی حاضری",
+      "emptyTitle": "کوئی رجسٹر نہیں",
+      "emptyDescription": "اس سیکشن کا اس مہینے کا رجسٹر نہیں۔"
     }
   }
 }

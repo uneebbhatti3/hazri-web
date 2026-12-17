@@ -6,6 +6,7 @@ import { createContext, useContext } from "react";
 import type { DayButton } from "react-day-picker";
 
 import { Calendar, CalendarDayButton } from "@/components/ui/calendar";
+import { cn } from "@/lib/utils";
 import type { DayStatus } from "@/lib/mock/students-shared";
 
 const MARK = {
@@ -44,7 +45,12 @@ function StatusDay(props: React.ComponentProps<typeof DayButton>) {
       aria-label={status ? `${label}, ${t(status)}` : label}
     >
       {props.children}
-      {Icon ? <Icon aria-hidden="true" className="size-3" /> : null}
+      {Icon ? (
+        <Icon
+          aria-hidden="true"
+          className={cn("size-3", status === "leave" && "text-gold")}
+        />
+      ) : null}
     </CalendarDayButton>
   );
 }
@@ -87,7 +93,10 @@ export function AttendanceCalendar({
             const Icon = MARK[s];
             return (
               <li key={s} className="flex items-center gap-1">
-                <Icon aria-hidden="true" className="size-3" />
+                <Icon
+                  aria-hidden="true"
+                  className={cn("size-3", s === "leave" && "text-gold")}
+                />
                 {t(s)}
               </li>
             );

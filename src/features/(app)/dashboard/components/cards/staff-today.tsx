@@ -31,7 +31,7 @@ const STATUS: Record<
   { icon: LucideIcon; tone: string }
 > = {
   present: { icon: CircleCheck, tone: "text-success" },
-  leave: { icon: Plane, tone: "text-warning" },
+  leave: { icon: Plane, tone: "text-gold" },
   absent: { icon: CircleX, tone: "text-danger" },
 };
 
