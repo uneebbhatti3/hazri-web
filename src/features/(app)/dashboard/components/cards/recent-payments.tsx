@@ -62,7 +62,7 @@ export async function RecentPayments() {
         <CardTitle>{t("title")}</CardTitle>
         <CardDescription>{t("description")}</CardDescription>
         <CardAction>
-          <ViewAll href="/fees/receipts" permission="fees.view" />
+          <ViewAll href="/receipts" permission="fees.view" />
         </CardAction>
       </CardHeader>
       <CardContent>

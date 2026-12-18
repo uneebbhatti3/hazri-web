@@ -19,7 +19,12 @@ const PERMISSIONS = [
   "fees.view",
   "fees.collect",
   "fees.remind",
-  "fees.challans",
+  "fees.generate_challans",
+  "fees.adjust",
+  "fees.cancel_challan",
+  "fees.void_receipt",
+  "fees.view_staff_breakdown",
+  "fees.export",
   "staff.view",
   "staff.leave",
   "exams.view",
@@ -49,7 +54,8 @@ export type Role = (typeof ROLES)[number];
 
 const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   owner: PERMISSIONS,
-  principal: PERMISSIONS,
+  // The principal has no Fees pages.
+  principal: PERMISSIONS.filter((p) => !p.startsWith("fees.")),
   // A teacher reads their own classes; the page scopes the data (see Scope in lib/mock/classes).
   teacher: [
     "classes.view",
@@ -67,14 +73,26 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "students.view_fees",
     "students.view_guardian_contact",
     "fees.view",
+    "fees.collect",
+    "fees.remind",
+    "fees.generate_challans",
+    "fees.adjust",
+    "fees.cancel_challan",
+    "fees.export",
   ],
   // A student or parent sees the timetable of their own section, read-only.
   student: ["timetable.view", "attendance.view"],
-  parent: ["timetable.view", "attendance.view"],
+  // A parent also reads the fees of their own children; the data layer scopes it.
+  parent: ["timetable.view", "attendance.view", "fees.view"],
 };
 
 // shortcut: the session does not carry a role yet, so everyone is the owner. Read it from the session once the API returns it.
-export const currentRole: Role = "owner";
+// In development MOCK_ROLE=accountant (or another role) shows the app as that role.
+export const currentRole: Role =
+  process.env.NODE_ENV === "development" &&
+  ROLES.includes(process.env.MOCK_ROLE as Role)
+    ? (process.env.MOCK_ROLE as Role)
+    : "owner";
 
 /** The mock session: the role and, for a teacher, which staff member they are. */
 export const mockSession = {

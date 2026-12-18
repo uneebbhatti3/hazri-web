@@ -3042,5 +3042,343 @@
       "emptyTitle": "کوئی رجسٹر نہیں",
       "emptyDescription": "اس سیکشن کا اس مہینے کا رجسٹر نہیں۔"
     }
+  },
+  "Challans": {
+    "title": "چالان",
+    "description": "ماہ کے حساب سے فیس چالان، جو ادا ہوا اور جو باقی ہے۔",
+    "money": "Rs {amount}",
+    "actions": {
+      "generate": "چالان بنائیں",
+      "report": "روزانہ رپورٹ",
+      "collect": "ادائیگی وصول کریں"
+    },
+    "denied": {
+      "title": "فیس تک رسائی نہیں",
+      "description": "آپ کے کردار میں فیس کے صفحات شامل نہیں۔"
+    },
+    "summary": {
+      "title": "{month}",
+      "allMonths": "تمام مہینے",
+      "billed": "بل کیا گیا",
+      "collected": "وصول ہوا",
+      "outstanding": "باقی",
+      "collectedPercent": "{percent}% وصول",
+      "sections": "{total} میں سے {with} سیکشن کے چالان موجود ہیں۔",
+      "without": "غیر موجود: {names}۔"
+    },
+    "aging": {
+      "title": "{count} طلبہ پر {amount} واجب ہے",
+      "0-30": "30 دن تک تاخیر",
+      "31-60": "31 سے 60 دن تاخیر",
+      "61-90": "61 سے 90 دن تاخیر",
+      "90+": "90 دن سے زیادہ تاخیر",
+      "line": "{count} طلبہ · {amount}"
+    },
+    "empty": {
+      "challansTitle": "ابھی کوئی چالان نہیں",
+      "challansBody": "ماہ کے چالان بنتے ہی یہاں نظر آئیں گے۔",
+      "noMatchTitle": "کوئی چالان نہیں ملا",
+      "noMatchBody": "مزید دیکھنے کے لیے فلٹر بدلیں یا صاف کریں۔"
+    },
+    "toolbar": {
+      "search": "طالب علم، رول نمبر، فون یا چالان تلاش کریں",
+      "month": "ماہ",
+      "allMonths": "تمام مہینے",
+      "class": "کلاس",
+      "allClasses": "تمام کلاسیں",
+      "classN": "کلاس {grade}",
+      "section": "سیکشن",
+      "allSections": "تمام سیکشن",
+      "status": "حالت",
+      "allStatuses": "تمام حالتیں",
+      "bucket": "تاخیر کے دن",
+      "allBuckets": "کوئی بھی تاخیر",
+      "clear": "فلٹر صاف کریں",
+      "sort": "ترتیب"
+    },
+    "status": {
+      "paid": "ادا شدہ",
+      "partial": "جزوی ادا",
+      "unpaid": "غیر ادا شدہ",
+      "overdue": "مدت گزر گئی",
+      "valid": "درست",
+      "voided": "کالعدم"
+    },
+    "col": {
+      "student": "طالب علم",
+      "section": "سیکشن",
+      "due": "آخری تاریخ",
+      "amount": "رقم",
+      "balance": "باقی",
+      "status": "حالت"
+    },
+    "row": {
+      "actions": "چالان {number} کے اقدامات",
+      "view": "چالان دیکھیں",
+      "collect": "ادائیگی وصول کریں",
+      "adjust": "رعایت یا جرمانہ",
+      "cancel": "چالان منسوخ کریں",
+      "print": "چالان پرنٹ کریں",
+      "select": "{student} منتخب کریں",
+      "selectPage": "اس صفحے کے سب منتخب کریں",
+      "daysLate": "{count} دن تاخیر"
+    },
+    "bulk": {
+      "selected": "{count} منتخب",
+      "selectAll": "تمام {count} نتائج منتخب کریں",
+      "print": "چالان پرنٹ کریں",
+      "clear": "انتخاب ختم کریں"
+    },
+    "paging": {
+      "range": "{total} میں سے {from} تا {to}",
+      "pageSize": "فی صفحہ قطاریں",
+      "perPage": "فی صفحہ {count}",
+      "previous": "پچھلا صفحہ",
+      "next": "اگلا صفحہ",
+      "page": "صفحہ {page} از {pages}"
+    },
+    "methods": {
+      "cash": "نقد",
+      "bank": "بینک",
+      "wallet": "والٹ"
+    },
+    "sheet": {
+      "title": "چالان {number}",
+      "subtitle": "{student} · {section} · {month}",
+      "missingTitle": "چالان نہیں ملا",
+      "missingBody": "ہو سکتا ہے یہ منسوخ ہو چکا ہو۔",
+      "due": "آخری تاریخ {date}",
+      "amount": "رقم",
+      "paid": "ادا شدہ",
+      "balance": "باقی",
+      "collect": "ادائیگی وصول کریں",
+      "adjust": "رعایت یا جرمانہ",
+      "cancel": "چالان منسوخ کریں",
+      "print": "چالان پرنٹ کریں",
+      "lines": "چالان کی تفصیل",
+      "payments": "ادائیگیاں",
+      "noPayments": "ابھی کچھ ادا نہیں ہوا۔",
+      "receipt": "رسید",
+      "when": "کب",
+      "method": "طریقہ",
+      "siblings": "بہن بھائی",
+      "history": "تاریخچہ",
+      "event": {
+        "collect": "ادائیگی وصول ہوئی",
+        "void": "رسید کالعدم",
+        "adjust": "ترمیم ہوئی",
+        "cancel": "منسوخ ہوا",
+        "generate": "چالان بنا"
+      }
+    },
+    "collect": {
+      "title": "ادائیگی وصول کریں",
+      "description": "طالب علم تلاش کریں، ادا ہونے والے چالان چنیں اور رقم وصول کریں۔",
+      "search": "طالب علم، رول نمبر یا سرپرست کا فون تلاش کریں",
+      "searchHint": "کم از کم دو حروف یا ہندسے لکھیں۔",
+      "results": "ملتے جلتے طلبہ",
+      "noMatch": "کوئی طالب علم نہیں ملا۔",
+      "owes": "واجب {amount}",
+      "clear": "کچھ واجب نہیں",
+      "change": "طالب علم بدلیں",
+      "studentLine": "{section} · رول {roll} · {phone}",
+      "challans": "ادا ہونے والے چالان، پرانا پہلے",
+      "nothingOwed": "اس طالب علم پر کچھ واجب نہیں۔",
+      "amount": "وصول شدہ رقم (روپے)",
+      "amountInvalid": "صفر سے زیادہ پورے روپے لکھیں۔",
+      "amountTooMuch": "چنے گئے چالانوں پر واجب {max} سے زیادہ ہے۔",
+      "method": "طریقہ",
+      "reference": "بینک یا والٹ کا حوالہ",
+      "referenceRequired": "بینک یا والٹ کی ادائیگی کے لیے حوالہ ضروری ہے۔",
+      "preview": "یہ ادائیگی",
+      "settles": "{amount} پورے کرے گی",
+      "leaves": "{amount} ادا کرے گی، {balance} باقی رہیں گے",
+      "pickOne": "کم از کم ایک چالان چنیں۔",
+      "collecting": "وصول ہو رہا ہے",
+      "collect": "{amount} وصول کریں",
+      "cancel": "منسوخ کریں",
+      "received": "{amount} وصول ہوئے",
+      "receiptLine": "رسید {number} · {method} · {time}",
+      "announced": "رسید {number} درج ہو گئی۔",
+      "printReceipt": "رسید پرنٹ کریں",
+      "another": "ایک اور وصول کریں",
+      "done": "مکمل"
+    },
+    "dialog": {
+      "cancel": "رہنے دیں",
+      "close": "بند کریں",
+      "saving": "محفوظ ہو رہا ہے",
+      "reason": "وجہ",
+      "reasonShort": "کم از کم {min} حروف کی وجہ لکھیں۔",
+      "void": {
+        "title": "رسید {number} کالعدم کریں؟",
+        "body": "ادائیگی واپس لی جائے گی اور باقی رقم بحال ہو جائے گی۔ رسید کا نمبر ریکارڈ میں رہے گا اور دوبارہ استعمال نہیں ہوگا۔",
+        "confirm": "رسید کالعدم کریں",
+        "done": "رسید {number} کالعدم ہو گئی۔"
+      },
+      "cancelChallan": {
+        "title": "چالان {number} منسوخ کریں؟",
+        "body": "{student} کا چالان ہٹا دیا جائے گا۔ یہ تب ہی ہو سکتا ہے جب اس پر کچھ ادا نہ ہوا ہو۔",
+        "confirm": "چالان منسوخ کریں",
+        "done": "چالان {number} منسوخ ہو گیا۔"
+      },
+      "adjust": {
+        "title": "{number} پر رعایت یا جرمانہ",
+        "body": "{student} پر اس چالان میں {balance} واجب ہیں۔",
+        "kind": "قسم",
+        "discount": "رعایت",
+        "fine": "جرمانہ",
+        "amount": "رقم (روپے)",
+        "amountInvalid": "صفر سے زیادہ پورے روپے لکھیں۔",
+        "confirm": "لاگو کریں",
+        "done": "چالان {number} میں ترمیم ہو گئی۔"
+      },
+      "generate": {
+        "title": "چالان بنائیں",
+        "body": "ہر اس سیکشن کے لیے اس ماہ کے چالان بنتے ہیں جس کے پاس نہیں ہیں۔ جن کے پاس ہیں انہیں چھوڑ دیا جاتا ہے۔",
+        "confirm": "بنائیں",
+        "nothing": "کچھ بنانے کو نہیں: ہر سیکشن کے چالان موجود ہیں۔",
+        "section": "{name}: {count} چالان",
+        "done": "{sections} سیکشنز میں {count} چالان بن گئے۔"
+      }
+    },
+    "print": {
+      "failed": "دستاویزات تیار نہیں ہو سکیں۔ دوبارہ کوشش کریں۔",
+      "confirmTitle": "کیا بہت سی دستاویزات پرنٹ کریں؟",
+      "confirmBody": "{count} دستاویزات پرنٹر کو بھیجی جائیں گی۔",
+      "confirm": "پرنٹ کریں",
+      "challanTitle": "فیس چالان",
+      "receiptTitle": "فیس رسید",
+      "reportTitle": "روزانہ وصولی رپورٹ، {date}",
+      "number": "نمبر",
+      "month": "ماہ",
+      "dueOn": "آخری تاریخ",
+      "student": "طالب علم",
+      "section": "سیکشن",
+      "item": "مد",
+      "amount": "رقم",
+      "total": "کل",
+      "paid": "ادا شدہ",
+      "balance": "باقی",
+      "stamp": "بینک کی مہر اور دستخط",
+      "voided": "کالعدم",
+      "date": "تاریخ",
+      "method": "طریقہ",
+      "receivedBy": "وصول کنندہ",
+      "challan": "چالان",
+      "time": "وقت",
+      "preparedBy": "تیار کنندہ",
+      "checkedBy": "جانچ کنندہ",
+      "approvedBy": "منظور کنندہ",
+      "copy": {
+        "bank": "بینک کاپی",
+        "school": "اسکول کاپی",
+        "family": "گھر کی کاپی"
+      },
+      "line": {
+        "tuition": "ٹیوشن",
+        "activities": "سرگرمیاں",
+        "library": "لائبریری",
+        "development": "ترقیاتی فنڈ",
+        "concession": "رعایت",
+        "discount": "رعایت",
+        "fine": "جرمانہ"
+      }
+    },
+    "errors": {
+      "FEES_FORBIDDEN": "آپ کا کردار یہ کام نہیں کر سکتا۔",
+      "FEES_NOT_FOUND": "یہ ریکارڈ اب موجود نہیں۔",
+      "FEES_BALANCE_CHANGED": "آپ کے کھولنے کے بعد باقی رقم بدل گئی۔ فہرست دوبارہ لوڈ ہو گئی ہے؛ رقوم دیکھ کر دوبارہ کوشش کریں۔",
+      "FEES_OVERPAYMENT": "ادائیگی واجب رقم سے زیادہ ہے۔",
+      "FEES_REFERENCE_REQUIRED": "بینک یا والٹ کی ادائیگی کے لیے حوالہ ضروری ہے۔",
+      "FEES_AMOUNT_INVALID": "صفر سے زیادہ پورے روپے لکھیں۔",
+      "FEES_ALREADY_VOIDED": "یہ رسید پہلے ہی کالعدم ہے۔",
+      "FEES_HAS_PAYMENTS": "جس چالان پر ادائیگی ہو چکی ہو وہ منسوخ نہیں ہو سکتا۔ پہلے رسیدیں کالعدم کریں۔",
+      "FEES_REASON_REQUIRED": "کم از کم 5 حروف کی وجہ ضروری ہے۔",
+      "FEES_ADJUST_BELOW_PAID": "رعایت چالان کو پہلے سے ادا شدہ رقم سے کم نہیں کر سکتی۔",
+      "FEES_KEY_REUSED": "یہ درخواست پہلے کسی اور ادائیگی کے لیے استعمال ہو چکی ہے۔ اسے بند کر کے دوبارہ شروع کریں۔"
+    }
+  },
+  "Receipts": {
+    "title": "رسیدیں",
+    "description": "ہر وصول شدہ ادائیگی، دن، طریقے اور وصول کرنے والے کے حساب سے۔",
+    "money": "Rs {amount}",
+    "summary": {
+      "title": "آج کی وصولی",
+      "total": "کل",
+      "count": "رسیدیں",
+      "byStaff": "{name}: {count} رسیدیں · {amount}"
+    },
+    "empty": {
+      "todayTitle": "آج کوئی رسید نہیں",
+      "todayBody": "آج وصول ہونے والی ادائیگیاں یہاں نظر آئیں گی۔ پچھلی رسیدوں کے لیے دوسری مدت چنیں۔",
+      "noMatchTitle": "کوئی رسید نہیں ملی",
+      "noMatchBody": "مزید دیکھنے کے لیے فلٹر بدلیں یا صاف کریں۔"
+    },
+    "toolbar": {
+      "search": "رسید، طالب علم یا حوالہ تلاش کریں",
+      "range": "تاریخیں",
+      "from": "از",
+      "to": "تا",
+      "method": "طریقہ",
+      "allMethods": "تمام طریقے",
+      "by": "وصول کنندہ",
+      "allStaff": "سب",
+      "status": "حالت",
+      "allStatuses": "تمام حالتیں",
+      "clear": "فلٹر صاف کریں",
+      "sort": "ترتیب"
+    },
+    "range": {
+      "today": "آج",
+      "week": "پچھلے 7 دن",
+      "month": "اس ماہ",
+      "year": "اس سال",
+      "custom": "تاریخیں چنیں"
+    },
+    "status": {
+      "valid": "درست",
+      "voided": "کالعدم"
+    },
+    "col": {
+      "number": "رسید",
+      "when": "کب",
+      "student": "طالب علم",
+      "method": "طریقہ",
+      "by": "وصول کنندہ",
+      "amount": "رقم",
+      "status": "حالت"
+    },
+    "row": {
+      "actions": "رسید {number} کے اقدامات",
+      "view": "رسید دیکھیں",
+      "print": "رسید پرنٹ کریں",
+      "void": "رسید کالعدم کریں",
+      "select": "{number} منتخب کریں",
+      "selectPage": "اس صفحے کے سب منتخب کریں",
+      "andMore": "{name} اور {count} مزید"
+    },
+    "bulk": {
+      "selected": "{count} منتخب",
+      "selectAll": "تمام {count} نتائج منتخب کریں",
+      "print": "رسیدیں پرنٹ کریں",
+      "clear": "انتخاب ختم کریں"
+    },
+    "total": "{count} رسیدیں · {amount} درست",
+    "sheet": {
+      "title": "رسید {number}",
+      "missingTitle": "رسید نہیں ملی",
+      "missingBody": "نمبر اور چنی گئی تاریخیں دیکھیں۔",
+      "method": "طریقہ",
+      "by": "وصول کنندہ",
+      "reference": "حوالہ",
+      "voidedLine": "{by} نے کالعدم کی، {when}",
+      "print": "رسید پرنٹ کریں",
+      "void": "رسید کالعدم کریں",
+      "allocations": "کیا ادا ہوا",
+      "student": "طالب علم",
+      "challan": "چالان",
+      "amount": "رقم"
+    }
   }
 }

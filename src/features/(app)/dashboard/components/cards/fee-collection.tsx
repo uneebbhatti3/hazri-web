@@ -31,7 +31,7 @@ export async function FeeCollection() {
     <FeeCollectionChart
       years={years}
       current={current}
-      viewAll={<ViewAll href="/fees/ledger" permission="fees.view" />}
+      viewAll={<ViewAll href="/challans" permission="fees.view" />}
     />
   );
 }

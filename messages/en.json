@@ -3042,5 +3042,343 @@
       "emptyTitle": "No register",
       "emptyDescription": "This section has no register for the month."
     }
+  },
+  "Challans": {
+    "title": "Challans",
+    "description": "Fee challans by month, with what is paid and what is still owed.",
+    "money": "Rs {amount}",
+    "actions": {
+      "generate": "Generate challans",
+      "report": "Daily report",
+      "collect": "Collect payment"
+    },
+    "denied": {
+      "title": "No access to fees",
+      "description": "Your role does not include the fee pages."
+    },
+    "summary": {
+      "title": "{month}",
+      "allMonths": "All months",
+      "billed": "Billed",
+      "collected": "Collected",
+      "outstanding": "Outstanding",
+      "collectedPercent": "{percent}% collected",
+      "sections": "Challans exist for {with} of {total} sections.",
+      "without": "Missing: {names}."
+    },
+    "aging": {
+      "title": "{count} students owe {amount}",
+      "0-30": "Up to 30 days late",
+      "31-60": "31 to 60 days late",
+      "61-90": "61 to 90 days late",
+      "90+": "Over 90 days late",
+      "line": "{count} students · {amount}"
+    },
+    "empty": {
+      "challansTitle": "No challans yet",
+      "challansBody": "Challans appear here once they are generated for the month.",
+      "noMatchTitle": "No challans match",
+      "noMatchBody": "Change or clear the filters to see more."
+    },
+    "toolbar": {
+      "search": "Search student, roll number, phone or challan",
+      "month": "Month",
+      "allMonths": "All months",
+      "class": "Class",
+      "allClasses": "All classes",
+      "classN": "Class {grade}",
+      "section": "Section",
+      "allSections": "All sections",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "bucket": "Days late",
+      "allBuckets": "Any lateness",
+      "clear": "Clear filters",
+      "sort": "Sort by"
+    },
+    "status": {
+      "paid": "Paid",
+      "partial": "Part paid",
+      "unpaid": "Unpaid",
+      "overdue": "Overdue",
+      "valid": "Valid",
+      "voided": "Void"
+    },
+    "col": {
+      "student": "Student",
+      "section": "Section",
+      "due": "Due",
+      "amount": "Amount",
+      "balance": "Balance",
+      "status": "Status"
+    },
+    "row": {
+      "actions": "Actions for challan {number}",
+      "view": "View challan",
+      "collect": "Collect payment",
+      "adjust": "Discount or fine",
+      "cancel": "Cancel challan",
+      "print": "Print challan",
+      "select": "Select {student}",
+      "selectPage": "Select all on this page",
+      "daysLate": "{count} days late"
+    },
+    "bulk": {
+      "selected": "{count} selected",
+      "selectAll": "Select all {count} matching",
+      "print": "Print challans",
+      "clear": "Clear selection"
+    },
+    "paging": {
+      "range": "Showing {from} to {to} of {total}",
+      "pageSize": "Rows per page",
+      "perPage": "{count} per page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page} of {pages}"
+    },
+    "methods": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "wallet": "Wallet"
+    },
+    "sheet": {
+      "title": "Challan {number}",
+      "subtitle": "{student} · {section} · {month}",
+      "missingTitle": "Challan not found",
+      "missingBody": "It may have been cancelled.",
+      "due": "Due {date}",
+      "amount": "Amount",
+      "paid": "Paid",
+      "balance": "Balance",
+      "collect": "Collect payment",
+      "adjust": "Discount or fine",
+      "cancel": "Cancel challan",
+      "print": "Print challan",
+      "lines": "What it is made of",
+      "payments": "Payments",
+      "noPayments": "Nothing paid yet.",
+      "receipt": "Receipt",
+      "when": "When",
+      "method": "Method",
+      "siblings": "Brothers and sisters",
+      "history": "History",
+      "event": {
+        "collect": "Payment taken",
+        "void": "Receipt voided",
+        "adjust": "Adjusted",
+        "cancel": "Cancelled",
+        "generate": "Generated"
+      }
+    },
+    "collect": {
+      "title": "Collect payment",
+      "description": "Find the student, choose what is being paid and take the money.",
+      "search": "Search student, roll number or guardian phone",
+      "searchHint": "Type at least two letters or digits.",
+      "results": "Matching students",
+      "noMatch": "No student matches.",
+      "owes": "Owes {amount}",
+      "clear": "Nothing owed",
+      "change": "Change student",
+      "studentLine": "{section} · Roll {roll} · {phone}",
+      "challans": "Challans to pay, oldest first",
+      "nothingOwed": "This student owes nothing.",
+      "amount": "Amount received (Rs)",
+      "amountInvalid": "Enter a whole number of rupees above zero.",
+      "amountTooMuch": "More than the {max} owed on the chosen challans.",
+      "method": "Method",
+      "reference": "Bank or wallet reference",
+      "referenceRequired": "A bank or wallet payment needs its reference.",
+      "preview": "This payment will",
+      "settles": "settle {amount}",
+      "leaves": "pay {amount}, leaving {balance}",
+      "pickOne": "Choose at least one challan.",
+      "collecting": "Collecting",
+      "collect": "Collect {amount}",
+      "cancel": "Cancel",
+      "received": "{amount} received",
+      "receiptLine": "Receipt {number} · {method} · {time}",
+      "announced": "Receipt {number} recorded.",
+      "printReceipt": "Print receipt",
+      "another": "Collect another",
+      "done": "Done"
+    },
+    "dialog": {
+      "cancel": "Keep it",
+      "close": "Close",
+      "saving": "Saving",
+      "reason": "Reason",
+      "reasonShort": "Give a reason of at least {min} characters.",
+      "void": {
+        "title": "Void receipt {number}?",
+        "body": "The payment is taken back and the balances return. The receipt number stays on record and is never reused.",
+        "confirm": "Void receipt",
+        "done": "Receipt {number} voided."
+      },
+      "cancelChallan": {
+        "title": "Cancel challan {number}?",
+        "body": "The challan for {student} is removed. This only works while nothing has been paid on it.",
+        "confirm": "Cancel challan",
+        "done": "Challan {number} cancelled."
+      },
+      "adjust": {
+        "title": "Discount or fine for {number}",
+        "body": "{student} owes {balance} on this challan.",
+        "kind": "Type",
+        "discount": "Discount",
+        "fine": "Fine",
+        "amount": "Amount (Rs)",
+        "amountInvalid": "Enter a whole number of rupees above zero.",
+        "confirm": "Apply",
+        "done": "Challan {number} adjusted."
+      },
+      "generate": {
+        "title": "Generate challans",
+        "body": "Creates this month's challans for every section that has none. Sections that already have them are left alone.",
+        "confirm": "Generate",
+        "nothing": "Nothing to create: every section already has its challans.",
+        "section": "{name}: {count} challans",
+        "done": "{count} challans created in {sections} sections."
+      }
+    },
+    "print": {
+      "failed": "The documents could not be prepared. Try again.",
+      "confirmTitle": "Print many documents?",
+      "confirmBody": "{count} documents will be sent to the printer.",
+      "confirm": "Print",
+      "challanTitle": "Fee challan",
+      "receiptTitle": "Fee receipt",
+      "reportTitle": "Daily collection report, {date}",
+      "number": "Number",
+      "month": "Month",
+      "dueOn": "Due",
+      "student": "Student",
+      "section": "Section",
+      "item": "Item",
+      "amount": "Amount",
+      "total": "Total",
+      "paid": "Paid",
+      "balance": "Balance",
+      "stamp": "Bank stamp and signature",
+      "voided": "VOID",
+      "date": "Date",
+      "method": "Method",
+      "receivedBy": "Received by",
+      "challan": "Challan",
+      "time": "Time",
+      "preparedBy": "Prepared by",
+      "checkedBy": "Checked by",
+      "approvedBy": "Approved by",
+      "copy": {
+        "bank": "Bank copy",
+        "school": "School copy",
+        "family": "Family copy"
+      },
+      "line": {
+        "tuition": "Tuition",
+        "activities": "Activities",
+        "library": "Library",
+        "development": "Development",
+        "concession": "Concession",
+        "discount": "Discount",
+        "fine": "Fine"
+      }
+    },
+    "errors": {
+      "FEES_FORBIDDEN": "Your role cannot do this.",
+      "FEES_NOT_FOUND": "That record no longer exists.",
+      "FEES_BALANCE_CHANGED": "The balance changed since you opened this. It has been reloaded; check the amounts and try again.",
+      "FEES_OVERPAYMENT": "The payment is more than what is owed.",
+      "FEES_REFERENCE_REQUIRED": "A bank or wallet payment needs its reference.",
+      "FEES_AMOUNT_INVALID": "Enter a whole number of rupees above zero.",
+      "FEES_ALREADY_VOIDED": "That receipt is already void.",
+      "FEES_HAS_PAYMENTS": "A challan with payments cannot be cancelled. Void the receipts first.",
+      "FEES_REASON_REQUIRED": "A reason of at least 5 characters is required.",
+      "FEES_ADJUST_BELOW_PAID": "A discount cannot take the challan below what is already paid.",
+      "FEES_KEY_REUSED": "That request was already used for a different payment. Close this and start again."
+    }
+  },
+  "Receipts": {
+    "title": "Receipts",
+    "description": "Every payment taken, by day, method and who took it.",
+    "money": "Rs {amount}",
+    "summary": {
+      "title": "Collected today",
+      "total": "Total",
+      "count": "Receipts",
+      "byStaff": "{name}: {count} receipts · {amount}"
+    },
+    "empty": {
+      "todayTitle": "No receipts today",
+      "todayBody": "Payments taken today appear here. Choose another range to see earlier ones.",
+      "noMatchTitle": "No receipts match",
+      "noMatchBody": "Change or clear the filters to see more."
+    },
+    "toolbar": {
+      "search": "Search receipt, student or reference",
+      "range": "Dates",
+      "from": "From",
+      "to": "To",
+      "method": "Method",
+      "allMethods": "All methods",
+      "by": "Taken by",
+      "allStaff": "Everyone",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "clear": "Clear filters",
+      "sort": "Sort by"
+    },
+    "range": {
+      "today": "Today",
+      "week": "Last 7 days",
+      "month": "This month",
+      "year": "This year",
+      "custom": "Choose dates"
+    },
+    "status": {
+      "valid": "Valid",
+      "voided": "Void"
+    },
+    "col": {
+      "number": "Receipt",
+      "when": "When",
+      "student": "Student",
+      "method": "Method",
+      "by": "Taken by",
+      "amount": "Amount",
+      "status": "Status"
+    },
+    "row": {
+      "actions": "Actions for receipt {number}",
+      "view": "View receipt",
+      "print": "Print receipt",
+      "void": "Void receipt",
+      "select": "Select {number}",
+      "selectPage": "Select all on this page",
+      "andMore": "{name} and {count} more"
+    },
+    "bulk": {
+      "selected": "{count} selected",
+      "selectAll": "Select all {count} matching",
+      "print": "Print receipts",
+      "clear": "Clear selection"
+    },
+    "total": "{count} receipts · {amount} valid",
+    "sheet": {
+      "title": "Receipt {number}",
+      "missingTitle": "Receipt not found",
+      "missingBody": "Check the number and the dates chosen.",
+      "method": "Method",
+      "by": "Taken by",
+      "reference": "Reference",
+      "voidedLine": "Voided by {by}, {when}",
+      "print": "Print receipt",
+      "void": "Void receipt",
+      "allocations": "What it paid",
+      "student": "Student",
+      "challan": "Challan",
+      "amount": "Amount"
+    }
   }
 }

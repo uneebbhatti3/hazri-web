@@ -20,7 +20,7 @@ const ACTIONS: readonly {
   {
     key: "collectFee",
     icon: Wallet,
-    href: "/fees/receipts",
+    href: "/receipts?collect=1",
     permission: "fees.collect",
   },
   {
