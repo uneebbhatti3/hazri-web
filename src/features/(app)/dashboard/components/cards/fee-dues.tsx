@@ -66,7 +66,7 @@ export async function FeeDues() {
           })}
         </CardDescription>
         <CardAction>
-          <ViewAll href="/fees/ledger" permission="fees.view" />
+          <ViewAll href="/challans" permission="fees.view" />
         </CardAction>
       </CardHeader>
       <CardContent className="grid gap-4">

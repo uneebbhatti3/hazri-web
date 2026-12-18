@@ -39,7 +39,8 @@ import { Link, usePathname } from "@/i18n/navigation";
 type Label = keyof Messages["AppNav"];
 type SubLink = { href: string; label: Label };
 type NavLink = {
-  href: string;
+  /** A group that only opens its sub-links has no href of its own. */
+  href?: string;
   label: Label;
   icon: LucideIcon;
   items?: readonly SubLink[];
@@ -68,12 +69,11 @@ const navGroups: readonly { label: Label; links: readonly NavLink[] }[] = [
         icon: CalendarCheck,
       },
       {
-        href: "/fees",
         label: "fees",
         icon: Wallet,
         items: [
-          { href: "/fees/challans", label: "challans" },
-          { href: "/fees/receipts", label: "receipts" },
+          { href: "/challans", label: "challans" },
+          { href: "/receipts", label: "receipts" },
         ],
       },
     ],
@@ -127,7 +127,9 @@ export function NavMain() {
       </SidebarGroupLabel>
       <SidebarMenu>
         {group.links.map(({ href, label, icon: Icon, items }) => {
-          const active = isActive(href);
+          const active = items
+            ? items.some((sub) => isActive(sub.href))
+            : isActive(href!);
           if (!items) {
             return (
               <SidebarMenuItem key={href}>
@@ -136,7 +138,7 @@ export function NavMain() {
                   isActive={active}
                   render={
                     <Link
-                      href={href}
+                      href={href!}
                       aria-current={active ? "page" : undefined}
                     />
                   }
@@ -149,7 +151,7 @@ export function NavMain() {
           }
           return (
             <Collapsible
-              key={href}
+              key={href ?? label}
               defaultOpen={active}
               className="group/collapsible"
               render={<SidebarMenuItem />}

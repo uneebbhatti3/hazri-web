@@ -325,3 +325,18 @@
     --range-end: left;
   }
 }
+
+/* Fee documents: the print host renders into #print-root, and everything else on the page is hidden while printing. */
+#print-root {
+  display: none;
+}
+@media print {
+  body > *:not(#print-root) {
+    display: none !important;
+  }
+  #print-root {
+    display: block;
+    color: #000;
+    background: #fff;
+  }
+}

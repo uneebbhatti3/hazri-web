@@ -56,8 +56,8 @@ const ITEMS: readonly Item[] = [
   {
     key: "challansPending",
     icon: Receipt,
-    href: "/fees/challans",
-    permission: "fees.challans",
+    href: "/challans",
+    permission: "fees.generate_challans",
   },
   {
     key: "resultsReady",

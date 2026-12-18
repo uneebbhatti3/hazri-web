@@ -68,13 +68,13 @@ export const notifications: readonly {
     id: "nt-3",
     title: "December fee challans are pending for 9-B and 10-A",
     at: "2026-12-11T12:05:00+05:00",
-    href: "/fees/challans",
+    href: "/challans",
   },
   {
     id: "nt-2",
     title: "Fee payment received for Hira Khan, class 6-A",
     at: "2026-12-11T11:40:00+05:00",
-    href: "/fees/receipts",
+    href: "/receipts",
   },
   {
     id: "nt-1",
