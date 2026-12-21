@@ -16,6 +16,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { CardEmpty } from "@/components/(app)/card-empty";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { getExams } from "../../data/queries";
@@ -68,7 +69,10 @@ export async function Exams() {
       </CardHeader>
       <CardContent className="grid gap-4">
         {latest?.appeared && latest.passed !== undefined && (
-          <div className="bg-primary-soft rounded-lg p-3">
+          <Link
+            href={`/exams/${latest.id}?tab=analysis`}
+            className="bg-primary-soft focus-visible:ring-ring block rounded-lg p-3 focus-visible:ring-2 focus-visible:outline-none"
+          >
             <p className="text-muted-foreground text-xs">{t("latest")}</p>
             <p className="text-xl font-semibold tabular-nums">
               {t("passRate", {
@@ -86,7 +90,7 @@ export async function Exams() {
                 classes: classes(latest.grades),
               })}
             </p>
-          </div>
+          </Link>
         )}
         <ul className="divide-border grid divide-y">
           {sorted.map((e) => {
@@ -97,7 +101,12 @@ export async function Exams() {
                 className="flex items-start justify-between gap-3 py-2 text-sm"
               >
                 <div>
-                  <div className="font-medium">{e.name}</div>
+                  <Link
+                    href={`/exams/${e.id}`}
+                    className="font-medium underline-offset-4 hover:underline"
+                  >
+                    {e.name}
+                  </Link>
                   <div className="text-muted-foreground text-xs">
                     {classes(e.grades)} ·{" "}
                     <time dateTime={e.date}>

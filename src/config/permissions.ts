@@ -28,7 +28,18 @@ const PERMISSIONS = [
   "staff.view",
   "staff.leave",
   "exams.view",
+  "exams.create",
+  "exams.update",
+  "exams.delete",
+  "exams.schedule",
+  "exams.enter_marks",
+  "exams.correct_marks",
   "exams.publish",
+  "exams.unpublish",
+  "exams.view_analysis",
+  "exams.print_report_cards",
+  "exams.edit_remarks",
+  "exams.view_own_result",
   "notices.view",
   "notices.send",
   "classes.view",
@@ -55,7 +66,10 @@ export type Role = (typeof ROLES)[number];
 const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   owner: PERMISSIONS,
   // The principal has no Fees pages.
-  principal: PERMISSIONS.filter((p) => !p.startsWith("fees.")),
+  // The principal has everything in Exams except unpublishing, which is the owner's.
+  principal: PERMISSIONS.filter(
+    (p) => !p.startsWith("fees.") && p !== "exams.unpublish",
+  ),
   // A teacher reads their own classes; the page scopes the data (see Scope in lib/mock/classes).
   teacher: [
     "classes.view",
@@ -64,6 +78,9 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "notices.view",
     "timetable.view",
     "exams.view",
+    "exams.enter_marks",
+    "exams.edit_remarks",
+    "exams.print_report_cards",
     "students.view",
     "students.view_guardian_contact",
   ],
@@ -81,9 +98,14 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "fees.export",
   ],
   // A student or parent sees the timetable of their own section, read-only.
-  student: ["timetable.view", "attendance.view"],
+  student: ["timetable.view", "attendance.view", "exams.view_own_result"],
   // A parent also reads the fees of their own children; the data layer scopes it.
-  parent: ["timetable.view", "attendance.view", "fees.view"],
+  parent: [
+    "timetable.view",
+    "attendance.view",
+    "fees.view",
+    "exams.view_own_result",
+  ],
 };
 
 // shortcut: the session does not carry a role yet, so everyone is the owner. Read it from the session once the API returns it.

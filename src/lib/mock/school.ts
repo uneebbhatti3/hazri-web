@@ -177,7 +177,7 @@ type StaffMember = {
 };
 
 export type ResultStatus = "draft" | "ready" | "published";
-type Exam = {
+export type Exam = {
   id: string;
   name: string;
   grades: readonly [number, number];
@@ -266,7 +266,12 @@ function buildWithdrawals(
   const out: Withdrawal[] = [];
   const add = (month: number, year: number, count: number) => {
     for (let n = 0; n < count; n++) {
-      const day = 1 + Math.floor(rand(month, n, 61) * (month === 12 ? 11 : 27));
+      // Three of November's withdrawals fall after the November monthly test (24 Nov), which
+      // is how the 618 students who sat it are accounted for.
+      const late = month === 11 && n < 3;
+      const day = late
+        ? 24 + n
+        : 1 + Math.floor(rand(month, n, 61) * (month === 12 ? 11 : 27));
       const r = rand(month, n, 62);
       out.push({
         id: `w-${pad(out.length + 1, 3)}`,
@@ -445,7 +450,8 @@ export const leaveRequests = [
   { id: "lr-33", staffId: "o-03", from: "2026-12-18", to: "2026-12-19" },
 ] as const;
 
-export const exams: readonly Exam[] = [
+/** The exams the dashboard first shows. exams.ts replaces them with its own view once it is loaded (see examsNow). */
+const seedExams: readonly Exam[] = [
   {
     id: "e-21",
     name: "November monthly test",
@@ -484,6 +490,17 @@ export const exams: readonly Exam[] = [
     status: "draft",
   },
 ];
+
+type ExamsView = { list: readonly Exam[]; days: readonly string[] };
+const examsView = () =>
+  (
+    globalThis as unknown as { __hazriExamsView?: () => ExamsView }
+  ).__hazriExamsView?.();
+/** The exams on the dashboard: derived from src/lib/mock/exams.ts, which owns them. */
+export const examsNow = (): readonly Exam[] => examsView()?.list ?? seedExams;
+/** Days with a paper, for the calendar. */
+export const examDaysNow = (): readonly string[] =>
+  examsView()?.days ?? seedExams.map((e) => e.date);
 
 export const notices: readonly Notice[] = [
   {
@@ -820,7 +837,7 @@ export function needsAttention(s: School, cover?: Cover) {
     duesOverdue: dues(s).filter((d) => d.overdueDays > OVERDUE_ATTENTION_DAYS)
       .length,
     challansPending: s.classes.filter((c) => !c.challanGenerated).length,
-    resultsReady: exams.filter((e) => e.status === "ready").length,
+    resultsReady: examsNow().filter((e) => e.status === "ready").length,
     leaveRequests: staff.pendingLeave,
   };
 }

@@ -62,7 +62,7 @@ const ITEMS: readonly Item[] = [
   {
     key: "resultsReady",
     icon: ClipboardCheck,
-    href: "/exams",
+    href: "/exams?status=ready",
     permission: "exams.publish",
   },
   {
