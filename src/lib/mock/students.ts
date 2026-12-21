@@ -11,6 +11,7 @@ import {
   type AttendanceStatus,
 } from "./attendance-core.ts";
 import { YEAR_SCHOOL_DAYS } from "./calendar.ts";
+import { studentResults } from "./exams.ts";
 import { peekSections, peekSubjects } from "./classes.ts";
 import type { SectionView } from "./classes-shared.ts";
 import {
@@ -167,15 +168,6 @@ const MEDICAL = [
   "Diabetes (type 1)",
   "Hearing aid",
 ];
-const MARKS_SUBJECTS = [
-  "Urdu",
-  "English",
-  "Mathematics",
-  "Science",
-  "Islamiat",
-  "Social Studies",
-];
-
 const pick = <T>(list: readonly T[], r: number) =>
   list[Math.floor(r * list.length) % list.length]!;
 const lastName = (name: string) => name.split(" ").slice(-1)[0] ?? "";
@@ -269,8 +261,12 @@ function seed(): Store {
 
   // Students who left this academic year, one per withdrawal record.
   const sectionIds = school.classes.map((c) => c.id);
+  // Everyone who left after the November monthly test (24 Nov) was in Classes 6 to 10, so the
+  // test's 618 students reconcile with today's 614 (see exams.test.ts).
+  const upperIds = school.classes.filter((c) => c.grade >= 6).map((c) => c.id);
   school.withdrawals.forEach((w, i) => {
-    const sectionId = sectionIds[Math.floor(rand(i, 110) * sectionIds.length)]!;
+    const pool = w.date >= "2026-11-24" ? upperIds : sectionIds;
+    const sectionId = pool[Math.floor(rand(i, 110) * pool.length)]!;
     const male = rand(i, 111) < 0.5;
     const n = store.nextGuardian++;
     const gid = `g-${pad(n + 1, 4)}`;
@@ -862,60 +858,11 @@ export const getStudentFees = (id: string) =>
     };
   });
 
-const EXAMS = [
-  { id: "e-21", name: "November monthly test", date: "2026-11-24" },
-  { id: "e-20", name: "First term examination", date: "2026-10-12" },
-  { id: "e-19", name: "September monthly test", date: "2026-09-14" },
-];
-const gradeFor = (percent: number) =>
-  percent >= 90
-    ? "A+"
-    : percent >= 80
-      ? "A"
-      : percent >= 70
-        ? "B"
-        : percent >= 60
-          ? "C"
-          : percent >= 50
-            ? "D"
-            : "F";
-
-/** The last three exams, and the subject marks of the latest. */
+/** The published exams of the student's class, and the subject marks of the latest (derived in exams.ts). */
 export const getStudentResults = (id: string) =>
   load((scenario) => {
-    const school = getSchool();
-    const student = school.students.find((s) => s.id === id);
-    if (!student || scenario === "empty") return null;
-    const ability = 0.35 + rand(student.index, 140) * 0.55;
-    const marks = (e: number) =>
-      MARKS_SUBJECTS.map((subject, k) => ({
-        subject,
-        marks: Math.max(
-          25,
-          Math.min(
-            99,
-            Math.round(
-              ability * 100 + (rand(student.index, 141 + e, k) - 0.5) * 22,
-            ),
-          ),
-        ),
-        total: 100,
-      }));
-    const exams = EXAMS.map((e, i) => {
-      const m = marks(i);
-      const percent = m.reduce((n, x) => n + x.marks, 0) / (m.length * 100);
-      return { ...e, percent, grade: gradeFor(percent * 100), marks: m };
-    });
-    return {
-      exams: exams.map((e) => ({
-        id: e.id,
-        name: e.name,
-        date: e.date,
-        percent: e.percent,
-        grade: e.grade,
-      })),
-      latest: exams[0]!.marks,
-    };
+    if (scenario === "empty") return null;
+    return studentResults(id);
   });
 
 // Forms -----------------------------------------------------------------------

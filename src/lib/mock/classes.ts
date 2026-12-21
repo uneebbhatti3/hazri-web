@@ -6,7 +6,7 @@ import {
   getSchool,
   classAttendance,
   classTrend,
-  exams,
+  examsNow,
   TODAY,
   type School,
 } from "./school.ts";
@@ -429,7 +429,7 @@ export const getSectionOverview = (id: string) =>
   load((st) => {
     const v = section(st, id);
     if (!v) return null;
-    const latest = [...exams]
+    const latest = [...examsNow()]
       .filter((e) => e.status === "published" && e.appeared)
       .sort((a, b) => (a.date < b.date ? 1 : -1))[0];
     const order = st.classes.find((c) => c.id === v.classId)!.order;

@@ -8,7 +8,8 @@ import {
   classAttendance,
   CURRENT_YEAR,
   dues,
-  exams,
+  examDaysNow,
+  examsNow,
   feeMonths,
   headcount,
   kpis,
@@ -23,9 +24,12 @@ import {
   TODAY,
   type School,
 } from "@/lib/mock/school";
+import { ensureExams } from "@/lib/mock/exams";
 import { coverFor } from "@/lib/mock/timetable";
 
 async function load<T>(pick: (s: School) => T): Promise<T> {
+  // The exams module owns the exam list the dashboard shows; make sure it is loaded.
+  ensureExams();
   return pick(getSchool());
 }
 
@@ -65,6 +69,8 @@ export const getClassAttendance = () => load(classAttendance);
 
 export const getStaffToday = () => load((s) => staffToday(s, coverFor));
 
-export const getExams = () => load(() => exams);
+export const getExams = () => load(() => examsNow());
+/** Days with an exam paper, for the calendar. */
+export const getExamDays = () => load(() => examDaysNow());
 
 export const getNotices = () => load(() => notices);

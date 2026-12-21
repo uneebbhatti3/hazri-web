@@ -369,7 +369,14 @@ export async function ResultsTab({ id }: { id: string }) {
           <TableBody>
             {r.exams.map((e) => (
               <TableRow key={e.id}>
-                <TableCell className="font-medium">{e.name}</TableCell>
+                <TableCell className="font-medium">
+                  <Link
+                    href={`/exams/${e.id}?card=${id}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {e.name}
+                  </Link>
+                </TableCell>
                 <TableCell>
                   {format.dateTime(new Date(`${e.date}T12:00:00Z`), {
                     day: "numeric",
