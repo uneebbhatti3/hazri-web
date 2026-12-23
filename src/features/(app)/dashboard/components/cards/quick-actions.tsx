@@ -38,8 +38,8 @@ const ACTIONS: readonly {
   {
     key: "sendNotice",
     icon: Megaphone,
-    href: "/notices",
-    permission: "notices.send",
+    href: "/notices?create=1",
+    permission: "notices.create",
   },
 ];
 

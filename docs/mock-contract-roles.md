@@ -30,10 +30,19 @@ Hiding a link, a button or a page in the UI does not protect anything. The API m
 
 - Every permission other than a module's view permission needs that module's view permission. Allowing one allows what it needs. Removing a view permission removes what depends on it.
 - `attendance.edit_past` also needs `attendance.mark`.
-- Reserved, owner only, never given to another role: `staff.view_salary`, `roles.view`, `roles.manage`, `users.view`, `users.manage`, `audit.view`.
-- Sensitive, a change that grants one needs an explicit confirmation: `students.view_sensitive`, `students.withdraw`, `attendance.edit_past`, `fees.adjust`, `fees.cancel_challan`, `fees.void_receipt`, `fees.view_staff_breakdown`, `exams.correct_marks`, `exams.unpublish`, `staff.manage`, `staff.view_salary`.
+- Reserved, owner only, never given to another role: `staff.view_salary`, `roles.view`, `roles.manage`, `users.view`, `users.manage`, `audit.view`, `notices.target_by_dues`.
+- Sensitive, a change that grants one needs an explicit confirmation: `students.view_sensitive`, `students.withdraw`, `attendance.edit_past`, `fees.adjust`, `fees.cancel_challan`, `fees.void_receipt`, `fees.view_staff_breakdown`, `exams.correct_marks`, `exams.unpublish`, `staff.manage`, `staff.view_salary`, `notices.target_by_dues`, `notices.view_read_status`, `notices.export_recipients`.
 - Owner, Student and Parent cannot be edited. Principal, Teacher and Accountant can be, and can be reset to default.
 - A custom role sees data of the whole school. Data scope is not editable.
+
+## Notices permissions
+
+Added with the notices page (`docs/mock-contract-notices.md`): `notices.create`, `notices.update`, `notices.publish`, `notices.delete`, `notices.target_by_dues`, `notices.view_read_status`, `notices.export_recipients`. `notices.send` stays as it was; Owner and Principal still hold it.
+
+- Every system role has `notices.view`, so every role can read the notices addressed to it.
+- Owner has all of them. Principal has all except `notices.target_by_dues`, which is owner only (it targets parents by what they owe).
+- Teacher, Accountant, Student and Parent have none of the manage keys, so they see the reader board and never the manager layout.
+- A custom role needs `notices.create` to get the manager layout. Without it the role is a reader (its audience group is "other staff").
 
 ## Accounts
 

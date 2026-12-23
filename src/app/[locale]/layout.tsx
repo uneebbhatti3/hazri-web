@@ -90,6 +90,7 @@ export default async function LocaleLayout({
     Exams: messages.Exams,
     Staff: messages.Staff,
     Roles: messages.Roles,
+    Notices: messages.Notices,
     Forbidden: messages.Forbidden,
   };
   // The Urdu font variables are attached to Urdu pages only.

@@ -188,13 +188,6 @@ export type Exam = {
   passed?: number;
 };
 
-type Notice = {
-  id: string;
-  title: string;
-  audience: "everyone" | "parents" | "staff";
-  sentOn: string;
-};
-
 // ---------------------------------------------------------------------------
 // The school
 // ---------------------------------------------------------------------------
@@ -486,39 +479,6 @@ export const examsNow = (): readonly Exam[] => examsView()?.list ?? seedExams;
 /** Days with a paper, for the calendar. */
 export const examDaysNow = (): readonly string[] =>
   examsView()?.days ?? seedExams.map((e) => e.date);
-
-export const notices: readonly Notice[] = [
-  {
-    id: "n-142",
-    title: "Winter vacation from 22 December to 2 January",
-    audience: "everyone",
-    sentOn: "2026-12-10",
-  },
-  {
-    id: "n-141",
-    title: "Second term date sheet for classes 6 to 10",
-    audience: "parents",
-    sentOn: "2026-12-08",
-  },
-  {
-    id: "n-140",
-    title: "Staff meeting on Friday after school",
-    audience: "staff",
-    sentOn: "2026-12-04",
-  },
-  {
-    id: "n-139",
-    title: "December fee challans issued",
-    audience: "parents",
-    sentOn: "2026-12-01",
-  },
-  {
-    id: "n-138",
-    title: "Parent-teacher meeting for classes 1 to 5",
-    audience: "parents",
-    sentOn: "2026-11-28",
-  },
-];
 
 export function buildSchool() {
   const [current, previous] = academicYears;
