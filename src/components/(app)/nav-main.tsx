@@ -34,6 +34,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
+import { canOpen, routeOf } from "@/config/routes";
 import { Link, usePathname } from "@/i18n/navigation";
 
 type Label = keyof Messages["AppNav"];
@@ -86,7 +87,7 @@ const navGroups: readonly { label: Label; links: readonly NavLink[] }[] = [
     label: "hr",
     links: [
       { href: "/staff", label: "staff", icon: Users },
-      { href: "/settings/roles", label: "roles", icon: ShieldCheck },
+      { href: "/roles", label: "roles", icon: ShieldCheck },
     ],
   },
   {
@@ -114,13 +115,32 @@ const navGroups: readonly { label: Label; links: readonly NavLink[] }[] = [
   },
 ];
 
-export function NavMain() {
+/** Hides what the session's role cannot open. Pages missing from the route config stay visible. */
+function visibleGroups(granted: ReadonlySet<string>) {
+  const shown = (href: string) => canOpen(routeOf(href), granted);
+  return navGroups
+    .map((group) => ({
+      ...group,
+      links: group.links
+        .map((link) =>
+          link.items
+            ? { ...link, items: link.items.filter((sub) => shown(sub.href)) }
+            : link,
+        )
+        .filter((link) =>
+          link.items ? link.items.length > 0 : shown(link.href!),
+        ),
+    }))
+    .filter((group) => group.links.length > 0);
+}
+
+export function NavMain({ granted }: { granted: readonly string[] }) {
   const t = useTranslations("AppNav");
   const pathname = usePathname();
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
-  return navGroups.map((group) => (
+  return visibleGroups(new Set(granted)).map((group) => (
     <SidebarGroup key={group.label}>
       <SidebarGroupLabel className="text-[11px] font-semibold tracking-wider uppercase">
         {t(group.label)}

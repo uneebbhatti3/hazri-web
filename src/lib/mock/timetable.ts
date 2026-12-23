@@ -709,6 +709,58 @@ export function coverFor(teacherId: string) {
   };
 }
 
+/** A teacher's periods on a date's weekday, and how many have no substitute that date. Used by staff leave and attendance. */
+export function periodsOn(teacherId: string, date: string) {
+  const st = state();
+  const day = dayOf(date);
+  if (!day) return { total: 0, uncovered: 0 };
+  const clock = now();
+  if (date === clock.date) ensureSeeded(date);
+  const mine = liveSlots(st, peekSections()).filter(
+    (s) => s.day === day && s.teacherId === teacherId,
+  );
+  return {
+    total: mine.length,
+    uncovered: mine.filter((s) => !subOf(st, date, s)).length,
+  };
+}
+
+/** Everything the staff profile and the end-of-employment impact need about one teacher's timetable. */
+export function teachingOf(teacherId: string) {
+  const st = state();
+  const sections = peekSections();
+  const mine = liveSlots(st, sections).filter((s) => s.teacherId === teacherId);
+  const lessons = new Map<
+    string,
+    { sectionId: string; label: string; subject: string; periods: number }
+  >();
+  for (const s of mine) {
+    const key = `${s.sectionId}|${s.subject}`;
+    const row = lessons.get(key) ?? {
+      sectionId: s.sectionId,
+      label: sections.find((x) => x.id === s.sectionId)!.label,
+      subject: s.subject,
+      periods: 0,
+    };
+    row.periods++;
+    lessons.set(key, row);
+  }
+  return {
+    weeklyPeriods: mine.length,
+    byDay: DAYS.map((day) => ({
+      day,
+      periods: mine.filter((s) => s.day === day).length,
+    })),
+    lessons: [...lessons.values()].sort(
+      (a, b) =>
+        a.label.localeCompare(b.label) || a.subject.localeCompare(b.subject),
+    ),
+    classTeacherOf: sections
+      .filter((x) => x.teacherId === teacherId)
+      .map((x) => ({ id: x.id, label: x.label })),
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Async client (the mock adapter)
 // ---------------------------------------------------------------------------

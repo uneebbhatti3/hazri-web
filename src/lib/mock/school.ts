@@ -19,6 +19,7 @@ import {
 } from "./attendance-core.ts";
 import { lastSchoolDays } from "./calendar.ts";
 import { isoDate, pad, rand } from "./random.ts";
+import { core, isActive, pendingLeaveCount, statusOn } from "./staff-status.ts";
 import { SNAPSHOT_AT, TODAY } from "./today.ts";
 export { SNAPSHOT_AT, TODAY };
 /** Monthly fee invoices fall due on this day of the month. */
@@ -237,6 +238,9 @@ const LAST = [
   "Anwar",
   "Mirza",
 ];
+/** The first names alternate girl, boy in FIRST, so the first name gives the gender. */
+export const genderOfName = (name: string): "male" | "female" =>
+  FIRST.indexOf(name.split(" ")[0]!) % 2 === 0 ? "female" : "male";
 const nameOf = (a: number, b: number) =>
   `${FIRST[a % FIRST.length]} ${LAST[b % LAST.length]}`;
 
@@ -431,25 +435,6 @@ const STAFF_ROSTER: readonly Omit<StaffMember, "status" | "substitute">[] = [
   })),
 ];
 
-/** Who is not in today. Everyone else is present. Who covers an absent teacher comes from the timetable. */
-const STAFF_AWAY: Record<string, { status: StaffStatus }> = {
-  "t-04": { status: "leave" },
-  "t-11": { status: "absent" },
-  "t-17": { status: "leave" },
-  "t-23": { status: "absent" },
-  "t-30": { status: "absent" },
-  "t-38": { status: "absent" },
-  "a-02": { status: "leave" },
-  "g-03": { status: "absent" },
-};
-
-/** Leave requests waiting for approval. */
-export const leaveRequests = [
-  { id: "lr-31", staffId: "t-06", from: "2026-12-14", to: "2026-12-15" },
-  { id: "lr-32", staffId: "t-27", from: "2026-12-16", to: "2026-12-16" },
-  { id: "lr-33", staffId: "o-03", from: "2026-12-18", to: "2026-12-19" },
-] as const;
-
 /** The exams the dashboard first shows. exams.ts replaces them with its own view once it is loaded (see examsNow). */
 const seedExams: readonly Exam[] = [
   {
@@ -557,11 +542,16 @@ export function buildSchool() {
     11,
     null,
   );
-  const staff: StaffMember[] = STAFF_ROSTER.map((m) => ({
-    ...m,
-    status: STAFF_AWAY[m.id]?.status ?? "present",
-    substitute: null,
-  }));
+  // A person's status today is read live from the staff source, so a change there shows everywhere.
+  const staff: StaffMember[] = STAFF_ROSTER.map((m) =>
+    Object.defineProperty({ ...m, substitute: null } as StaffMember, "status", {
+      enumerable: true,
+      get: (): StaffStatus => {
+        const s = statusOn(m.id, TODAY);
+        return s === "leave" || s === "absent" ? s : "present";
+      },
+    }),
+  );
   return {
     classes,
     classById,
@@ -740,7 +730,10 @@ export type Cover = (teacherId: string) => {
 
 export function staffToday(s: School, cover?: Cover) {
   const nameById = new Map(s.staff.map((m) => [m.id, m.name]));
-  const away = s.staff
+  const roster = s.staff.filter((m) => isActive(m.id));
+  const added = [...core().joined.keys()].filter(isActive);
+  const addedNow = added.map((id) => statusOn(id, TODAY));
+  const away = roster
     .filter((m) => m.status !== "present")
     .map((m) => {
       const c = cover?.(m.id);
@@ -752,12 +745,18 @@ export function staffToday(s: School, cover?: Cover) {
       };
     });
   return {
-    total: s.staff.length,
-    present: s.staff.filter((m) => m.status === "present").length,
-    leave: s.staff.filter((m) => m.status === "leave").length,
-    absent: s.staff.filter((m) => m.status === "absent").length,
+    total: roster.length + added.length,
+    present:
+      roster.filter((m) => m.status === "present").length +
+      addedNow.filter((x) => x === "present" || x === "late").length,
+    leave:
+      roster.filter((m) => m.status === "leave").length +
+      addedNow.filter((x) => x === "leave").length,
+    absent:
+      roster.filter((m) => m.status === "absent").length +
+      addedNow.filter((x) => x === "absent").length,
     away,
-    pendingLeave: leaveRequests.length,
+    pendingLeave: pendingLeaveCount(),
     uncovered: away.filter(
       (m) => m.role === "teacher" && m.status === "absent" && !m.covered,
     ).length,
@@ -819,11 +818,15 @@ export function kpis(s: School) {
 
 /** People and classes at the school, for the overview cards. */
 export function headcount(s: School) {
-  const teachers = s.staff.filter((m) => m.role === "teacher").length;
+  const roster = s.staff.filter((m) => isActive(m.id));
+  const joined = [...core().joined.entries()].filter(([id]) => isActive(id));
+  const teachers =
+    roster.filter((m) => m.role === "teacher").length +
+    joined.filter(([, j]) => j.teacher).length;
   return {
     students: s.students.length,
     teachers,
-    staff: s.staff.length - teachers,
+    staff: roster.length + joined.length - teachers,
     classes: s.classes.length,
   };
 }

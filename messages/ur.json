@@ -3840,5 +3840,1103 @@
       "attentionNone": "کسی طالب علم پر توجہ درکار نہیں۔",
       "failedIn": "فیل: {subjects}"
     }
+  },
+  "Staff": {
+    "title": "عملہ",
+    "description": "اسکول میں کام کرنے والا ہر فرد: ان کے عہدے، حاضری، چھٹی اور کلاسیں۔",
+    "noAccessTitle": "آپ عملہ نہیں دیکھ سکتے",
+    "noAccessDescription": "عملے کے صفحات کی رسائی کے لیے مالک سے رابطہ کریں۔",
+    "views": {
+      "directory": "فہرست",
+      "attendance": "حاضری",
+      "leave": "چھٹی"
+    },
+    "actions": {
+      "add": "عملہ شامل کریں",
+      "mark": "حاضری لگائیں",
+      "record": "چھٹی درج کریں"
+    },
+    "summary": {
+      "label": "عملے کا خلاصہ",
+      "active": "موجودہ عملہ",
+      "activeDetail": "{teachers} اساتذہ اور {others} دیگر۔ ہر استاد کے لیے {ratio} طلبہ۔",
+      "inToday": "آج حاضر",
+      "inTodayDetail": "{leave} چھٹی پر، {absent} غیر حاضر",
+      "incomplete": "نامکمل ریکارڈ",
+      "incompleteDetail": "شناختی کارڈ یا ہنگامی رابطہ درج نہیں",
+      "contracts": "جلد ختم ہونے والے معاہدے",
+      "contractsDetail": "30 دن کے اندر ختم"
+    },
+    "status": {
+      "present": "حاضر",
+      "late": "دیر سے",
+      "absent": "غیر حاضر",
+      "leave": "چھٹی پر",
+      "notMarked": "حاضری نہیں لگی"
+    },
+    "toolbar": {
+      "search": "نام، عہدے یا فون سے تلاش کریں",
+      "category": "زمرہ",
+      "designation": "عہدہ",
+      "department": "شعبہ",
+      "type": "ملازمت کی قسم",
+      "status": "حیثیت",
+      "today": "آج",
+      "flag": "ریکارڈ",
+      "sort": "ترتیب",
+      "direction": "سمت",
+      "asc": "بڑھتی ہوئی",
+      "desc": "گھٹتی ہوئی",
+      "allDesignations": "تمام عہدے",
+      "allDepartments": "تمام شعبے",
+      "categories": {
+        "all": "تمام زمرے",
+        "teacher": "اساتذہ",
+        "administration": "انتظامیہ",
+        "support": "معاون عملہ"
+      },
+      "types": {
+        "all": "تمام اقسام",
+        "full_time": "کل وقتی",
+        "part_time": "جز وقتی",
+        "contract": "معاہدہ"
+      },
+      "statuses": {
+        "active": "موجودہ",
+        "former": "سابق",
+        "all": "موجودہ اور سابق"
+      },
+      "todayOptions": {
+        "all": "آج کوئی بھی",
+        "in": "آج حاضر",
+        "present": "حاضر",
+        "late": "دیر سے",
+        "absent": "غیر حاضر",
+        "leave": "چھٹی پر",
+        "notMarked": "حاضری نہیں لگی"
+      },
+      "flags": {
+        "all": "تمام ریکارڈ",
+        "incomplete": "نامکمل",
+        "contract": "جلد ختم ہونے والا معاہدہ"
+      },
+      "sorts": {
+        "name": "نام",
+        "designation": "عہدہ",
+        "joined": "شمولیت",
+        "absences": "غیر حاضریاں"
+      }
+    },
+    "directory": {
+      "title": "عملے کی فہرست",
+      "name": "نام",
+      "role": "عہدہ",
+      "type": "ملازمت",
+      "joined": "شمولیت",
+      "today": "آج",
+      "absences": "پچھلے 60 دن",
+      "record": "ریکارڈ",
+      "types": {
+        "full_time": "کل وقتی",
+        "part_time": "جز وقتی",
+        "contract": "معاہدہ"
+      },
+      "categories": {
+        "teacher": "استاد",
+        "administration": "انتظامیہ",
+        "support": "معاون عملہ"
+      },
+      "contractEnds": "{date} کو ختم",
+      "left": "{date} کو رخصت",
+      "absencesValue": "{absent} غیر حاضر، {late} دیر سے",
+      "missing": {
+        "cnic": "شناختی کارڈ نہیں",
+        "emergency": "ہنگامی رابطہ نہیں"
+      },
+      "complete": "مکمل",
+      "pages": "صفحات",
+      "showing": "{total} میں سے {from} تا {to}",
+      "previous": "پچھلا",
+      "next": "اگلا",
+      "pageOf": "صفحہ {page} از {pages}",
+      "noResultsTitle": "کوئی عملہ نہیں ملا",
+      "noResultsDescription": "کوئی اور تلاش آزمائیں یا فلٹر صاف کریں۔",
+      "clearFilters": "فلٹر صاف کریں"
+    },
+    "attendance": {
+      "subs": {
+        "day": "دن",
+        "register": "رجسٹر"
+      },
+      "previousDay": "پچھلا تدریسی دن",
+      "nextDay": "اگلا تدریسی دن",
+      "previousMonth": "پچھلا مہینہ",
+      "nextMonth": "اگلا مہینہ",
+      "sunday": "اتوار",
+      "statusFilter": "حیثیت",
+      "summary": "دن کی عملے کی حاضری",
+      "in": "حاضر",
+      "inDetail": "{total} میں سے حاضر یا دیر سے",
+      "late": "دیر سے",
+      "lateDetail": "گھنٹی کے بعد پہنچے",
+      "absent": "غیر حاضر",
+      "absentDetail": "حاضر نہیں، چھٹی نہیں",
+      "leave": "چھٹی پر",
+      "leaveDetail": "منظور شدہ چھٹی",
+      "notMarked": "حاضری نہیں لگی",
+      "notMarkedDetail": "حاضری لگنا باقی ہے",
+      "dayTitle": "آج کا عملہ",
+      "closedTitle": "اس دن اسکول بند ہے",
+      "closedDescription": "{reason}۔ عملے کی حاضری نہیں لگتی۔",
+      "noResultsTitle": "کوئی نہیں ملا",
+      "noResultsDescription": "مزید دیکھنے کے لیے کوئی اور حیثیت چنیں۔",
+      "person": "نام",
+      "statusColumn": "حیثیت",
+      "classes": "کلاسیں",
+      "markedBy": "حاضری لگانے والا",
+      "owner": "مالک",
+      "edited": "ترمیم شدہ",
+      "coveredBy": "{name} نے سنبھالا",
+      "uncovered": "{periods} میں سے {uncovered} پیریڈ بغیر متبادل",
+      "periodsCovered": "{periods} پیریڈ، متبادل موجود",
+      "frequentTitle": "اکثر غیر حاضر یا دیر سے",
+      "frequentDescription": "پچھلے {days} تدریسی دنوں میں {absences} یا زیادہ غیر حاضریاں، یا {lates} یا زیادہ تاخیر۔",
+      "frequentNone": "کوئی اکثر غیر حاضر یا دیر سے نہیں آتا۔",
+      "frequentCounts": "{absent} غیر حاضر، {late} دیر سے",
+      "registerTitle": "عملے کا رجسٹر",
+      "registerFor": "{month} کا رجسٹر",
+      "legend": {
+        "present": "حاضر",
+        "late": "دیر سے",
+        "absent": "غیر حاضر",
+        "leave": "چھٹی پر",
+        "notMarked": "حاضری نہیں لگی"
+      },
+      "absentShort": "غیر حاضر",
+      "lateShort": "دیر",
+      "leaveShort": "چھٹی"
+    },
+    "leave": {
+      "summary": "چھٹی کا خلاصہ",
+      "waiting": "فیصلے کے منتظر",
+      "waitingDetail": "منظور یا مسترد کرنے کی درخواستیں",
+      "costTitle": "بغیر متبادل رہ جانے والے پیریڈ",
+      "costDetail": "اگر تمام منتظر درخواستیں منظور ہو جائیں",
+      "onLeaveToday": "آج چھٹی پر",
+      "onLeaveTodayDetail": "منظور شدہ چھٹی کے ساتھ",
+      "title": "چھٹی کی درخواستیں",
+      "person": "نام",
+      "type": "قسم",
+      "dates": "تاریخیں",
+      "reason": "وجہ",
+      "statusColumn": "حیثیت",
+      "cost": "منظور ہونے پر",
+      "actions": "کارروائیاں",
+      "types": {
+        "casual": "اتفاقیہ",
+        "sick": "بیماری",
+        "annual": "سالانہ",
+        "unpaid": "بغیر تنخواہ"
+      },
+      "statuses": {
+        "pending": "منتظر",
+        "approved": "منظور",
+        "rejected": "مسترد",
+        "cancelled": "منسوخ"
+      },
+      "days": "{count} تدریسی دن",
+      "uncovered": "{count} پیریڈ بغیر متبادل",
+      "noCost": "کوئی کلاس متاثر نہیں",
+      "review": "جائزہ لیں",
+      "viewRequest": "دیکھیں",
+      "emptyTitle": "چھٹی کی کوئی درخواست نہیں",
+      "emptyDescription": "ان فلٹرز سے کچھ نہیں ملا۔",
+      "statusFilter": "حیثیت",
+      "typeFilter": "چھٹی کی قسم",
+      "monthFilter": "مہینہ",
+      "allMonths": "کوئی بھی مہینہ",
+      "statusOptions": {
+        "all": "تمام حیثیتیں",
+        "pending": "منتظر",
+        "approved": "منظور",
+        "rejected": "مسترد",
+        "cancelled": "منسوخ"
+      },
+      "typeOptions": {
+        "all": "تمام اقسام",
+        "casual": "اتفاقیہ",
+        "sick": "بیماری",
+        "annual": "سالانہ",
+        "unpaid": "بغیر تنخواہ"
+      }
+    },
+    "sheet": {
+      "addTitle": "عملہ شامل کریں",
+      "editTitle": "عملے کی تدوین",
+      "addDescription": "اسکول میں کام کرنے والے نئے فرد کو شامل کریں۔",
+      "editDescription": "اس فرد کی تفصیلات تبدیل کریں۔",
+      "savedAdd": "{name} عملے میں شامل ہو گئے۔",
+      "savedEdit": "{name} کی تفصیلات اپڈیٹ ہو گئیں۔",
+      "personal": "ذاتی تفصیلات",
+      "name": "پورا نام",
+      "gender": "جنس",
+      "genders": {
+        "male": "مرد",
+        "female": "عورت"
+      },
+      "dob": "تاریخ پیدائش",
+      "phone": "فون",
+      "email": "ای میل (اختیاری)",
+      "cnic": "شناختی کارڈ (اختیاری)",
+      "address": "پتہ",
+      "emergency": "ہنگامی رابطہ",
+      "emergencyName": "نام",
+      "emergencyPhone": "فون",
+      "job": "ملازمت",
+      "category": "زمرہ",
+      "designation": "عہدہ",
+      "department": "شعبہ",
+      "employmentType": "ملازمت کی قسم",
+      "joinedOn": "شمولیت کی تاریخ",
+      "contractEndsOn": "معاہدہ ختم ہونے کی تاریخ",
+      "qualification": "تعلیمی قابلیت",
+      "experienceYears": "تجربہ (سال)",
+      "salary": "ماہانہ تنخواہ (روپے)",
+      "subjects": "جو مضامین پڑھا سکتے ہیں",
+      "subjectsHint": "ریاضی، طبیعیات",
+      "save": "تبدیلیاں محفوظ کریں",
+      "add": "عملہ شامل کریں"
+    },
+    "mark": {
+      "title": "عملے کی حاضری لگائیں",
+      "description": "{date}۔ منظور شدہ چھٹی والے فہرست میں نہیں ہیں۔",
+      "unmarked": "{count} کی حاضری ابھی نہیں لگی",
+      "allPresent": "باقی سب کو حاضر لگائیں",
+      "note": "{name} کے لیے نوٹ",
+      "notePlaceholder": "نوٹ (اختیاری)",
+      "saved": "{count} افراد کی حاضری محفوظ ہو گئی۔",
+      "cancel": "منسوخ کریں",
+      "saving": "محفوظ ہو رہا ہے",
+      "save": "حاضری محفوظ کریں"
+    },
+    "record": {
+      "title": "چھٹی درج کریں",
+      "description": "عملے کے رکن کو دی گئی چھٹی درج کریں۔ یہ منظور شدہ شمار ہوگی۔",
+      "person": "عملے کا رکن",
+      "choosePerson": "کسی کو چنیں",
+      "type": "چھٹی کی قسم",
+      "types": {
+        "casual": "اتفاقیہ",
+        "sick": "بیماری",
+        "annual": "سالانہ",
+        "unpaid": "بغیر تنخواہ"
+      },
+      "balance": "اس سال {allowed} میں سے {left} دن باقی",
+      "from": "از",
+      "to": "تا",
+      "days": "{count} تدریسی دن",
+      "reason": "وجہ",
+      "save": "چھٹی درج کریں",
+      "saved": "چھٹی درج ہو گئی۔"
+    },
+    "request": {
+      "title": "چھٹی کی درخواست",
+      "description": "چھٹی کی تفصیل، اس سے خالی رہ جانے والے پیریڈ اور فیصلہ۔",
+      "notFound": "یہ درخواست اب موجود نہیں۔",
+      "person": "نام",
+      "type": "قسم",
+      "dates": "تاریخیں",
+      "reason": "وجہ",
+      "status": "حیثیت",
+      "decided": "فیصلہ",
+      "decidedBy": "{name}، {date} کو",
+      "owner": "مالک",
+      "balance": "{type} چھٹی: اس سال {allowed} میں سے {left} دن باقی۔",
+      "costTitle": "منظوری سے بغیر متبادل رہ جانے والے پیریڈ",
+      "noCost": "کوئی کلاس متاثر نہیں ہوتی۔",
+      "cost": "{count} پیریڈ کا کوئی متبادل نہیں۔",
+      "costDay": "{date}: {count} پیریڈ",
+      "clash": "اسی شعبے کے یہ لوگ بھی غیر حاضر ہوں گے: {names}۔",
+      "own": "آپ اپنی چھٹی کا فیصلہ نہیں کر سکتے۔ کسی اور کو کرنا ہوگا۔",
+      "comment": "تبصرہ",
+      "commentHint": "مسترد کرتے وقت ضروری ہے۔",
+      "reject": "مسترد کریں",
+      "approve": "منظور کریں",
+      "approved": "چھٹی منظور ہو گئی۔",
+      "rejected": "چھٹی مسترد ہو گئی۔",
+      "cancelRequest": "درخواست واپس لیں",
+      "cancelled": "درخواست واپس لے لی گئی۔"
+    },
+    "end": {
+      "title": "{name} کی ملازمت ختم کریں",
+      "description": "وہ سابق عملے میں چلے جائیں گے۔ ان کا ریکارڈ، حاضری اور چھٹی محفوظ رہے گی۔",
+      "impactClassTeacher": "{sections} کے کلاس ٹیچر ہیں۔ ان سیکشنز کا کوئی کلاس ٹیچر نہیں رہے گا۔",
+      "impactPeriods": "{sections} سیکشن میں ہفتے کے {periods} پیریڈ پڑھاتے ہیں۔ انہیں ٹائم ٹیبل میں دوبارہ تفویض کریں۔",
+      "impactLeave": "{count} چھٹی کی درخواستیں منتظر ہیں اور واپس لے لی جائیں گی۔",
+      "date": "آخری دن",
+      "reason": "وجہ",
+      "reasons": {
+        "resigned": "استعفیٰ",
+        "retired": "ریٹائر",
+        "terminated": "برخاست",
+        "contract_ended": "معاہدہ ختم",
+        "other": "دیگر"
+      },
+      "notes": "نوٹس",
+      "confirm": "ملازمت ختم کریں",
+      "saved": "{name} اب سابق عملے میں ہیں۔",
+      "impactLogin": "ان کا لاگ اِن بند کر دیا جائے گا۔"
+    },
+    "dialog": {
+      "cancel": "منسوخ کریں",
+      "saving": "محفوظ ہو رہا ہے"
+    },
+    "errors": {
+      "notFound": "یہ ریکارڈ اب موجود نہیں۔",
+      "invalid": "تفصیلات دیکھ کر دوبارہ کوشش کریں۔",
+      "ownLeave": "کوئی اپنی چھٹی کا فیصلہ یا اندراج نہیں کر سکتا۔",
+      "notPending": "اس درخواست پر فیصلہ ہو چکا ہے۔",
+      "overBalance": "یہ اس سال کی باقی چھٹی ({detail} دن) سے زیادہ ہے۔",
+      "overlap": "یہ اسی فرد کی دوسری چھٹی سے ٹکراتی ہے۔",
+      "noSchoolDays": "ان تاریخوں میں کوئی تدریسی دن نہیں۔",
+      "futureDate": "یہ تاریخ مستقبل میں ہے۔",
+      "notSchoolDay": "یہ تاریخ تدریسی دن نہیں۔",
+      "ownEmployment": "آپ اپنی ملازمت ختم نہیں کر سکتے۔",
+      "alreadyFormer": "یہ فرد پہلے ہی سابق عملے میں ہے۔",
+      "forbidden": "آپ کو اس کی اجازت نہیں۔",
+      "required": "یہ ضروری ہے۔",
+      "tooLong": "یہ بہت لمبا ہے۔",
+      "phone": "اس شکل میں لکھیں: 0300-1234567۔",
+      "email": "درست ای میل لکھیں۔",
+      "cnic": "اس شکل میں لکھیں: 35202-1234567-1۔",
+      "number": "درست عدد لکھیں۔"
+    },
+    "profile": {
+      "tabs": {
+        "overview": "جائزہ",
+        "employment": "ملازمت",
+        "teaching": "تدریس",
+        "attendance": "حاضری",
+        "leave": "چھٹی"
+      },
+      "actions": {
+        "recordLeave": "چھٹی درج کریں",
+        "edit": "ترمیم",
+        "end": "ملازمت ختم کریں"
+      },
+      "formerBanner": "{date} کو رخصت ہوئے۔ وجہ: {reason}۔",
+      "incomplete": "نامکمل ریکارڈ",
+      "notFoundTitle": "عملے کا رکن نہیں ملا",
+      "notFoundDescription": "یہ فرد موجود نہیں یا ہٹا دیا گیا ہے۔",
+      "backToStaff": "عملے کی فہرست پر واپس",
+      "overview": {
+        "missing": "اس ریکارڈ میں درج نہیں: {fields}۔",
+        "fields": {
+          "cnic": "شناختی کارڈ",
+          "emergency": "ہنگامی رابطہ"
+        },
+        "contact": "رابطہ",
+        "phone": "فون",
+        "whatsapp": "واٹس ایپ",
+        "email": "ای میل",
+        "address": "پتہ",
+        "cnic": "شناختی کارڈ",
+        "notRecorded": "درج نہیں",
+        "emergency": "ہنگامی رابطہ",
+        "dob": "تاریخ پیدائش",
+        "gender": "جنس",
+        "genders": {
+          "male": "مرد",
+          "female": "عورت"
+        },
+        "yearTitle": "یہ تعلیمی سال",
+        "today": "آج",
+        "coveredBy": "کلاسیں {name} نے سنبھالیں",
+        "rate": "حاضری کی شرح",
+        "present": "حاضر",
+        "late": "دیر سے",
+        "absent": "غیر حاضر",
+        "leave": "چھٹی پر",
+        "schoolDays": "تدریسی دن",
+        "login": "ایپ لاگ ان",
+        "manageLogin": "سنبھالیں",
+        "inviteToApp": "ایپ میں مدعو کریں",
+        "loginStatuses": {
+          "active": "فعال",
+          "invited": "مدعو",
+          "deactivated": "بند",
+          "none": "لاگ ان نہیں"
+        }
+      },
+      "employment": {
+        "title": "ملازمت",
+        "designation": "عہدہ",
+        "department": "شعبہ",
+        "category": "زمرہ",
+        "type": "ملازمت کی قسم",
+        "joined": "شمولیت",
+        "service": "خدمت کی مدت",
+        "years": "{count} سال",
+        "contractEnds": "معاہدہ ختم",
+        "qualification": "تعلیمی قابلیت",
+        "experience": "تجربہ",
+        "salary": "ماہانہ تنخواہ",
+        "money": "{amount} روپے",
+        "ended": "رخصت",
+        "endReason": "وجہ",
+        "endNotes": "نوٹس",
+        "history": "تاریخ",
+        "noHistory": "اس ریکارڈ میں ابھی کوئی تبدیلی نہیں ہوئی۔",
+        "owner": "مالک",
+        "by": "{name}، {when}",
+        "audit": {
+          "attendance_marked": "{date} کی حاضری لگائی گئی",
+          "attendance_corrected": "{date} کی حاضری {from} سے بدل کر {to} کی گئی",
+          "leave_approved": "چھٹی منظور، {from} تا {to}",
+          "leave_rejected": "چھٹی مسترد، {from} تا {to}",
+          "leave_cancelled": "چھٹی واپس لی گئی، {from} تا {to}",
+          "leave_recorded": "چھٹی درج کی گئی، {from} تا {to}",
+          "staff_added": "عملے میں شامل کیا گیا",
+          "staff_updated": "تفصیلات اپڈیٹ کی گئیں",
+          "employment_ended": "{date} کو ملازمت ختم ہوئی۔ وجہ: {reason}"
+        }
+      },
+      "teaching": {
+        "workload": "کام کا بوجھ",
+        "perWeek": "پیریڈ فی ہفتہ",
+        "status": {
+          "under": "کم از کم {min} سے کم",
+          "ok": "{min} تا {max} کے اندر",
+          "over": "زیادہ سے زیادہ {max} سے زیادہ",
+          "none": "کوئی پیریڈ نہیں"
+        },
+        "days": {
+          "mon": "پیر",
+          "tue": "منگل",
+          "wed": "بدھ",
+          "thu": "جمعرات",
+          "fri": "جمعہ",
+          "sat": "ہفتہ"
+        },
+        "classTeacher": "کلاس ٹیچر",
+        "none": "کوئی نہیں",
+        "canTeach": "پڑھا سکتے ہیں",
+        "openTimetable": "ٹائم ٹیبل کھولیں",
+        "lessons": "اسباق",
+        "noLessons": "ٹائم ٹیبل میں کوئی سبق نہیں۔",
+        "section": "سیکشن",
+        "subject": "مضمون",
+        "periods": "پیریڈ"
+      },
+      "attendance": {
+        "previous": "پچھلا مہینہ",
+        "next": "اگلا مہینہ",
+        "none": "اس مہینے میں کوئی تدریسی دن نہیں۔",
+        "date": "تاریخ",
+        "status": "حیثیت",
+        "note": "نوٹ",
+        "edited": "ترمیم شدہ"
+      },
+      "leave": {
+        "balances": "اس سال کی چھٹی",
+        "type": "قسم",
+        "allowed": "اجازت",
+        "used": "استعمال",
+        "waiting": "منتظر",
+        "left": "باقی",
+        "unlimited": "کوئی حد نہیں",
+        "requests": "درخواستیں",
+        "none": "چھٹی کی کوئی درخواست نہیں۔"
+      }
+    }
+  },
+  "Roles": {
+    "title": "کردار اور رسائی",
+    "description": "طے کریں کہ کون کیا کر سکتا ہے اور کس کا اکاؤنٹ ہے۔",
+    "views": {
+      "roles": "کردار",
+      "matrix": "اجازتوں کا میٹرکس",
+      "people": "رسائی والے افراد",
+      "activity": "سرگرمی"
+    },
+    "actions": {
+      "createRole": "کردار بنائیں",
+      "invite": "صارف کو مدعو کریں"
+    },
+    "summary": {
+      "label": "رسائی کا خلاصہ",
+      "roles": "کردار",
+      "rolesDetail": "{system} پہلے سے موجود، {custom} اپنے بنائے ہوئے",
+      "people": "رسائی والے افراد",
+      "peopleDetail": "وہ اکاؤنٹ جو لاگ ان کر سکتے ہیں",
+      "invitations": "زیر التوا دعوتیں",
+      "invitationsNone": "کوئی منتظر نہیں",
+      "invitationsDetail": "مدعو، ابھی لاگ ان نہیں کیا",
+      "owners": "مالکان",
+      "ownersWarning": "صرف ایک مالک ہے۔ دوسرا شامل کریں تاکہ رسائی ضائع نہ ہو۔",
+      "ownersDetail": "مکمل رسائی والے افراد"
+    },
+    "attention": {
+      "title": "توجہ درکار",
+      "none": "کسی چیز پر توجہ درکار نہیں۔",
+      "singleOwner": "اسکول کا صرف ایک مالک ہے۔",
+      "stale": "{count, plural, one {# اکاؤنٹ} other {# اکاؤنٹ}} 60 دن سے زیادہ استعمال نہیں ہوئے۔",
+      "expiredInvitations": "{count, plural, one {# دعوت} other {# دعوتیں}} 7 دن سے زیادہ منتظر ہیں۔",
+      "formerWithAccess": "{count, plural, one {سابق عملے کے # فرد} other {سابق عملے کے # افراد}} کا اکاؤنٹ اب بھی فعال ہے۔"
+    },
+    "roles": {
+      "customTitle": "اپنے بنائے ہوئے کردار",
+      "noCustomTitle": "ابھی کوئی اپنا کردار نہیں",
+      "noCustomDescription": "ایسے افراد کے لیے کردار بنائیں جنہیں پرنسپل سے کم اختیار چاہیے، جیسے فرنٹ ڈیسک کلرک۔",
+      "systemNames": {
+        "owner": "مالک",
+        "principal": "پرنسپل",
+        "teacher": "استاد",
+        "accountant": "اکاؤنٹنٹ",
+        "student": "طالب علم",
+        "parent": "سرپرست"
+      },
+      "systemDescriptions": {
+        "owner": "ہر چیز تک مکمل رسائی، بشمول کردار اور صارفین۔",
+        "principal": "روزمرہ اسکول چلاتا ہے۔ تنخواہیں نہیں دیکھ سکتا اور رسائی نہیں سنبھال سکتا۔",
+        "teacher": "اپنے سیکشنز کی حاضری لگاتا اور نمبر درج کرتا ہے۔",
+        "accountant": "فیس، چالان اور رسیدیں سنبھالتا ہے۔",
+        "student": "اپنی حاضری، نتیجہ اور فیس دیکھتا ہے۔",
+        "parent": "اپنے ہر بچے کے لیے یہی کچھ دیکھتا ہے۔"
+      },
+      "system": "پہلے سے موجود",
+      "custom": "اپنا بنایا ہوا",
+      "modified": "ڈیفالٹ سے بدلا ہوا",
+      "people": "{count, plural, =0 {کسی کے پاس یہ کردار نہیں} one {# فرد} other {# افراد}}",
+      "permissions": "{total} میں سے {granted} اجازتیں",
+      "scope": {
+        "all": "پورے اسکول کا ڈیٹا دیکھتا ہے",
+        "sections": "اپنے سیکشنز کا ڈیٹا دیکھتا ہے",
+        "children": "اپنے بچوں کا ڈیٹا دیکھتا ہے",
+        "self": "صرف اپنا ڈیٹا دیکھتا ہے"
+      },
+      "view": "دیکھیں",
+      "edit": "اجازتیں بدلیں",
+      "duplicate": "نقل بنائیں",
+      "duplicated": "کردار کی نقل بن گئی۔",
+      "delete": "حذف کریں",
+      "deleteBlocked": "{count, plural, one {# فرد} other {# افراد}} کے پاس یہ کردار ہے۔ پہلے انہیں دوسرے کردار میں منتقل کریں۔"
+    },
+    "matrix": {
+      "title": "اجازتوں کا میٹرکس",
+      "permission": "اجازت",
+      "key": "کلید",
+      "yes": "ہاں",
+      "no": "نہیں",
+      "people": "{count, plural, one {# فرد} other {# افراد}}",
+      "dataScope": "ڈیٹا کا دائرہ",
+      "allModules": "تمام شعبے",
+      "search": "اجازتیں تلاش کریں",
+      "module": "شعبہ",
+      "sensitiveOnly": "صرف حساس",
+      "differOnly": "جہاں کردار مختلف ہیں",
+      "export": "CSV برآمد کریں",
+      "whoCan": "یہ کون کر سکتا ہے؟",
+      "whoCanHint": "کوئی اجازت چنیں تاکہ دیکھ سکیں کن کرداروں کے پاس ہے۔",
+      "whoCanNone": "کسی کردار کے پاس یہ اجازت نہیں۔",
+      "whoCanRole": "{role} ({count, plural, one {# فرد} other {# افراد}})",
+      "noResultsTitle": "کوئی اجازت نہیں ملی",
+      "noResultsDescription": "مزید دیکھنے کے لیے فلٹر بدلیں۔",
+      "cellYes": "{role} کر سکتا ہے: {permission}۔ کردار کھولیں۔",
+      "cellNo": "{role} نہیں کر سکتا: {permission}۔ کردار کھولیں۔"
+    },
+    "people": {
+      "title": "رسائی والے افراد",
+      "person": "فرد",
+      "role": "کردار",
+      "status": "حالت",
+      "lastActive": "آخری بار فعال",
+      "actions": "اقدامات",
+      "you": "آپ",
+      "linkedStaff": "عملے کا رکن",
+      "notStaff": "عملے کی فہرست میں نہیں",
+      "statuses": {
+        "invited": "مدعو",
+        "active": "فعال",
+        "deactivated": "بند"
+      },
+      "expired": "دعوت کی مدت ختم",
+      "stale": "60 دن سے زیادہ استعمال نہیں ہوا",
+      "never": "کبھی نہیں",
+      "noResultsTitle": "کوئی نہیں ملا",
+      "noResultsDescription": "فلٹر بدلیں یا ہٹائیں۔",
+      "clearFilters": "فلٹر ہٹائیں",
+      "pages": "صفحات",
+      "showing": "{total} میں سے {from} تا {to} دکھائے جا رہے ہیں",
+      "previous": "پچھلا",
+      "next": "اگلا",
+      "pageOf": "صفحہ {page} از {pages}",
+      "changeRole": "کردار بدلیں",
+      "resend": "دعوت کی تجدید",
+      "reactivate": "دوبارہ فعال کریں",
+      "deactivate": "بند کریں",
+      "staffRecord": "عملے کا ریکارڈ",
+      "search": "افراد تلاش کریں",
+      "allRoles": "تمام کردار",
+      "allStatuses": "تمام حالتیں",
+      "anyActivity": "کوئی بھی سرگرمی",
+      "flagStale": "60 دن سے استعمال نہیں",
+      "flagExpired": "دعوت کی مدت ختم",
+      "export": "CSV برآمد کریں",
+      "email": "ای میل",
+      "activity": "سرگرمی"
+    },
+    "activity": {
+      "title": "سرگرمی",
+      "noResultsTitle": "کوئی سرگرمی نہیں ملی",
+      "noResultsDescription": "فلٹر بدلیں یا ہٹائیں۔",
+      "events": {
+        "role_created": "نے کردار {target} بنایا۔",
+        "role_renamed": "نے ایک کردار کا نام {target} رکھا۔",
+        "role_duplicated": "نے {from} کی نقل {target} کے نام سے بنائی۔",
+        "role_deleted": "نے کردار {target} حذف کیا۔",
+        "role_permissions_changed": "نے {target} کی اجازتیں بدلیں۔",
+        "role_reset": "نے {target} کو ڈیفالٹ اجازتوں پر لوٹایا۔",
+        "user_invited": "نے {target} کو {to} کے طور پر مدعو کیا۔",
+        "invitation_renewed": "نے {target} کی دعوت کی تجدید کی۔",
+        "user_role_changed": "نے {target} کا کردار {from} سے {to} کیا۔",
+        "user_deactivated": "نے {target} کو بند کیا۔",
+        "user_reactivated": "نے {target} کو دوبارہ فعال کیا۔"
+      },
+      "types": {
+        "role_created": "کردار بنایا گیا",
+        "role_renamed": "کردار کا نام بدلا",
+        "role_duplicated": "کردار کی نقل بنی",
+        "role_deleted": "کردار حذف ہوا",
+        "role_permissions_changed": "اجازتیں بدلیں",
+        "role_reset": "کردار ڈیفالٹ پر لوٹا",
+        "user_invited": "صارف مدعو",
+        "invitation_renewed": "دعوت کی تجدید",
+        "user_role_changed": "کردار بدلا",
+        "user_deactivated": "صارف بند",
+        "user_reactivated": "صارف دوبارہ فعال"
+      },
+      "added": "شامل",
+      "removed": "ہٹایا",
+      "pages": "صفحات",
+      "total": "{total} واقعات",
+      "previous": "پچھلا",
+      "next": "اگلا",
+      "pageOf": "صفحہ {page} از {pages}",
+      "allTypes": "تمام واقعات",
+      "allActors": "سب",
+      "type": "واقعہ",
+      "actor": "کس نے کیا",
+      "from": "از",
+      "to": "تا",
+      "export": "CSV برآمد کریں",
+      "when": "کب",
+      "actorColumn": "کس نے کیا",
+      "action": "واقعہ",
+      "target": "کس کے بارے میں"
+    },
+    "permissions": {
+      "sensitive": "حساس",
+      "modules": {
+        "classes": "کلاسیں اور سیکشن",
+        "timetable": "ٹائم ٹیبل",
+        "students": "طلبہ",
+        "attendance": "حاضری",
+        "fees": "فیس",
+        "exams": "امتحانات اور نتائج",
+        "staff": "عملہ",
+        "notices": "نوٹس",
+        "access": "کردار اور رسائی"
+      },
+      "classes_view": {
+        "label": "کلاسیں دیکھنا",
+        "description": "کلاسیں اور سیکشن دیکھنا۔"
+      },
+      "classes_manage": {
+        "label": "کلاسیں سنبھالنا",
+        "description": "کلاسیں شامل، تبدیل اور ختم کرنا۔"
+      },
+      "sections_manage": {
+        "label": "سیکشن سنبھالنا",
+        "description": "سیکشن اور ان کی گنجائش شامل اور تبدیل کرنا۔"
+      },
+      "sections_assign_teacher": {
+        "label": "کلاس ٹیچر مقرر کرنا",
+        "description": "سیکشن کا کلاس ٹیچر چننا۔"
+      },
+      "timetable_view": {
+        "label": "ٹائم ٹیبل دیکھنا",
+        "description": "کلاسوں اور اساتذہ کے ٹائم ٹیبل دیکھنا۔"
+      },
+      "timetable_edit_slots": {
+        "label": "ٹائم ٹیبل کے خانے بدلنا",
+        "description": "ہر پیریڈ کا مضمون اور استاد بدلنا۔"
+      },
+      "timetable_assign_substitute": {
+        "label": "متبادل استاد لگانا",
+        "description": "غیر حاضر استاد کے پیریڈ کا انتظام کرنا۔"
+      },
+      "timetable_manage_timings": {
+        "label": "پیریڈ کے اوقات سنبھالنا",
+        "description": "پیریڈ کا آغاز اور اختتام بدلنا۔"
+      },
+      "students_view": {
+        "label": "طلبہ دیکھنا",
+        "description": "طلبہ کی فہرست اور پروفائل دیکھنا۔"
+      },
+      "students_create": {
+        "label": "داخلہ دینا",
+        "description": "نئے طلبہ شامل کرنا۔"
+      },
+      "students_update": {
+        "label": "طلبہ کی تفصیل بدلنا",
+        "description": "طالب علم کی تفصیل میں تبدیلی کرنا۔"
+      },
+      "students_change_section": {
+        "label": "سیکشن تبدیل کرنا",
+        "description": "طالب علم کو دوسرے سیکشن میں منتقل کرنا۔"
+      },
+      "students_withdraw": {
+        "label": "طالب علم کا اخراج",
+        "description": "طالب علم کو اسکول کے اندراج سے نکالنا۔"
+      },
+      "students_view_fees": {
+        "label": "طلبہ کی فیس دیکھنا",
+        "description": "طالب علم کی فیس کی صورتحال دیکھنا۔"
+      },
+      "students_view_guardian_contact": {
+        "label": "سرپرست کا رابطہ دیکھنا",
+        "description": "سرپرست کے فون نمبر دیکھنا۔"
+      },
+      "students_view_sensitive": {
+        "label": "حساس معلومات دیکھنا",
+        "description": "شناختی نمبر اور صحت کے نوٹ دیکھنا۔"
+      },
+      "attendance_view": {
+        "label": "حاضری دیکھنا",
+        "description": "کلاسوں کی حاضری دیکھنا۔"
+      },
+      "attendance_mark": {
+        "label": "حاضری لگانا",
+        "description": "آج کی حاضری لگانا۔"
+      },
+      "attendance_view_all": {
+        "label": "تمام کلاسوں کی حاضری",
+        "description": "صرف اپنی نہیں، ہر کلاس کی حاضری دیکھنا۔"
+      },
+      "attendance_edit_past": {
+        "label": "پرانی حاضری درست کرنا",
+        "description": "پچھلے دنوں کی حاضری بدلنا۔"
+      },
+      "attendance_export": {
+        "label": "حاضری برآمد کرنا",
+        "description": "حاضری کی رپورٹیں ڈاؤن لوڈ کرنا۔"
+      },
+      "fees_view": {
+        "label": "فیس دیکھنا",
+        "description": "چالان، رسیدیں اور واجبات دیکھنا۔"
+      },
+      "fees_collect": {
+        "label": "فیس وصول کرنا",
+        "description": "ادائیگی درج کرنا اور رسید جاری کرنا۔"
+      },
+      "fees_remind": {
+        "label": "فیس کی یاد دہانی",
+        "description": "سرپرستوں کو واجبات یاد دلانا۔"
+      },
+      "fees_generate_challans": {
+        "label": "چالان بنانا",
+        "description": "کسی مہینے کے چالان تیار کرنا۔"
+      },
+      "fees_adjust": {
+        "label": "فیس میں رعایت",
+        "description": "رعایت اور معافی دینا۔"
+      },
+      "fees_cancel_challan": {
+        "label": "چالان منسوخ کرنا",
+        "description": "جاری شدہ چالان منسوخ کرنا۔"
+      },
+      "fees_void_receipt": {
+        "label": "رسید کالعدم کرنا",
+        "description": "ادائیگی کے بعد رسید منسوخ کرنا۔"
+      },
+      "fees_view_staff_breakdown": {
+        "label": "عملے کے حساب سے وصولی",
+        "description": "کس نے کتنی وصولی کی، دیکھنا۔"
+      },
+      "fees_export": {
+        "label": "فیس برآمد کرنا",
+        "description": "فیس کی رپورٹیں ڈاؤن لوڈ کرنا۔"
+      },
+      "exams_view": {
+        "label": "امتحانات دیکھنا",
+        "description": "امتحانات اور ان کا شیڈول دیکھنا۔"
+      },
+      "exams_create": {
+        "label": "امتحان بنانا",
+        "description": "نیا امتحان ترتیب دینا۔"
+      },
+      "exams_update": {
+        "label": "امتحان میں ترمیم",
+        "description": "امتحان کی تفصیل بدلنا۔"
+      },
+      "exams_delete": {
+        "label": "امتحان حذف کرنا",
+        "description": "امتحان ختم کرنا۔"
+      },
+      "exams_schedule": {
+        "label": "پرچے کا شیڈول",
+        "description": "پرچوں کی تاریخیں اور کمرے طے کرنا۔"
+      },
+      "exams_enter_marks": {
+        "label": "نمبر درج کرنا",
+        "description": "طلبہ کے نمبر لکھنا۔"
+      },
+      "exams_correct_marks": {
+        "label": "نمبر درست کرنا",
+        "description": "درج کرنے کے بعد نمبر بدلنا۔"
+      },
+      "exams_publish": {
+        "label": "نتائج شائع کرنا",
+        "description": "نتائج طلبہ اور سرپرستوں کو دکھانا۔"
+      },
+      "exams_unpublish": {
+        "label": "نتائج واپس لینا",
+        "description": "شائع شدہ نتائج واپس لینا۔"
+      },
+      "exams_view_analysis": {
+        "label": "نتائج کا تجزیہ",
+        "description": "پوزیشنیں اور مضمون وار تجزیہ دیکھنا۔"
+      },
+      "exams_print_report_cards": {
+        "label": "رپورٹ کارڈ چھاپنا",
+        "description": "طلبہ کے رپورٹ کارڈ پرنٹ کرنا۔"
+      },
+      "exams_edit_remarks": {
+        "label": "ریمارکس لکھنا",
+        "description": "رپورٹ کارڈ پر ریمارکس لکھنا۔"
+      },
+      "exams_view_own_result": {
+        "label": "اپنا نتیجہ دیکھنا",
+        "description": "طالب علم یا سرپرست اپنا نتیجہ دیکھتا ہے۔"
+      },
+      "staff_view": {
+        "label": "عملہ دیکھنا",
+        "description": "عملے کی ڈائریکٹری اور پروفائل دیکھنا۔"
+      },
+      "staff_leave": {
+        "label": "رخصت سنبھالنا",
+        "description": "رخصت کی درخواستیں درج کرنا اور فیصلہ کرنا۔"
+      },
+      "staff_manage": {
+        "label": "عملہ سنبھالنا",
+        "description": "عملہ شامل کرنا، ریکارڈ بدلنا اور ملازمت ختم کرنا۔"
+      },
+      "staff_mark": {
+        "label": "عملے کی حاضری",
+        "description": "عملے کی حاضری لگانا۔"
+      },
+      "staff_view_salary": {
+        "label": "تنخواہیں دیکھنا",
+        "description": "عملے کی تنخواہ اور ادائیگی کی تفصیل دیکھنا۔"
+      },
+      "notices_view": {
+        "label": "نوٹس دیکھنا",
+        "description": "نوٹس پڑھنا۔"
+      },
+      "notices_send": {
+        "label": "نوٹس بھیجنا",
+        "description": "نوٹس لکھنا اور بھیجنا۔"
+      },
+      "roles_view": {
+        "label": "کردار دیکھنا",
+        "description": "کردار اور اجازتوں کا میٹرکس دیکھنا۔"
+      },
+      "roles_manage": {
+        "label": "کردار سنبھالنا",
+        "description": "کردار بنانا اور ان کی اجازتیں بدلنا۔"
+      },
+      "users_view": {
+        "label": "رسائی والے افراد دیکھنا",
+        "description": "دیکھنا کہ کس کا اکاؤنٹ ہے۔"
+      },
+      "users_manage": {
+        "label": "رسائی والے افراد سنبھالنا",
+        "description": "افراد کو مدعو کرنا، کردار بدلنا اور اکاؤنٹ بند کرنا۔"
+      },
+      "audit_view": {
+        "label": "سرگرمی کا ریکارڈ",
+        "description": "دیکھنا کہ رسائی میں کب اور کس نے تبدیلی کی۔"
+      }
+    },
+    "sheet": {
+      "alsoAllows": "یہ بھی اجازت دی گئی کیونکہ اسے ان کی ضرورت ہے: {names}۔",
+      "alsoRemoves": "یہ بھی ہٹائی گئیں کیونکہ انہیں اس کی ضرورت ہے: {names}۔",
+      "reserved": "یہ صرف مالک کے پاس ہے۔ کسی دوسرے کردار کو نہیں دی جا سکتی۔",
+      "ownerLocked": "مالک کے کردار کے پاس ہمیشہ مکمل رسائی ہوتی ہے اور اسے بدلا نہیں جا سکتا۔",
+      "scopeLocked": "یہ کردار اپنے ڈیٹا کے دائرے سے طے شدہ ہے اور بدلا نہیں جا سکتا۔",
+      "viewOnly": "آپ اس کردار کو دیکھ سکتے ہیں مگر بدل نہیں سکتے۔",
+      "customScope": "اپنا بنایا ہوا کردار پورے اسکول کا ڈیٹا دیکھتا ہے۔",
+      "rename": "نام بدلیں",
+      "reset": "ڈیفالٹ پر لوٹائیں",
+      "name": "نام",
+      "descriptionLabel": "تفصیل",
+      "saveName": "محفوظ کریں",
+      "cancel": "منسوخ کریں",
+      "renamed": "کردار اپ ڈیٹ ہو گیا۔",
+      "saved": "{name} کی اجازتیں محفوظ ہو گئیں۔",
+      "effectiveTitle": "یہ کردار کیا کھول سکتا ہے",
+      "canOpen": "کھول سکتا ہے",
+      "cannotOpen": "نہیں کھول سکتا",
+      "granted": "{total} میں سے {granted} اجازتیں دی گئی ہیں۔",
+      "search": "اجازتیں تلاش کریں",
+      "enabledOnly": "صرف دی گئی",
+      "sensitiveOnly": "صرف حساس",
+      "grantAll": "سب کی اجازت دیں",
+      "clear": "ہٹائیں",
+      "moduleCount": "{total} میں سے {on}",
+      "noMatches": "کوئی اجازت نہیں ملی۔",
+      "pendingTitle": "غیر محفوظ تبدیلیاں",
+      "pending": "{added} دینی ہیں، {removed} ہٹانی ہیں",
+      "sensitiveNote": "حساس اجازتیں شامل ہیں",
+      "undo": "واپس کریں",
+      "discard": "ختم کریں",
+      "review": "جائزہ لیں",
+      "save": "تبدیلیاں محفوظ کریں",
+      "unsavedTitle": "تبدیلیاں ختم کریں؟",
+      "unsavedDescription": "{count, plural, one {# تبدیلی} other {# تبدیلیاں}} محفوظ نہیں ہوئیں۔",
+      "keepEditing": "ترمیم جاری رکھیں",
+      "discardClose": "ختم کریں اور بند کریں",
+      "loadingTitle": "کردار",
+      "loading": "اجازتیں لوڈ ہو رہی ہیں۔",
+      "notFound": "یہ کردار اب موجود نہیں۔"
+    },
+    "review": {
+      "title": "تبدیلیوں کا جائزہ",
+      "description": "محفوظ کرنے سے پہلے دیکھ لیں کیا بدلے گا۔",
+      "granted": "دی گئی",
+      "removed": "ہٹائی گئی",
+      "addedTitle": "{count, plural, one {# اجازت دینی ہے} other {# اجازتیں دینی ہیں}}",
+      "removedTitle": "{count, plural, one {# اجازت ہٹانی ہے} other {# اجازتیں ہٹانی ہیں}}",
+      "ack": "{count, plural, one {میں سمجھتا ہوں کہ یہ حساس معلومات یا اقدام تک رسائی دیتی ہے۔} other {میں سمجھتا ہوں کہ یہ حساس معلومات یا اقدامات تک رسائی دیتی ہیں۔}}",
+      "back": "واپس",
+      "saving": "محفوظ ہو رہا ہے",
+      "save": "تبدیلیاں محفوظ کریں"
+    },
+    "dialog": {
+      "cancel": "منسوخ کریں",
+      "saving": "محفوظ ہو رہا ہے"
+    },
+    "create": {
+      "title": "کردار بنائیں",
+      "description": "کردار کا نام رکھیں، پھر طے کریں کہ وہ کیا کر سکتا ہے۔",
+      "name": "نام",
+      "descriptionLabel": "تفصیل (اختیاری)",
+      "startFrom": "آغاز کریں",
+      "blank": "کوئی اجازت نہیں",
+      "copyOf": "{name} کی نقل",
+      "scopeNote": "اپنا بنایا ہوا کردار پورے اسکول کا ڈیٹا دیکھتا ہے۔",
+      "saved": "کردار {name} بن گیا۔",
+      "submit": "کردار بنائیں"
+    },
+    "invite": {
+      "messageText": "السلام علیکم {name}، آپ کو اسکول کی ایپ میں لاگ ان کے لیے مدعو کیا گیا ہے۔ اپنا اکاؤنٹ بنانے کے لیے یہ لنک کھولیں: {link}\nیہ لنک {expires} تک کام کرے گا۔",
+      "notSent": "ابھی کچھ نہیں بھیجا گیا۔ یہ پیغام کاپی کریں یا واٹس ایپ میں کھول کر خود بھیجیں۔",
+      "messageLabel": "دعوت کا پیغام",
+      "copy": "پیغام کاپی کریں",
+      "copied": "کاپی ہو گیا",
+      "whatsapp": "واٹس ایپ کھولیں",
+      "done": "مکمل",
+      "renewedTitle": "{name} کے لیے نیا لنک",
+      "renewedDescription": "پرانا لنک اب کام نہیں کرے گا۔",
+      "createdTitle": "{name} کے لیے دعوت تیار ہے",
+      "createdDescription": "نیچے دیا گیا پیغام انہیں بھیجیں۔",
+      "title": "صارف کو مدعو کریں",
+      "description": "کسی کو اکاؤنٹ اور کردار دیں۔",
+      "person": "فرد",
+      "notStaff": "عملے کی فہرست سے باہر کوئی",
+      "name": "پورا نام",
+      "email": "ای میل",
+      "role": "کردار",
+      "ownerAck": "میں سمجھتا ہوں کہ اس فرد کے پاس مکمل رسائی ہو گی، بشمول کردار اور تنخواہیں۔",
+      "notSentYet": "اس سے دعوت بنتی ہے۔ پیغام آپ خود بھیجیں گے۔",
+      "submit": "دعوت بنائیں"
+    },
+    "change": {
+      "title": "{name} کا کردار بدلیں",
+      "description": "نیا کردار اگلی بار ایپ کھولنے پر لاگو ہو گا۔",
+      "role": "نیا کردار",
+      "ownerAck": "میں سمجھتا ہوں کہ اس فرد کے پاس مکمل رسائی ہو گی، بشمول کردار اور تنخواہیں۔",
+      "same": "یہی ان کا موجودہ کردار ہے۔",
+      "loses": "کھوئیں گے:",
+      "gains": "ملے گا:",
+      "nothing": "کچھ نہیں",
+      "saved": "{name} کا کردار بدل گیا۔",
+      "submit": "کردار بدلیں"
+    },
+    "deactivate": {
+      "title": "{name} کو بند کریں؟",
+      "description": "وہ لاگ ان نہیں کر سکیں گے۔ ان کا ریکارڈ اور تاریخ محفوظ رہے گی اور آپ بعد میں دوبارہ فعال کر سکتے ہیں۔",
+      "confirm": "بند کریں",
+      "saved": "{name} بند ہو گئے۔"
+    },
+    "reactivate": {
+      "title": "{name} کو دوبارہ فعال کریں؟",
+      "description": "وہ اپنے موجودہ کردار کے ساتھ دوبارہ لاگ ان کر سکیں گے۔",
+      "confirm": "دوبارہ فعال کریں",
+      "saved": "{name} دوبارہ فعال ہو گئے۔"
+    },
+    "delete": {
+      "title": "{name} حذف کریں؟",
+      "description": "کردار ہمیشہ کے لیے ختم ہو جائے گا۔ اس وقت کسی کے پاس یہ نہیں۔",
+      "confirm": "کردار حذف کریں",
+      "saved": "کردار {name} حذف ہو گیا۔"
+    },
+    "reset": {
+      "title": "{name} کو ڈیفالٹ پر لوٹائیں؟",
+      "description": "اس کی اجازتیں ڈیفالٹ پر واپس آ جائیں گی۔ اس کردار والے ہر فرد پر اثر پڑے گا۔",
+      "confirm": "ڈیفالٹ پر لوٹائیں",
+      "saved": "{name} ڈیفالٹ پر لوٹ گیا۔"
+    },
+    "errors": {
+      "notFound": "یہ اب موجود نہیں۔ صفحہ تازہ کر کے دوبارہ کوشش کریں۔",
+      "invalid": "کچھ درست نہیں۔ تفصیل دیکھ کر دوبارہ کوشش کریں۔",
+      "nameTaken": "اس نام کا کردار پہلے سے موجود ہے۔",
+      "systemRole": "پہلے سے موجود کردار کو اس طرح نہیں بدلا جا سکتا۔",
+      "customRole": "اس طرح صرف اپنا بنایا ہوا کردار بدلا جا سکتا ہے۔",
+      "ownerLocked": "مالک کا کردار نہیں بدلا جا سکتا۔",
+      "lockedRole": "یہ کردار طے شدہ ہے اور بدلا نہیں جا سکتا۔",
+      "reserved": "یہ اجازت صرف مالک کے پاس ہو سکتی ہے۔",
+      "needsView": "پہلے اس شعبے میں دیکھنے کی اجازت دیں۔",
+      "dependency": "ایک اور اجازت اس پر منحصر ہے۔",
+      "needsConfirm": "پہلے حساس اجازتوں کی تصدیق کریں۔",
+      "needsAck": "آگے بڑھنے سے پہلے تصدیق کریں کہ آپ سمجھتے ہیں۔",
+      "roleInUse": "کچھ افراد کے پاس اب بھی یہ کردار ہے۔ پہلے انہیں منتقل کریں۔",
+      "emailTaken": "اس ای میل کا اکاؤنٹ پہلے سے موجود ہے۔",
+      "alreadyHasAccount": "اس فرد کا اکاؤنٹ پہلے سے موجود ہے۔",
+      "staffNotActive": "یہ عملے کا رکن جا چکا ہے۔ پہلے انہیں بحال کریں۔",
+      "notInvited": "اس فرد کو مدعو نہیں کیا گیا۔",
+      "deactivated": "یہ اکاؤنٹ بند ہے۔",
+      "sameRole": "یہی ان کا موجودہ کردار ہے۔",
+      "lastOwner": "اسکول میں کم از کم ایک فعال مالک رہنا ضروری ہے۔",
+      "alreadyDeactivated": "یہ اکاؤنٹ پہلے ہی بند ہے۔",
+      "notDeactivated": "یہ اکاؤنٹ بند نہیں ہے۔",
+      "staffEnded": "یہ عملے کا رکن جا چکا ہے۔",
+      "forbidden": "آپ کو یہ کرنے کی اجازت نہیں۔",
+      "required": "یہ ضروری ہے۔",
+      "tooLong": "یہ بہت لمبا ہے۔",
+      "email": "درست ای میل لکھیں۔"
+    },
+    "home": {
+      "title": "خوش آمدید، {role}",
+      "description": "آپ کا کردار یہ صفحات کھول سکتا ہے۔",
+      "links": "آپ کے صفحات",
+      "none": "آپ کے کردار کے لیے ابھی کوئی صفحہ نہیں۔ مالک سے کہیں۔"
+    }
+  },
+  "Forbidden": {
+    "title": "آپ کو اس صفحے تک رسائی نہیں",
+    "description": "آپ کے کردار میں یہ شامل نہیں۔ ضرورت ہو تو مالک سے کہیں۔",
+    "home": "ہوم پر واپس"
   }
 }
