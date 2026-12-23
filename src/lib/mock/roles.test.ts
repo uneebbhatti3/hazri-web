@@ -26,19 +26,34 @@ const NEW_KEYS = [
   "users.manage",
   "audit.view",
 ];
-const OLD_KEYS = ALL_PERMISSIONS.filter((k) => !NEW_KEYS.includes(k));
+// The Notices task adds these. The principal holds all but the dues key, which needs Fees access.
+const NOTICE_KEYS = [
+  "notices.create",
+  "notices.update",
+  "notices.publish",
+  "notices.delete",
+  "notices.view_read_status",
+  "notices.export_recipients",
+];
+const DUES_KEY = "notices.target_by_dues";
+const OLD_KEYS = ALL_PERMISSIONS.filter(
+  (k) => !NEW_KEYS.includes(k) && !NOTICE_KEYS.includes(k) && k !== DUES_KEY,
+);
 // What the app held before roles became data.
 const BEFORE: Record<string, string[]> = {
   owner: [...ALL_PERMISSIONS],
-  principal: OLD_KEYS.filter(
-    (p) => !p.startsWith("fees.") && p !== "exams.unpublish",
-  ),
+  principal: [
+    ...OLD_KEYS.filter(
+      (p) => !p.startsWith("fees.") && p !== "exams.unpublish",
+    ),
+    ...NOTICE_KEYS,
+  ],
   teacher: DEFAULT_ROLE_PERMISSIONS.teacher as string[],
   accountant: DEFAULT_ROLE_PERMISSIONS.accountant as string[],
   student: DEFAULT_ROLE_PERMISSIONS.student as string[],
   parent: DEFAULT_ROLE_PERMISSIONS.parent as string[],
 };
-const OWNER_ONLY = NEW_KEYS;
+const OWNER_ONLY = [...NEW_KEYS, DUES_KEY];
 
 test("baseline: every role resolves to what the app used before, apart from owner-only keys", async () => {
   for (const [id, before] of Object.entries(BEFORE)) {

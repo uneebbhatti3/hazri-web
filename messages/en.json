@@ -3072,7 +3072,8 @@
       "31-60": "31 to 60 days late",
       "61-90": "61 to 90 days late",
       "90+": "Over 90 days late",
-      "line": "{count} students · {amount}"
+      "line": "{count} students · {amount}",
+      "notify": "Notify these parents"
     },
     "empty": {
       "challansTitle": "No challans yet",
@@ -4767,6 +4768,34 @@
       "audit_view": {
         "label": "View activity log",
         "description": "See who changed access and when."
+      },
+      "notices_create": {
+        "label": "Create notices",
+        "description": "Write notices and save drafts."
+      },
+      "notices_update": {
+        "label": "Edit notices",
+        "description": "Edit drafts and correct the text of published notices."
+      },
+      "notices_publish": {
+        "label": "Publish notices",
+        "description": "Publish, schedule and unpublish notices."
+      },
+      "notices_delete": {
+        "label": "Delete notices",
+        "description": "Delete drafts."
+      },
+      "notices_target_by_dues": {
+        "label": "Target parents by dues",
+        "description": "Send a notice to parents with fees overdue."
+      },
+      "notices_view_read_status": {
+        "label": "See who has read",
+        "description": "See read rates and who has not read a notice."
+      },
+      "notices_export_recipients": {
+        "label": "Export recipient lists",
+        "description": "Download names, phone numbers and classes of people who have not read."
       }
     },
     "sheet": {
@@ -4938,5 +4967,358 @@
     "title": "You do not have access to this page",
     "description": "Your role does not include it. Ask the owner if you need it.",
     "home": "Back to home"
+  },
+  "Notices": {
+    "title": "Notices",
+    "description": "Create notices for the notice board, see who has read them, and print a circular.",
+    "readerDescription": "Notices from the school.",
+    "header": {
+      "create": "Create notice",
+      "export": "Export CSV"
+    },
+    "summary": {
+      "published": "Published this month",
+      "publishedDetail": "On the notice board",
+      "scheduled": "Scheduled",
+      "scheduledDetail": "Will go on the board later",
+      "drafts": "Drafts",
+      "draftsDetail": "Not yet published",
+      "readRate": "Average read rate",
+      "readRateDetail": "Last 30 days, all readers"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "empty": "Nothing needs attention.",
+      "underRead": "{ref} is only {rate} read after two days",
+      "soon": "{ref} goes on the notice board on {time}",
+      "staleDraft": "A draft has been waiting {days, plural, one {# day} other {# days}}",
+      "open": "Open",
+      "reviewDraft": "Review draft"
+    },
+    "engagement": {
+      "title": "Parent engagement by section",
+      "description": "Share of parents who read notices from the last 30 days. The line marks {rate}; {count, plural, =0 {no section is} one {# section is} other {# sections are}} below it.",
+      "hide": "Hide insights",
+      "show": "Show insights",
+      "low": "Low",
+      "empty": "No notices to measure yet."
+    },
+    "table": {
+      "title": "All notices",
+      "search": "Search notices",
+      "status": "Status",
+      "category": "Category",
+      "audience": "Audience",
+      "priority": "Priority",
+      "creator": "Created by",
+      "allStatuses": "All statuses",
+      "allCategories": "All categories",
+      "allAudiences": "All audiences",
+      "allPriorities": "Any priority",
+      "allCreators": "Anyone",
+      "from": "From",
+      "to": "To",
+      "ref": "Ref",
+      "titleCol": "Title",
+      "marks": "Flags",
+      "date": "Date",
+      "reach": "Reach",
+      "readRate": "Read rate",
+      "actions": "Actions",
+      "low": "Low",
+      "edited": "Edited",
+      "selectRow": "Select {title}",
+      "selectAll": "Select all on this page",
+      "selected": "{count} selected",
+      "bulk": "Bulk actions",
+      "bulkUnpublish": "Unpublish",
+      "bulkExport": "Export selected",
+      "clear": "Clear",
+      "reachLine": "{count, plural, one {# person} other {# people}}",
+      "showing": "Showing {from}–{to} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "pagination": "Pagination",
+      "emptyTitle": "No notices yet",
+      "emptyDescription": "Create a notice to put it on the notice board.",
+      "noResultsTitle": "No notices match",
+      "noResultsDescription": "Try a different search or clear the filters.",
+      "clearFilters": "Clear filters"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published",
+      "expired": "Expired",
+      "archived": "Archived"
+    },
+    "categories": {
+      "general": "General",
+      "holiday": "Holiday",
+      "exam": "Exam",
+      "fees": "Fees",
+      "event": "Event",
+      "meeting": "Meeting"
+    },
+    "priorities": {
+      "normal": "Normal",
+      "important": "Important"
+    },
+    "marks": {
+      "important": "Important",
+      "pinned": "Pinned"
+    },
+    "audience": {
+      "everyone": "Parents, students and staff",
+      "groups": {
+        "parents": "Parents",
+        "students": "Students",
+        "teachers": "Teachers",
+        "staff": "Other staff"
+      },
+      "class": "Class {label}",
+      "classesRange": "Classes {from} to {to}",
+      "sections": "Sections {labels}",
+      "dues": "{days, plural, =0 {With any dues} other {Overdue {days} days or more}}"
+    },
+    "actions": {
+      "menu": "Actions for {title}",
+      "view": "View",
+      "edit": "Edit",
+      "publishNow": "Publish now",
+      "duplicate": "Duplicate",
+      "duplicated": "Copy saved as a draft",
+      "print": "Print circular",
+      "printEn": "English",
+      "printUr": "Urdu",
+      "printBoth": "English and Urdu",
+      "share": "Share",
+      "copyText": "Copy text",
+      "copied": "Text copied",
+      "whatsapp": "Open WhatsApp",
+      "unpublish": "Unpublish",
+      "delete": "Delete draft"
+    },
+    "confirm": {
+      "cancel": "Cancel",
+      "working": "Working…",
+      "publish": {
+        "title": "Publish “{title}” now?",
+        "description": "It becomes visible on the notice board straight away. Nobody is notified.",
+        "confirm": "Publish",
+        "done": "Published on the notice board"
+      },
+      "unpublish": {
+        "title": "Unpublish “{title}”?",
+        "description": "It leaves the notice board. It stays in this list and can be duplicated.",
+        "confirm": "Unpublish",
+        "done": "Unpublished"
+      },
+      "delete": {
+        "title": "Delete “{title}”?",
+        "description": "Only drafts can be deleted. This cannot be undone.",
+        "confirm": "Delete",
+        "done": "Draft deleted"
+      },
+      "bulkUnpublish": {
+        "title": "{count, plural, one {Unpublish # notice?} other {Unpublish # notices?}}",
+        "description": "They leave the notice board. They stay in the list.",
+        "confirm": "Unpublish",
+        "done": "Unpublished"
+      }
+    },
+    "errors": {
+      "notFound": "This notice no longer exists.",
+      "invalid": "Check the notice and try again.",
+      "noLanguage": "Write a title and text in English or Urdu.",
+      "tooLong": "The title can be 120 characters and the text 2,000.",
+      "incomplete": "Add both a title and text, or leave that language empty.",
+      "noAudience": "Choose who this notice is for.",
+      "noSections": "Choose at least one class or section.",
+      "duesNeedsParents": "The dues filter applies to parents only.",
+      "noReach": "No one is in this audience, so it cannot be published.",
+      "pastSchedule": "Choose a date and time in the future.",
+      "badExpiry": "The expiry date must be after the publish date.",
+      "pinNeedsExpiry": "Choose an expiry date to pin this notice.",
+      "locked": "This notice can no longer be changed.",
+      "cannotUnschedule": "A scheduled notice cannot go back to a draft.",
+      "notPublished": "This notice is not published.",
+      "notDraft": "Only drafts can be deleted.",
+      "forbidden": "You do not have permission to do this."
+    },
+    "print": {
+      "notice": "Notice",
+      "circular": "Circular",
+      "ref": "Ref",
+      "date": "Date",
+      "to": "To",
+      "subject": "Subject",
+      "principal": "Principal"
+    },
+    "board": {
+      "search": "Search notices",
+      "category": "Category",
+      "allCategories": "All categories",
+      "unreadOnly": "Unread only",
+      "archived": "Archived",
+      "markAll": "Mark all as read ({count})",
+      "allRead": "All notices marked as read",
+      "new": "New",
+      "pinned": "Pinned",
+      "forClasses": "For {classes}",
+      "emptyTitle": "No notices",
+      "emptyDescription": "Notices from the school appear here.",
+      "emptyArchivedTitle": "No archived notices",
+      "emptyArchivedDescription": "Expired and archived notices appear here.",
+      "noResultsTitle": "No notices match",
+      "noResultsDescription": "Try a different search or clear the filters.",
+      "clearFilters": "Clear filters",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "pagination": "Pagination"
+    },
+    "detail": {
+      "loadingTitle": "Notice",
+      "loading": "Loading…",
+      "notFound": "This notice is not available.",
+      "error": "The notice could not be loaded.",
+      "retry": "Try again",
+      "edited": "Edited",
+      "editedNote": "The text was corrected after it was published.",
+      "language": "Language",
+      "lang": {
+        "en": "English",
+        "ur": "اردو"
+      },
+      "previewAs": "Preview as",
+      "as": {
+        "parents": "Parent",
+        "students": "Student",
+        "staff": "Staff"
+      },
+      "visibleTo": "Visible on the notice board for: {who}.",
+      "notVisibleTo": "Not visible for: {who}. They are not in the audience.",
+      "audience": "Audience",
+      "published": "Published",
+      "scheduledFor": "Scheduled for",
+      "expires": "Expires",
+      "createdBy": "Created by",
+      "tabs": {
+        "notice": "Notice",
+        "readers": "Readers",
+        "history": "History"
+      }
+    },
+    "readers": {
+      "error": "Read status could not be loaded.",
+      "retry": "Try again",
+      "readOf": "{read} of {reach} read",
+      "byGroup": "By group",
+      "bySection": "Parents by section",
+      "notYetRead": "Not yet read",
+      "copyFollowUp": "Copy follow-up message",
+      "copied": "Follow-up message copied",
+      "copiedShort": "Copied",
+      "export": "Export CSV",
+      "name": "Name",
+      "phone": "Phone",
+      "class": "Class",
+      "everyoneRead": "Everyone has read this.",
+      "call": "Call {name}",
+      "callShort": "Call",
+      "whatsapp": "Send a WhatsApp message to {name}",
+      "whatsappShort": "WhatsApp",
+      "followUp": "Please read the notice “{title}” on the school notice board.",
+      "pagination": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}"
+    },
+    "history": {
+      "empty": "No history yet.",
+      "actions": {
+        "created": "Created",
+        "scheduled": "Scheduled",
+        "published": "Published",
+        "edited": "Text corrected",
+        "unpublished": "Unpublished",
+        "duplicated": "Created as a copy"
+      },
+      "by": "{name} · {when}"
+    },
+    "compose": {
+      "createTitle": "Create notice",
+      "editTitle": "Edit notice",
+      "description": "A notice becomes visible on the notice board. Nobody is notified.",
+      "loading": "Loading…",
+      "notFound": "This notice is not available.",
+      "lockedNote": "This notice is on the notice board. You can correct its text. Its audience and schedule are locked.",
+      "content": "Content",
+      "template": "Template",
+      "noTemplate": "Start from a template",
+      "templates": {
+        "holiday": "Holiday",
+        "datesheet": "Date sheet",
+        "fees": "Fee challans",
+        "ptm": "Parent-teacher meeting",
+        "staffMeeting": "Staff meeting"
+      },
+      "english": "English",
+      "urdu": "اردو",
+      "titleLabel": "Title",
+      "bodyLabel": "Notice text",
+      "languageHint": "Write in one language or both. Readers see their own language when it is available.",
+      "details": "Details",
+      "category": "Category",
+      "priority": "Priority",
+      "pin": "Pin until it expires",
+      "audience": "Audience",
+      "scope": "Scope",
+      "scopes": {
+        "school": "Whole school",
+        "sections": "Selected classes"
+      },
+      "wings": {
+        "primary": "Primary",
+        "middle": "Middle",
+        "secondary": "Secondary"
+      },
+      "clearSections": "Clear",
+      "dues": "Parents with dues",
+      "duesAny": "All parents",
+      "duesDays": "{days, plural, =0 {With any dues} other {Overdue {days} days or more}}",
+      "reach": "{count, plural, one {# person} other {# people}} will see this on the notice board",
+      "reachNone": "Choose who this notice is for",
+      "reachLoading": "Counting…",
+      "schedule": "Schedule",
+      "when": {
+        "label": "When",
+        "draft": "Save as draft",
+        "now": "Publish now",
+        "later": "Schedule for later"
+      },
+      "date": "Date",
+      "time": "Time",
+      "expires": "Expires on (optional)",
+      "expiresHint": "After this date the notice moves to Archived.",
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "saveDraft": "Save draft",
+      "saveChanges": "Save changes",
+      "publish": "Publish",
+      "savedDraft": "Saved",
+      "publishedDone": "Published on the notice board",
+      "scheduledDone": "Scheduled",
+      "confirmPublishTitle": "Publish this notice?",
+      "confirmPublishBody": "It becomes visible on the notice board for {count, plural, one {# person} other {# people}}. Nobody is notified.",
+      "confirmScheduleTitle": "Schedule this notice?",
+      "confirmScheduleBody": "It becomes visible on the notice board at the chosen time, for {count, plural, one {# person} other {# people}}. Nobody is notified.",
+      "discardTitle": "Discard changes?",
+      "discardBody": "Your changes have not been saved.",
+      "keepEditing": "Keep editing",
+      "discard": "Discard"
+    }
   }
 }

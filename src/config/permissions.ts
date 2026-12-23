@@ -50,6 +50,13 @@ const PERMISSIONS = [
   "exams.view_own_result",
   "notices.view",
   "notices.send",
+  "notices.create",
+  "notices.update",
+  "notices.publish",
+  "notices.delete",
+  "notices.target_by_dues",
+  "notices.view_read_status",
+  "notices.export_recipients",
   "classes.view",
   "classes.manage",
   "sections.manage",
@@ -82,6 +89,8 @@ export const RESERVED_PERMISSIONS = [
 const OWNER_ONLY: readonly Permission[] = [
   ...RESERVED_PERMISSIONS,
   "staff.view_salary",
+  // Targets by fee dues, and the principal has no Fees access.
+  "notices.target_by_dues",
 ];
 
 export const ALL_PERMISSIONS: readonly Permission[] = PERMISSIONS;
@@ -124,15 +133,22 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "fees.adjust",
     "fees.cancel_challan",
     "fees.export",
+    "notices.view",
   ],
   // A student or parent sees the timetable of their own section, read-only.
-  student: ["timetable.view", "attendance.view", "exams.view_own_result"],
+  student: [
+    "timetable.view",
+    "attendance.view",
+    "exams.view_own_result",
+    "notices.view",
+  ],
   // A parent also reads the fees of their own children; the data layer scopes it.
   parent: [
     "timetable.view",
     "attendance.view",
     "fees.view",
     "exams.view_own_result",
+    "notices.view",
   ],
 };
 

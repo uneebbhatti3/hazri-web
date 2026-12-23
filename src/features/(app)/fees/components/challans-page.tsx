@@ -12,6 +12,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Progress } from "@/components/ui/progress";
+import { can } from "@/config/permissions";
 import { Link } from "@/i18n/navigation";
 import {
   challanDetail,
@@ -229,10 +230,10 @@ async function Summary({ month }: { month: string }) {
           <CardContent>
             <ul className="grid gap-1">
               {s.aging.map((b) => (
-                <li key={b.id}>
+                <li key={b.id} className="flex items-center gap-2">
                   <Link
                     href={challansHref({ month, bucket: b.id })}
-                    className="hover:bg-muted flex min-h-11 items-center justify-between gap-3 rounded-lg px-2 text-sm"
+                    className="hover:bg-muted flex min-h-11 flex-1 items-center justify-between gap-3 rounded-lg px-2 text-sm"
                   >
                     <span>{t(`aging.${b.id}`)}</span>
                     <span className="tabular-nums">
@@ -242,6 +243,14 @@ async function Summary({ month }: { month: string }) {
                       })}
                     </span>
                   </Link>
+                  {b.count > 0 && can("notices.target_by_dues") ? (
+                    <Link
+                      href={`/notices?create=1&dues=${b.id}`}
+                      className="text-primary focus-visible:ring-ring shrink-0 rounded-sm text-xs font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                      {t("aging.notify")}
+                    </Link>
+                  ) : null}
                 </li>
               ))}
             </ul>

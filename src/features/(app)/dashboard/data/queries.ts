@@ -14,7 +14,6 @@ import {
   headcount,
   kpis,
   needsAttention,
-  notices,
   notifications,
   payments,
   school,
@@ -26,6 +25,8 @@ import {
 } from "@/lib/mock/school";
 import { ensureExams } from "@/lib/mock/exams";
 import { coverFor } from "@/lib/mock/timetable";
+import { can, currentRoleId } from "@/config/permissions";
+import { getRecent } from "@/lib/mock/notices";
 
 async function load<T>(pick: (s: School) => T): Promise<T> {
   // The exams module owns the exam list the dashboard shows; make sure it is loaded.
@@ -73,4 +74,6 @@ export const getExams = () => load(() => examsNow());
 /** Days with an exam paper, for the calendar. */
 export const getExamDays = () => load(() => examDaysNow());
 
-export const getNotices = () => load(() => notices);
+/** The newest notices for the signed-in role: a manager sees all, others what is addressed to them. */
+export const getNotices = () =>
+  getRecent(currentRoleId, can("notices.create"), 5);

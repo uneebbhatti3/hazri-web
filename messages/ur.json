@@ -3072,7 +3072,8 @@
       "31-60": "31 سے 60 دن تاخیر",
       "61-90": "61 سے 90 دن تاخیر",
       "90+": "90 دن سے زیادہ تاخیر",
-      "line": "{count} طلبہ · {amount}"
+      "line": "{count} طلبہ · {amount}",
+      "notify": "ان والدین کو نوٹس بھیجیں"
     },
     "empty": {
       "challansTitle": "ابھی کوئی چالان نہیں",
@@ -4767,6 +4768,34 @@
       "audit_view": {
         "label": "سرگرمی کا ریکارڈ",
         "description": "دیکھنا کہ رسائی میں کب اور کس نے تبدیلی کی۔"
+      },
+      "notices_create": {
+        "label": "نوٹس بنانا",
+        "description": "نوٹس لکھنا اور مسودے محفوظ کرنا۔"
+      },
+      "notices_update": {
+        "label": "نوٹس میں ترمیم",
+        "description": "مسودوں میں ترمیم اور شائع شدہ نوٹس کا متن درست کرنا۔"
+      },
+      "notices_publish": {
+        "label": "نوٹس شائع کرنا",
+        "description": "نوٹس شائع کرنا، طے کرنا اور ہٹانا۔"
+      },
+      "notices_delete": {
+        "label": "نوٹس حذف کرنا",
+        "description": "مسودے حذف کرنا۔"
+      },
+      "notices_target_by_dues": {
+        "label": "بقایا کے لحاظ سے والدین کو ہدف بنانا",
+        "description": "فیس کے بقایا والے والدین کے لیے نوٹس بنانا۔"
+      },
+      "notices_view_read_status": {
+        "label": "پڑھنے والوں کو دیکھنا",
+        "description": "پڑھنے کی شرح اور نہ پڑھنے والوں کو دیکھنا۔"
+      },
+      "notices_export_recipients": {
+        "label": "وصول کنندگان کی فہرست برآمد کرنا",
+        "description": "نہ پڑھنے والوں کے نام، فون نمبر اور کلاسیں ڈاؤن لوڈ کرنا۔"
       }
     },
     "sheet": {
@@ -4938,5 +4967,358 @@
     "title": "آپ کو اس صفحے تک رسائی نہیں",
     "description": "آپ کے کردار میں یہ شامل نہیں۔ ضرورت ہو تو مالک سے کہیں۔",
     "home": "ہوم پر واپس"
+  },
+  "Notices": {
+    "title": "نوٹس",
+    "description": "نوٹس بورڈ کے لیے نوٹس بنائیں، دیکھیں کس نے پڑھا، اور سرکلر پرنٹ کریں۔",
+    "readerDescription": "اسکول کی طرف سے نوٹس۔",
+    "header": {
+      "create": "نوٹس بنائیں",
+      "export": "CSV برآمد کریں"
+    },
+    "summary": {
+      "published": "اس ماہ شائع شدہ",
+      "publishedDetail": "نوٹس بورڈ پر",
+      "scheduled": "طے شدہ",
+      "scheduledDetail": "بعد میں بورڈ پر آئیں گے",
+      "drafts": "مسودے",
+      "draftsDetail": "ابھی شائع نہیں ہوئے",
+      "readRate": "اوسط پڑھنے کی شرح",
+      "readRateDetail": "پچھلے 30 دن، تمام قارئین"
+    },
+    "attention": {
+      "title": "توجہ درکار ہے",
+      "empty": "کسی چیز پر توجہ درکار نہیں۔",
+      "underRead": "{ref} کو دو دن بعد صرف {rate} نے پڑھا",
+      "soon": "{ref} {time} پر نوٹس بورڈ پر آئے گا",
+      "staleDraft": "ایک مسودہ {days, plural, one {# دن} other {# دن}} سے منتظر ہے",
+      "open": "کھولیں",
+      "reviewDraft": "مسودہ دیکھیں"
+    },
+    "engagement": {
+      "title": "سیکشن کے لحاظ سے والدین کی شمولیت",
+      "description": "پچھلے 30 دن کے نوٹس پڑھنے والے والدین کا تناسب۔ لکیر {rate} کو ظاہر کرتی ہے؛ {count, plural, =0 {کوئی سیکشن اس سے نیچے نہیں} other {# سیکشن اس سے نیچے ہیں}}۔",
+      "hide": "معلومات چھپائیں",
+      "show": "معلومات دکھائیں",
+      "low": "کم",
+      "empty": "ابھی ناپنے کے لیے کوئی نوٹس نہیں۔"
+    },
+    "table": {
+      "title": "تمام نوٹس",
+      "search": "نوٹس تلاش کریں",
+      "status": "حالت",
+      "category": "زمرہ",
+      "audience": "مخاطب",
+      "priority": "ترجیح",
+      "creator": "بنانے والا",
+      "allStatuses": "تمام حالتیں",
+      "allCategories": "تمام زمرے",
+      "allAudiences": "تمام مخاطب",
+      "allPriorities": "کوئی بھی ترجیح",
+      "allCreators": "کوئی بھی",
+      "from": "از",
+      "to": "تا",
+      "ref": "حوالہ",
+      "titleCol": "عنوان",
+      "marks": "نشانات",
+      "date": "تاریخ",
+      "reach": "رسائی",
+      "readRate": "پڑھنے کی شرح",
+      "actions": "اقدامات",
+      "low": "کم",
+      "edited": "ترمیم شدہ",
+      "selectRow": "{title} منتخب کریں",
+      "selectAll": "اس صفحے کے سب منتخب کریں",
+      "selected": "{count} منتخب",
+      "bulk": "اجتماعی اقدامات",
+      "bulkUnpublish": "شائع شدہ ہٹائیں",
+      "bulkExport": "منتخب برآمد کریں",
+      "clear": "صاف کریں",
+      "reachLine": "{count, plural, one {# فرد} other {# افراد}}",
+      "showing": "{total} میں سے {from}–{to} دکھا رہے ہیں",
+      "previous": "پچھلا",
+      "next": "اگلا",
+      "pageOf": "صفحہ {page} از {pages}",
+      "pagination": "صفحہ بندی",
+      "emptyTitle": "ابھی کوئی نوٹس نہیں",
+      "emptyDescription": "نوٹس بورڈ پر لگانے کے لیے نوٹس بنائیں۔",
+      "noResultsTitle": "کوئی نوٹس نہیں ملا",
+      "noResultsDescription": "دوسری تلاش آزمائیں یا فلٹر صاف کریں۔",
+      "clearFilters": "فلٹر صاف کریں"
+    },
+    "statuses": {
+      "draft": "مسودہ",
+      "scheduled": "طے شدہ",
+      "published": "شائع شدہ",
+      "expired": "مدت ختم",
+      "archived": "محفوظ شدہ"
+    },
+    "categories": {
+      "general": "عمومی",
+      "holiday": "چھٹی",
+      "exam": "امتحان",
+      "fees": "فیس",
+      "event": "تقریب",
+      "meeting": "اجلاس"
+    },
+    "priorities": {
+      "normal": "عام",
+      "important": "اہم"
+    },
+    "marks": {
+      "important": "اہم",
+      "pinned": "نمایاں"
+    },
+    "audience": {
+      "everyone": "والدین، طلبہ اور عملہ",
+      "groups": {
+        "parents": "والدین",
+        "students": "طلبہ",
+        "teachers": "اساتذہ",
+        "staff": "دیگر عملہ"
+      },
+      "class": "کلاس {label}",
+      "classesRange": "کلاس {from} تا {to}",
+      "sections": "سیکشن {labels}",
+      "dues": "{days, plural, =0 {کسی بھی بقایا کے ساتھ} other {{days} دن یا زیادہ کے بقایا}}"
+    },
+    "actions": {
+      "menu": "{title} کے اقدامات",
+      "view": "دیکھیں",
+      "edit": "ترمیم",
+      "publishNow": "ابھی شائع کریں",
+      "duplicate": "نقل بنائیں",
+      "duplicated": "نقل مسودے کے طور پر محفوظ ہو گئی",
+      "print": "سرکلر پرنٹ کریں",
+      "printEn": "انگریزی",
+      "printUr": "اردو",
+      "printBoth": "انگریزی اور اردو",
+      "share": "شیئر کریں",
+      "copyText": "متن کاپی کریں",
+      "copied": "متن کاپی ہو گیا",
+      "whatsapp": "واٹس ایپ کھولیں",
+      "unpublish": "شائع شدہ ہٹائیں",
+      "delete": "مسودہ حذف کریں"
+    },
+    "confirm": {
+      "cancel": "منسوخ",
+      "working": "کام جاری ہے…",
+      "publish": {
+        "title": "“{title}” ابھی شائع کریں؟",
+        "description": "یہ فوراً نوٹس بورڈ پر نظر آئے گا۔ کسی کو اطلاع نہیں دی جاتی۔",
+        "confirm": "شائع کریں",
+        "done": "نوٹس بورڈ پر شائع ہو گیا"
+      },
+      "unpublish": {
+        "title": "“{title}” شائع شدہ سے ہٹائیں؟",
+        "description": "یہ نوٹس بورڈ سے ہٹ جائے گا۔ فہرست میں رہے گا اور اس کی نقل بن سکتی ہے۔",
+        "confirm": "ہٹائیں",
+        "done": "ہٹا دیا گیا"
+      },
+      "delete": {
+        "title": "“{title}” حذف کریں؟",
+        "description": "صرف مسودے حذف ہو سکتے ہیں۔ اسے واپس نہیں لایا جا سکتا۔",
+        "confirm": "حذف کریں",
+        "done": "مسودہ حذف ہو گیا"
+      },
+      "bulkUnpublish": {
+        "title": "{count, plural, one {# نوٹس ہٹائیں؟} other {# نوٹس ہٹائیں؟}}",
+        "description": "یہ نوٹس بورڈ سے ہٹ جائیں گے۔ فہرست میں رہیں گے۔",
+        "confirm": "ہٹائیں",
+        "done": "ہٹا دیے گئے"
+      }
+    },
+    "errors": {
+      "notFound": "یہ نوٹس اب موجود نہیں۔",
+      "invalid": "نوٹس چیک کریں اور دوبارہ کوشش کریں۔",
+      "noLanguage": "انگریزی یا اردو میں عنوان اور متن لکھیں۔",
+      "tooLong": "عنوان زیادہ سے زیادہ 120 اور متن 2,000 حروف کا ہو سکتا ہے۔",
+      "incomplete": "عنوان اور متن دونوں لکھیں، یا اس زبان کو خالی چھوڑ دیں۔",
+      "noAudience": "منتخب کریں کہ یہ نوٹس کس کے لیے ہے۔",
+      "noSections": "کم از کم ایک کلاس یا سیکشن منتخب کریں۔",
+      "duesNeedsParents": "بقایا کا فلٹر صرف والدین پر لگتا ہے۔",
+      "noReach": "اس مخاطب میں کوئی نہیں، اس لیے شائع نہیں ہو سکتا۔",
+      "pastSchedule": "مستقبل کی تاریخ اور وقت منتخب کریں۔",
+      "badExpiry": "ختم ہونے کی تاریخ شائع ہونے کی تاریخ کے بعد ہونی چاہیے۔",
+      "pinNeedsExpiry": "نمایاں رکھنے کے لیے ختم ہونے کی تاریخ منتخب کریں۔",
+      "locked": "اس نوٹس میں اب تبدیلی نہیں ہو سکتی۔",
+      "cannotUnschedule": "طے شدہ نوٹس واپس مسودہ نہیں بن سکتا۔",
+      "notPublished": "یہ نوٹس شائع نہیں ہے۔",
+      "notDraft": "صرف مسودے حذف ہو سکتے ہیں۔",
+      "forbidden": "آپ کو اس کی اجازت نہیں۔"
+    },
+    "print": {
+      "notice": "نوٹس",
+      "circular": "سرکلر",
+      "ref": "حوالہ",
+      "date": "تاریخ",
+      "to": "بخدمت",
+      "subject": "موضوع",
+      "principal": "پرنسپل"
+    },
+    "board": {
+      "search": "نوٹس تلاش کریں",
+      "category": "زمرہ",
+      "allCategories": "تمام زمرے",
+      "unreadOnly": "صرف غیر پڑھے ہوئے",
+      "archived": "محفوظ شدہ",
+      "markAll": "سب پڑھا ہوا نشان زد کریں ({count})",
+      "allRead": "تمام نوٹس پڑھے ہوئے نشان زد ہو گئے",
+      "new": "نیا",
+      "pinned": "نمایاں",
+      "forClasses": "{classes} کے لیے",
+      "emptyTitle": "کوئی نوٹس نہیں",
+      "emptyDescription": "اسکول کے نوٹس یہاں نظر آئیں گے۔",
+      "emptyArchivedTitle": "کوئی محفوظ شدہ نوٹس نہیں",
+      "emptyArchivedDescription": "مدت ختم اور محفوظ شدہ نوٹس یہاں نظر آئیں گے۔",
+      "noResultsTitle": "کوئی نوٹس نہیں ملا",
+      "noResultsDescription": "دوسری تلاش آزمائیں یا فلٹر صاف کریں۔",
+      "clearFilters": "فلٹر صاف کریں",
+      "previous": "پچھلا",
+      "next": "اگلا",
+      "pageOf": "صفحہ {page} از {pages}",
+      "pagination": "صفحہ بندی"
+    },
+    "detail": {
+      "loadingTitle": "نوٹس",
+      "loading": "لوڈ ہو رہا ہے…",
+      "notFound": "یہ نوٹس دستیاب نہیں۔",
+      "error": "نوٹس لوڈ نہیں ہو سکا۔",
+      "retry": "دوبارہ کوشش کریں",
+      "edited": "ترمیم شدہ",
+      "editedNote": "شائع ہونے کے بعد متن کی درستی کی گئی۔",
+      "language": "زبان",
+      "lang": {
+        "en": "English",
+        "ur": "اردو"
+      },
+      "previewAs": "بطور دیکھیں",
+      "as": {
+        "parents": "والدین",
+        "students": "طالب علم",
+        "staff": "عملہ"
+      },
+      "visibleTo": "نوٹس بورڈ پر ان کو نظر آئے گا: {who}۔",
+      "notVisibleTo": "ان کو نظر نہیں آئے گا: {who}۔ وہ مخاطب میں شامل نہیں۔",
+      "audience": "مخاطب",
+      "published": "شائع ہوا",
+      "scheduledFor": "طے شدہ وقت",
+      "expires": "ختم ہونے کی تاریخ",
+      "createdBy": "بنانے والا",
+      "tabs": {
+        "notice": "نوٹس",
+        "readers": "قارئین",
+        "history": "تاریخچہ"
+      }
+    },
+    "readers": {
+      "error": "پڑھنے کی حالت لوڈ نہیں ہو سکی۔",
+      "retry": "دوبارہ کوشش کریں",
+      "readOf": "{reach} میں سے {read} نے پڑھا",
+      "byGroup": "گروہ کے لحاظ سے",
+      "bySection": "سیکشن کے لحاظ سے والدین",
+      "notYetRead": "ابھی نہیں پڑھا",
+      "copyFollowUp": "یاد دہانی کا پیغام کاپی کریں",
+      "copied": "یاد دہانی کا پیغام کاپی ہو گیا",
+      "copiedShort": "کاپی ہو گیا",
+      "export": "CSV برآمد کریں",
+      "name": "نام",
+      "phone": "فون",
+      "class": "کلاس",
+      "everyoneRead": "سب نے یہ پڑھ لیا ہے۔",
+      "call": "{name} کو کال کریں",
+      "callShort": "کال",
+      "whatsapp": "{name} کو واٹس ایپ پیغام بھیجیں",
+      "whatsappShort": "واٹس ایپ",
+      "followUp": "براہِ کرم اسکول کے نوٹس بورڈ پر نوٹس “{title}” پڑھ لیں۔",
+      "pagination": "صفحہ بندی",
+      "previous": "پچھلا",
+      "next": "اگلا",
+      "pageOf": "صفحہ {page} از {pages}"
+    },
+    "history": {
+      "empty": "ابھی کوئی تاریخچہ نہیں۔",
+      "actions": {
+        "created": "بنایا گیا",
+        "scheduled": "طے کیا گیا",
+        "published": "شائع ہوا",
+        "edited": "متن درست کیا گیا",
+        "unpublished": "شائع شدہ سے ہٹایا گیا",
+        "duplicated": "نقل کے طور پر بنایا گیا"
+      },
+      "by": "{name} · {when}"
+    },
+    "compose": {
+      "createTitle": "نوٹس بنائیں",
+      "editTitle": "نوٹس میں ترمیم",
+      "description": "نوٹس، نوٹس بورڈ پر نظر آتا ہے۔ کسی کو اطلاع نہیں دی جاتی۔",
+      "loading": "لوڈ ہو رہا ہے…",
+      "notFound": "یہ نوٹس دستیاب نہیں۔",
+      "lockedNote": "یہ نوٹس، نوٹس بورڈ پر ہے۔ آپ اس کا متن درست کر سکتے ہیں۔ مخاطب اور وقت تبدیل نہیں ہو سکتے۔",
+      "content": "مواد",
+      "template": "نمونہ",
+      "noTemplate": "نمونے سے شروع کریں",
+      "templates": {
+        "holiday": "چھٹیاں",
+        "datesheet": "ڈیٹ شیٹ",
+        "fees": "فیس چالان",
+        "ptm": "والدین و اساتذہ ملاقات",
+        "staffMeeting": "عملے کا اجلاس"
+      },
+      "english": "English",
+      "urdu": "اردو",
+      "titleLabel": "عنوان",
+      "bodyLabel": "نوٹس کا متن",
+      "languageHint": "ایک زبان میں لکھیں یا دونوں میں۔ قارئین کو ان کی اپنی زبان نظر آئے گی جب دستیاب ہو۔",
+      "details": "تفصیل",
+      "category": "زمرہ",
+      "priority": "ترجیح",
+      "pin": "ختم ہونے تک نمایاں رکھیں",
+      "audience": "مخاطب",
+      "scope": "دائرہ",
+      "scopes": {
+        "school": "پورا اسکول",
+        "sections": "منتخب کلاسیں"
+      },
+      "wings": {
+        "primary": "پرائمری",
+        "middle": "مڈل",
+        "secondary": "سیکنڈری"
+      },
+      "clearSections": "صاف کریں",
+      "dues": "بقایا والے والدین",
+      "duesAny": "تمام والدین",
+      "duesDays": "{days, plural, =0 {کسی بھی بقایا کے ساتھ} other {{days} دن یا زیادہ کے بقایا}}",
+      "reach": "{count, plural, one {# فرد} other {# افراد}} کو یہ نوٹس بورڈ پر نظر آئے گا",
+      "reachNone": "منتخب کریں کہ یہ نوٹس کس کے لیے ہے",
+      "reachLoading": "گنتی جاری ہے…",
+      "schedule": "وقت",
+      "when": {
+        "label": "کب",
+        "draft": "مسودے کے طور پر محفوظ کریں",
+        "now": "ابھی شائع کریں",
+        "later": "بعد کے لیے طے کریں"
+      },
+      "date": "تاریخ",
+      "time": "وقت",
+      "expires": "ختم ہونے کی تاریخ (اختیاری)",
+      "expiresHint": "اس تاریخ کے بعد نوٹس محفوظ شدہ میں چلا جاتا ہے۔",
+      "cancel": "منسوخ",
+      "saving": "محفوظ ہو رہا ہے…",
+      "saveDraft": "مسودہ محفوظ کریں",
+      "saveChanges": "تبدیلیاں محفوظ کریں",
+      "publish": "شائع کریں",
+      "savedDraft": "محفوظ ہو گیا",
+      "publishedDone": "نوٹس بورڈ پر شائع ہو گیا",
+      "scheduledDone": "طے ہو گیا",
+      "confirmPublishTitle": "یہ نوٹس شائع کریں؟",
+      "confirmPublishBody": "یہ نوٹس بورڈ پر {count, plural, one {# فرد} other {# افراد}} کو نظر آئے گا۔ کسی کو اطلاع نہیں دی جاتی۔",
+      "confirmScheduleTitle": "یہ نوٹس طے کریں؟",
+      "confirmScheduleBody": "یہ منتخب وقت پر نوٹس بورڈ پر {count, plural, one {# فرد} other {# افراد}} کو نظر آئے گا۔ کسی کو اطلاع نہیں دی جاتی۔",
+      "discardTitle": "تبدیلیاں ختم کریں؟",
+      "discardBody": "آپ کی تبدیلیاں محفوظ نہیں ہوئیں۔",
+      "keepEditing": "ترمیم جاری رکھیں",
+      "discard": "ختم کریں"
+    }
   }
 }

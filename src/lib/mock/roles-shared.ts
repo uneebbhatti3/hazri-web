@@ -61,6 +61,9 @@ export const SENSITIVE: ReadonlySet<Permission> = new Set<Permission>([
   "exams.unpublish",
   "staff.manage",
   "staff.view_salary",
+  "notices.target_by_dues",
+  "notices.view_read_status",
+  "notices.export_recipients",
 ]);
 
 /** The view permission of each module. Everything else in the module needs it. */
