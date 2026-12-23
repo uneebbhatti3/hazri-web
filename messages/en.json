@@ -3840,5 +3840,1103 @@
       "attentionNone": "No student needs attention.",
       "failedIn": "Failed: {subjects}"
     }
+  },
+  "Staff": {
+    "title": "Staff",
+    "description": "Everyone who works at the school: their roles, attendance, leave and classes.",
+    "noAccessTitle": "You cannot see staff",
+    "noAccessDescription": "Ask the owner for access to the staff pages.",
+    "views": {
+      "directory": "Directory",
+      "attendance": "Attendance",
+      "leave": "Leave"
+    },
+    "actions": {
+      "add": "Add staff",
+      "mark": "Mark attendance",
+      "record": "Record leave"
+    },
+    "summary": {
+      "label": "Staff summary",
+      "active": "Active staff",
+      "activeDetail": "{teachers} teachers and {others} others. {ratio} students for each teacher.",
+      "inToday": "In today",
+      "inTodayDetail": "{leave} on leave, {absent} absent",
+      "incomplete": "Incomplete records",
+      "incompleteDetail": "Missing a CNIC or an emergency contact",
+      "contracts": "Contracts ending soon",
+      "contractsDetail": "Ending within 30 days"
+    },
+    "status": {
+      "present": "Present",
+      "late": "Late",
+      "absent": "Absent",
+      "leave": "On leave",
+      "notMarked": "Not marked"
+    },
+    "toolbar": {
+      "search": "Search by name, role or phone",
+      "category": "Category",
+      "designation": "Designation",
+      "department": "Department",
+      "type": "Employment type",
+      "status": "Status",
+      "today": "Today",
+      "flag": "Record",
+      "sort": "Sort by",
+      "direction": "Direction",
+      "asc": "Ascending",
+      "desc": "Descending",
+      "allDesignations": "All designations",
+      "allDepartments": "All departments",
+      "categories": {
+        "all": "All categories",
+        "teacher": "Teachers",
+        "administration": "Administration",
+        "support": "Support staff"
+      },
+      "types": {
+        "all": "All types",
+        "full_time": "Full-time",
+        "part_time": "Part-time",
+        "contract": "Contract"
+      },
+      "statuses": {
+        "active": "Active",
+        "former": "Former",
+        "all": "Active and former"
+      },
+      "todayOptions": {
+        "all": "Anyone today",
+        "in": "In today",
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "leave": "On leave",
+        "notMarked": "Not marked"
+      },
+      "flags": {
+        "all": "All records",
+        "incomplete": "Incomplete",
+        "contract": "Contract ending soon"
+      },
+      "sorts": {
+        "name": "Name",
+        "designation": "Designation",
+        "joined": "Joined",
+        "absences": "Absences"
+      }
+    },
+    "directory": {
+      "title": "Staff directory",
+      "name": "Name",
+      "role": "Role",
+      "type": "Employment",
+      "joined": "Joined",
+      "today": "Today",
+      "absences": "Last 60 days",
+      "record": "Record",
+      "types": {
+        "full_time": "Full-time",
+        "part_time": "Part-time",
+        "contract": "Contract"
+      },
+      "categories": {
+        "teacher": "Teacher",
+        "administration": "Administration",
+        "support": "Support staff"
+      },
+      "contractEnds": "Ends {date}",
+      "left": "Left {date}",
+      "absencesValue": "{absent} absent, {late} late",
+      "missing": {
+        "cnic": "No CNIC",
+        "emergency": "No emergency contact"
+      },
+      "complete": "Complete",
+      "pages": "Pages",
+      "showing": "{from} to {to} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "noResultsTitle": "No staff match",
+      "noResultsDescription": "Try a different search or clear the filters.",
+      "clearFilters": "Clear filters"
+    },
+    "attendance": {
+      "subs": {
+        "day": "Day",
+        "register": "Register"
+      },
+      "previousDay": "Previous school day",
+      "nextDay": "Next school day",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "sunday": "Sunday",
+      "statusFilter": "Status",
+      "summary": "Staff attendance for the day",
+      "in": "In",
+      "inDetail": "Present or late, of {total}",
+      "late": "Late",
+      "lateDetail": "Came in after the bell",
+      "absent": "Absent",
+      "absentDetail": "Not in, no leave",
+      "leave": "On leave",
+      "leaveDetail": "Approved leave",
+      "notMarked": "Not marked",
+      "notMarkedDetail": "Waiting to be marked",
+      "dayTitle": "Staff today",
+      "closedTitle": "No school this day",
+      "closedDescription": "{reason}. Staff attendance is not taken.",
+      "noResultsTitle": "Nobody matches",
+      "noResultsDescription": "Choose another status to see more.",
+      "person": "Name",
+      "statusColumn": "Status",
+      "classes": "Classes",
+      "markedBy": "Marked by",
+      "owner": "Owner",
+      "edited": "Edited",
+      "coveredBy": "Covered by {name}",
+      "uncovered": "{uncovered} of {periods} periods uncovered",
+      "periodsCovered": "{periods} periods, covered",
+      "frequentTitle": "Often absent or late",
+      "frequentDescription": "{absences} or more absences, or {lates} or more late arrivals, in the last {days} school days.",
+      "frequentNone": "Nobody is often absent or late.",
+      "frequentCounts": "{absent} absent, {late} late",
+      "registerTitle": "Staff register",
+      "registerFor": "Register for {month}",
+      "legend": {
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "leave": "On leave",
+        "notMarked": "Not marked"
+      },
+      "absentShort": "Abs.",
+      "lateShort": "Late",
+      "leaveShort": "Leave"
+    },
+    "leave": {
+      "summary": "Leave summary",
+      "waiting": "Waiting for a decision",
+      "waitingDetail": "Leave requests to approve or reject",
+      "costTitle": "Periods left uncovered",
+      "costDetail": "If every waiting request were approved",
+      "onLeaveToday": "On leave today",
+      "onLeaveTodayDetail": "With approved leave",
+      "title": "Leave requests",
+      "person": "Name",
+      "type": "Type",
+      "dates": "Dates",
+      "reason": "Reason",
+      "statusColumn": "Status",
+      "cost": "If approved",
+      "actions": "Actions",
+      "types": {
+        "casual": "Casual",
+        "sick": "Sick",
+        "annual": "Annual",
+        "unpaid": "Unpaid"
+      },
+      "statuses": {
+        "pending": "Waiting",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "days": "{count, plural, one {# school day} other {# school days}}",
+      "uncovered": "{count, plural, one {# period uncovered} other {# periods uncovered}}",
+      "noCost": "No classes affected",
+      "review": "Review",
+      "viewRequest": "View",
+      "emptyTitle": "No leave requests",
+      "emptyDescription": "Nothing matches these filters.",
+      "statusFilter": "Status",
+      "typeFilter": "Leave type",
+      "monthFilter": "Month",
+      "allMonths": "Any month",
+      "statusOptions": {
+        "all": "All statuses",
+        "pending": "Waiting",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "typeOptions": {
+        "all": "All types",
+        "casual": "Casual",
+        "sick": "Sick",
+        "annual": "Annual",
+        "unpaid": "Unpaid"
+      }
+    },
+    "sheet": {
+      "addTitle": "Add staff",
+      "editTitle": "Edit staff",
+      "addDescription": "Add someone who works at the school.",
+      "editDescription": "Change this person's details.",
+      "savedAdd": "{name} was added to the staff.",
+      "savedEdit": "{name} was updated.",
+      "personal": "Personal details",
+      "name": "Full name",
+      "gender": "Gender",
+      "genders": {
+        "male": "Male",
+        "female": "Female"
+      },
+      "dob": "Date of birth",
+      "phone": "Phone",
+      "email": "Email (optional)",
+      "cnic": "CNIC (optional)",
+      "address": "Address",
+      "emergency": "Emergency contact",
+      "emergencyName": "Name",
+      "emergencyPhone": "Phone",
+      "job": "Job",
+      "category": "Category",
+      "designation": "Designation",
+      "department": "Department",
+      "employmentType": "Employment type",
+      "joinedOn": "Joining date",
+      "contractEndsOn": "Contract ends",
+      "qualification": "Qualification",
+      "experienceYears": "Experience in years",
+      "salary": "Monthly salary (Rs)",
+      "subjects": "Subjects they can teach",
+      "subjectsHint": "Mathematics, Physics",
+      "save": "Save changes",
+      "add": "Add staff"
+    },
+    "mark": {
+      "title": "Mark staff attendance",
+      "description": "{date}. Staff on approved leave are not listed.",
+      "unmarked": "{count, plural, one {# not marked yet} other {# not marked yet}}",
+      "allPresent": "Mark the rest present",
+      "note": "Note for {name}",
+      "notePlaceholder": "Note (optional)",
+      "saved": "Attendance saved for {count, plural, one {# person} other {# people}}.",
+      "cancel": "Cancel",
+      "saving": "Saving",
+      "save": "Save attendance"
+    },
+    "record": {
+      "title": "Record leave",
+      "description": "Record leave a staff member has been given. It counts as approved.",
+      "person": "Staff member",
+      "choosePerson": "Choose a person",
+      "type": "Leave type",
+      "types": {
+        "casual": "Casual",
+        "sick": "Sick",
+        "annual": "Annual",
+        "unpaid": "Unpaid"
+      },
+      "balance": "{left} of {allowed} days left this year",
+      "from": "From",
+      "to": "To",
+      "days": "{count, plural, one {# school day} other {# school days}}",
+      "reason": "Reason",
+      "save": "Record leave",
+      "saved": "Leave recorded."
+    },
+    "request": {
+      "title": "Leave request",
+      "description": "What the leave is, what it leaves uncovered and the decision.",
+      "notFound": "This request no longer exists.",
+      "person": "Name",
+      "type": "Type",
+      "dates": "Dates",
+      "reason": "Reason",
+      "status": "Status",
+      "decided": "Decision",
+      "decidedBy": "{name} on {date}",
+      "owner": "The owner",
+      "balance": "{type} leave: {left} of {allowed} days left this year.",
+      "costTitle": "What approving would leave uncovered",
+      "noCost": "No classes are affected.",
+      "cost": "{count, plural, one {# period has} other {# periods have}} no cover.",
+      "costDay": "{date}: {count, plural, one {# period} other {# periods}}",
+      "clash": "Also away in the same department: {names}.",
+      "own": "You cannot decide your own leave. Someone else needs to.",
+      "comment": "Comment",
+      "commentHint": "Needed when rejecting.",
+      "reject": "Reject",
+      "approve": "Approve",
+      "approved": "Leave approved.",
+      "rejected": "Leave rejected.",
+      "cancelRequest": "Withdraw this request",
+      "cancelled": "Request withdrawn."
+    },
+    "end": {
+      "title": "End employment of {name}",
+      "description": "They move to former staff. Their record, attendance and leave stay.",
+      "impactClassTeacher": "Class teacher of {sections}. These sections will have no class teacher.",
+      "impactPeriods": "Teaches {periods} periods a week in {sections, plural, one {# section} other {# sections}}. Reassign them in the timetable.",
+      "impactLeave": "{count, plural, one {# leave request is} other {# leave requests are}} waiting and will be withdrawn.",
+      "date": "Last day",
+      "reason": "Reason",
+      "reasons": {
+        "resigned": "Resigned",
+        "retired": "Retired",
+        "terminated": "Terminated",
+        "contract_ended": "Contract ended",
+        "other": "Other"
+      },
+      "notes": "Notes",
+      "confirm": "End employment",
+      "saved": "{name} is now former staff.",
+      "impactLogin": "Login will be deactivated."
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "saving": "Saving"
+    },
+    "errors": {
+      "notFound": "This record no longer exists.",
+      "invalid": "Check the details and try again.",
+      "ownLeave": "Nobody can decide or record their own leave.",
+      "notPending": "This request has already been decided.",
+      "overBalance": "That is more than the leave left this year ({detail} days).",
+      "overlap": "This overlaps other leave for the same person.",
+      "noSchoolDays": "Those dates have no school days.",
+      "futureDate": "That date is in the future.",
+      "notSchoolDay": "That date is not a school day.",
+      "ownEmployment": "You cannot end your own employment.",
+      "alreadyFormer": "This person is already former staff.",
+      "forbidden": "You do not have permission to do this.",
+      "required": "This is required.",
+      "tooLong": "This is too long.",
+      "phone": "Use the form 0300-1234567.",
+      "email": "Enter a valid email.",
+      "cnic": "Use the form 35202-1234567-1.",
+      "number": "Enter a valid number."
+    },
+    "profile": {
+      "tabs": {
+        "overview": "Overview",
+        "employment": "Employment",
+        "teaching": "Teaching",
+        "attendance": "Attendance",
+        "leave": "Leave"
+      },
+      "actions": {
+        "recordLeave": "Record leave",
+        "edit": "Edit",
+        "end": "End employment"
+      },
+      "formerBanner": "Left on {date}. Reason: {reason}.",
+      "incomplete": "Incomplete record",
+      "notFoundTitle": "Staff member not found",
+      "notFoundDescription": "This person does not exist or was removed.",
+      "backToStaff": "Back to staff",
+      "overview": {
+        "missing": "This record is missing: {fields}.",
+        "fields": {
+          "cnic": "CNIC",
+          "emergency": "emergency contact"
+        },
+        "contact": "Contact",
+        "phone": "Phone",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "address": "Address",
+        "cnic": "CNIC",
+        "notRecorded": "Not recorded",
+        "emergency": "Emergency contact",
+        "dob": "Date of birth",
+        "gender": "Gender",
+        "genders": {
+          "male": "Male",
+          "female": "Female"
+        },
+        "yearTitle": "This school year",
+        "today": "Today",
+        "coveredBy": "Classes covered by {name}",
+        "rate": "Attendance rate",
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "leave": "On leave",
+        "schoolDays": "School days",
+        "login": "App login",
+        "manageLogin": "Manage",
+        "inviteToApp": "Invite to app",
+        "loginStatuses": {
+          "active": "Active",
+          "invited": "Invited",
+          "deactivated": "Deactivated",
+          "none": "No login"
+        }
+      },
+      "employment": {
+        "title": "Employment",
+        "designation": "Designation",
+        "department": "Department",
+        "category": "Category",
+        "type": "Employment type",
+        "joined": "Joined",
+        "service": "Service",
+        "years": "{count, plural, one {# year} other {# years}}",
+        "contractEnds": "Contract ends",
+        "qualification": "Qualification",
+        "experience": "Experience",
+        "salary": "Monthly salary",
+        "money": "Rs {amount}",
+        "ended": "Left on",
+        "endReason": "Reason",
+        "endNotes": "Notes",
+        "history": "History",
+        "noHistory": "Nothing has changed on this record yet.",
+        "owner": "The owner",
+        "by": "{name}, {when}",
+        "audit": {
+          "attendance_marked": "Attendance marked for {date}",
+          "attendance_corrected": "Attendance on {date} changed from {from} to {to}",
+          "leave_approved": "Leave approved, {from} to {to}",
+          "leave_rejected": "Leave rejected, {from} to {to}",
+          "leave_cancelled": "Leave withdrawn, {from} to {to}",
+          "leave_recorded": "Leave recorded, {from} to {to}",
+          "staff_added": "Added to the staff",
+          "staff_updated": "Details updated",
+          "employment_ended": "Employment ended on {date}. Reason: {reason}"
+        }
+      },
+      "teaching": {
+        "workload": "Workload",
+        "perWeek": "periods a week",
+        "status": {
+          "under": "Under the minimum of {min}",
+          "ok": "Within {min} to {max}",
+          "over": "Over the maximum of {max}",
+          "none": "No periods"
+        },
+        "days": {
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri",
+          "sat": "Sat"
+        },
+        "classTeacher": "Class teacher of",
+        "none": "None",
+        "canTeach": "Can teach",
+        "openTimetable": "Open the timetable",
+        "lessons": "Lessons",
+        "noLessons": "No lessons in the timetable.",
+        "section": "Section",
+        "subject": "Subject",
+        "periods": "Periods"
+      },
+      "attendance": {
+        "previous": "Previous month",
+        "next": "Next month",
+        "none": "No school days in this month.",
+        "date": "Date",
+        "status": "Status",
+        "note": "Note",
+        "edited": "Edited"
+      },
+      "leave": {
+        "balances": "Leave this year",
+        "type": "Type",
+        "allowed": "Allowed",
+        "used": "Used",
+        "waiting": "Waiting",
+        "left": "Left",
+        "unlimited": "No limit",
+        "requests": "Requests",
+        "none": "No leave requests."
+      }
+    }
+  },
+  "Roles": {
+    "title": "Roles and access",
+    "description": "Decide who can do what, and who has an account.",
+    "views": {
+      "roles": "Roles",
+      "matrix": "Permission matrix",
+      "people": "People with access",
+      "activity": "Activity"
+    },
+    "actions": {
+      "createRole": "Create role",
+      "invite": "Invite user"
+    },
+    "summary": {
+      "label": "Access summary",
+      "roles": "Roles",
+      "rolesDetail": "{system} built in, {custom} custom",
+      "people": "People with access",
+      "peopleDetail": "Accounts that can sign in",
+      "invitations": "Pending invitations",
+      "invitationsNone": "Nobody is waiting",
+      "invitationsDetail": "Invited, not yet signed in",
+      "owners": "Owners",
+      "ownersWarning": "Only one owner. Add a second so access is never lost.",
+      "ownersDetail": "People with full access"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "none": "Nothing needs attention.",
+      "singleOwner": "The school has only one owner.",
+      "stale": "{count, plural, one {# account has} other {# accounts have}} not been used for over 60 days.",
+      "expiredInvitations": "{count, plural, one {# invitation has} other {# invitations have}} waited over 7 days.",
+      "formerWithAccess": "{count, plural, one {# former staff member still has} other {# former staff members still have}} an active account."
+    },
+    "roles": {
+      "customTitle": "Custom roles",
+      "noCustomTitle": "No custom roles yet",
+      "noCustomDescription": "Create a role for people who need less than a principal, such as a front desk clerk.",
+      "systemNames": {
+        "owner": "Owner",
+        "principal": "Principal",
+        "teacher": "Teacher",
+        "accountant": "Accountant",
+        "student": "Student",
+        "parent": "Parent"
+      },
+      "systemDescriptions": {
+        "owner": "Full access to everything, including roles and users.",
+        "principal": "Runs the school day to day. Cannot see salaries or manage access.",
+        "teacher": "Marks attendance and enters marks for own sections.",
+        "accountant": "Handles fees, challans and receipts.",
+        "student": "Sees own attendance, result and fees.",
+        "parent": "Sees the same for each of their children."
+      },
+      "system": "Built in",
+      "custom": "Custom",
+      "modified": "Changed from default",
+      "people": "{count, plural, =0 {Nobody has this role} one {# person} other {# people}}",
+      "permissions": "{granted} of {total} permissions",
+      "scope": {
+        "all": "Sees data of the whole school",
+        "sections": "Sees data of own sections",
+        "children": "Sees data of own children",
+        "self": "Sees own data only"
+      },
+      "view": "View",
+      "edit": "Edit permissions",
+      "duplicate": "Duplicate",
+      "duplicated": "Role duplicated.",
+      "delete": "Delete",
+      "deleteBlocked": "{count, plural, one {# person has} other {# people have}} this role. Move them to another role first."
+    },
+    "matrix": {
+      "title": "Permission matrix",
+      "permission": "Permission",
+      "key": "Key",
+      "yes": "Yes",
+      "no": "No",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "dataScope": "Data scope",
+      "allModules": "All modules",
+      "search": "Search permissions",
+      "module": "Module",
+      "sensitiveOnly": "Sensitive only",
+      "differOnly": "Where roles differ",
+      "export": "Export CSV",
+      "whoCan": "Who can do this?",
+      "whoCanHint": "Pick a permission to see which roles have it.",
+      "whoCanNone": "No role has this permission.",
+      "whoCanRole": "{role} ({count, plural, one {# person} other {# people}})",
+      "noResultsTitle": "No permissions match",
+      "noResultsDescription": "Change the filters to see more.",
+      "cellYes": "{role} can: {permission}. Open role.",
+      "cellNo": "{role} cannot: {permission}. Open role."
+    },
+    "people": {
+      "title": "People with access",
+      "person": "Person",
+      "role": "Role",
+      "status": "Status",
+      "lastActive": "Last active",
+      "actions": "Actions",
+      "you": "you",
+      "linkedStaff": "Staff member",
+      "notStaff": "Not on the staff list",
+      "statuses": {
+        "invited": "Invited",
+        "active": "Active",
+        "deactivated": "Deactivated"
+      },
+      "expired": "Invitation expired",
+      "stale": "Not used for over 60 days",
+      "never": "Never",
+      "noResultsTitle": "Nobody matches",
+      "noResultsDescription": "Change or clear the filters.",
+      "clearFilters": "Clear filters",
+      "pages": "Pages",
+      "showing": "Showing {from} to {to} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "changeRole": "Change role",
+      "resend": "Renew invitation",
+      "reactivate": "Reactivate",
+      "deactivate": "Deactivate",
+      "staffRecord": "Staff record",
+      "search": "Search people",
+      "allRoles": "All roles",
+      "allStatuses": "All statuses",
+      "anyActivity": "Any activity",
+      "flagStale": "Not used for 60 days",
+      "flagExpired": "Invitation expired",
+      "export": "Export CSV",
+      "email": "Email",
+      "activity": "Activity"
+    },
+    "activity": {
+      "title": "Activity",
+      "noResultsTitle": "No activity found",
+      "noResultsDescription": "Change or clear the filters.",
+      "events": {
+        "role_created": "created the role {target}.",
+        "role_renamed": "renamed a role to {target}.",
+        "role_duplicated": "duplicated {from} as {target}.",
+        "role_deleted": "deleted the role {target}.",
+        "role_permissions_changed": "changed the permissions of {target}.",
+        "role_reset": "reset {target} to its default permissions.",
+        "user_invited": "invited {target} as {to}.",
+        "invitation_renewed": "renewed the invitation of {target}.",
+        "user_role_changed": "changed the role of {target} from {from} to {to}.",
+        "user_deactivated": "deactivated {target}.",
+        "user_reactivated": "reactivated {target}."
+      },
+      "types": {
+        "role_created": "Role created",
+        "role_renamed": "Role renamed",
+        "role_duplicated": "Role duplicated",
+        "role_deleted": "Role deleted",
+        "role_permissions_changed": "Permissions changed",
+        "role_reset": "Role reset",
+        "user_invited": "User invited",
+        "invitation_renewed": "Invitation renewed",
+        "user_role_changed": "Role changed",
+        "user_deactivated": "User deactivated",
+        "user_reactivated": "User reactivated"
+      },
+      "added": "Added",
+      "removed": "Removed",
+      "pages": "Pages",
+      "total": "{total} events",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "allTypes": "All events",
+      "allActors": "Everyone",
+      "type": "Event",
+      "actor": "Done by",
+      "from": "From",
+      "to": "To",
+      "export": "Export CSV",
+      "when": "When",
+      "actorColumn": "Done by",
+      "action": "Event",
+      "target": "About"
+    },
+    "permissions": {
+      "sensitive": "Sensitive",
+      "modules": {
+        "classes": "Classes and sections",
+        "timetable": "Timetable",
+        "students": "Students",
+        "attendance": "Attendance",
+        "fees": "Fees",
+        "exams": "Exams and results",
+        "staff": "Staff",
+        "notices": "Notices",
+        "access": "Roles and access"
+      },
+      "classes_view": {
+        "label": "View classes",
+        "description": "See classes and sections."
+      },
+      "classes_manage": {
+        "label": "Manage classes",
+        "description": "Add, rename and remove classes."
+      },
+      "sections_manage": {
+        "label": "Manage sections",
+        "description": "Add and change sections and their capacity."
+      },
+      "sections_assign_teacher": {
+        "label": "Assign class teachers",
+        "description": "Choose the class teacher of a section."
+      },
+      "timetable_view": {
+        "label": "View timetable",
+        "description": "See timetables of classes and teachers."
+      },
+      "timetable_edit_slots": {
+        "label": "Edit timetable slots",
+        "description": "Change which subject and teacher sit in each period."
+      },
+      "timetable_assign_substitute": {
+        "label": "Assign substitutes",
+        "description": "Cover an absent teacher's period."
+      },
+      "timetable_manage_timings": {
+        "label": "Manage period timings",
+        "description": "Change the start and end of periods."
+      },
+      "students_view": {
+        "label": "View students",
+        "description": "See the student list and profiles."
+      },
+      "students_create": {
+        "label": "Admit students",
+        "description": "Add new students."
+      },
+      "students_update": {
+        "label": "Edit students",
+        "description": "Change a student's details."
+      },
+      "students_change_section": {
+        "label": "Change section",
+        "description": "Move a student to another section."
+      },
+      "students_withdraw": {
+        "label": "Withdraw students",
+        "description": "Remove a student from the school roll."
+      },
+      "students_view_fees": {
+        "label": "View student fees",
+        "description": "See a student's fee status."
+      },
+      "students_view_guardian_contact": {
+        "label": "View guardian contact",
+        "description": "See guardian phone numbers."
+      },
+      "students_view_sensitive": {
+        "label": "View sensitive student details",
+        "description": "See identity numbers and health notes."
+      },
+      "attendance_view": {
+        "label": "View attendance",
+        "description": "See attendance of classes."
+      },
+      "attendance_mark": {
+        "label": "Mark attendance",
+        "description": "Mark today's attendance."
+      },
+      "attendance_view_all": {
+        "label": "View all classes",
+        "description": "See attendance of every class, not only one's own."
+      },
+      "attendance_edit_past": {
+        "label": "Correct past attendance",
+        "description": "Change attendance of earlier days."
+      },
+      "attendance_export": {
+        "label": "Export attendance",
+        "description": "Download attendance reports."
+      },
+      "fees_view": {
+        "label": "View fees",
+        "description": "See challans, receipts and dues."
+      },
+      "fees_collect": {
+        "label": "Collect fees",
+        "description": "Record a payment and issue a receipt."
+      },
+      "fees_remind": {
+        "label": "Send fee reminders",
+        "description": "Remind guardians of dues."
+      },
+      "fees_generate_challans": {
+        "label": "Generate challans",
+        "description": "Create challans for a month."
+      },
+      "fees_adjust": {
+        "label": "Adjust fees",
+        "description": "Give discounts, concessions and waivers."
+      },
+      "fees_cancel_challan": {
+        "label": "Cancel challans",
+        "description": "Cancel an issued challan."
+      },
+      "fees_void_receipt": {
+        "label": "Void receipts",
+        "description": "Cancel a receipt after payment."
+      },
+      "fees_view_staff_breakdown": {
+        "label": "View collection by staff",
+        "description": "See who collected how much."
+      },
+      "fees_export": {
+        "label": "Export fees",
+        "description": "Download fee reports."
+      },
+      "exams_view": {
+        "label": "View exams",
+        "description": "See exams and their schedule."
+      },
+      "exams_create": {
+        "label": "Create exams",
+        "description": "Set up a new exam."
+      },
+      "exams_update": {
+        "label": "Edit exams",
+        "description": "Change an exam's details."
+      },
+      "exams_delete": {
+        "label": "Delete exams",
+        "description": "Remove an exam."
+      },
+      "exams_schedule": {
+        "label": "Schedule papers",
+        "description": "Set dates and rooms for papers."
+      },
+      "exams_enter_marks": {
+        "label": "Enter marks",
+        "description": "Record marks for students."
+      },
+      "exams_correct_marks": {
+        "label": "Correct marks",
+        "description": "Change marks after they were entered."
+      },
+      "exams_publish": {
+        "label": "Publish results",
+        "description": "Make results visible to students and guardians."
+      },
+      "exams_unpublish": {
+        "label": "Withdraw results",
+        "description": "Take published results back."
+      },
+      "exams_view_analysis": {
+        "label": "View result analysis",
+        "description": "See rankings and subject analysis."
+      },
+      "exams_print_report_cards": {
+        "label": "Print report cards",
+        "description": "Print student report cards."
+      },
+      "exams_edit_remarks": {
+        "label": "Write remarks",
+        "description": "Write remarks on report cards."
+      },
+      "exams_view_own_result": {
+        "label": "View own result",
+        "description": "A student or guardian sees their own result."
+      },
+      "staff_view": {
+        "label": "View staff",
+        "description": "See the staff directory and profiles."
+      },
+      "staff_leave": {
+        "label": "Handle leave",
+        "description": "Record and decide leave requests."
+      },
+      "staff_manage": {
+        "label": "Manage staff",
+        "description": "Add staff, edit records and end employment."
+      },
+      "staff_mark": {
+        "label": "Mark staff attendance",
+        "description": "Mark attendance of staff."
+      },
+      "staff_view_salary": {
+        "label": "View salaries",
+        "description": "See salary and pay details of staff."
+      },
+      "notices_view": {
+        "label": "View notices",
+        "description": "Read notices."
+      },
+      "notices_send": {
+        "label": "Send notices",
+        "description": "Write and send notices."
+      },
+      "roles_view": {
+        "label": "View roles",
+        "description": "See roles and the permission matrix."
+      },
+      "roles_manage": {
+        "label": "Manage roles",
+        "description": "Create roles and change their permissions."
+      },
+      "users_view": {
+        "label": "View people with access",
+        "description": "See who has an account."
+      },
+      "users_manage": {
+        "label": "Manage people with access",
+        "description": "Invite people, change roles and deactivate accounts."
+      },
+      "audit_view": {
+        "label": "View activity log",
+        "description": "See who changed access and when."
+      }
+    },
+    "sheet": {
+      "alsoAllows": "Also allowed, because it needs them: {names}.",
+      "alsoRemoves": "Also removed, because they need it: {names}.",
+      "reserved": "Only the owner has this. It cannot be given to another role.",
+      "ownerLocked": "The owner role always has full access and cannot be changed.",
+      "scopeLocked": "This role is fixed by its data scope and cannot be changed.",
+      "viewOnly": "You can view this role but not change it.",
+      "customScope": "A custom role sees data of the whole school.",
+      "rename": "Rename",
+      "reset": "Reset to default",
+      "name": "Name",
+      "descriptionLabel": "Description",
+      "saveName": "Save",
+      "cancel": "Cancel",
+      "renamed": "Role updated.",
+      "saved": "Permissions of {name} saved.",
+      "effectiveTitle": "What this role can open",
+      "canOpen": "can open",
+      "cannotOpen": "cannot open",
+      "granted": "{granted} of {total} permissions allowed.",
+      "search": "Search permissions",
+      "enabledOnly": "Allowed only",
+      "sensitiveOnly": "Sensitive only",
+      "grantAll": "Allow all",
+      "clear": "Clear",
+      "moduleCount": "{on} of {total}",
+      "noMatches": "No permissions match.",
+      "pendingTitle": "Unsaved changes",
+      "pending": "{added} to allow, {removed} to remove",
+      "sensitiveNote": "Includes sensitive permissions",
+      "undo": "Undo",
+      "discard": "Discard",
+      "review": "Review",
+      "save": "Save changes",
+      "unsavedTitle": "Discard your changes?",
+      "unsavedDescription": "{count, plural, one {# change has} other {# changes have}} not been saved.",
+      "keepEditing": "Keep editing",
+      "discardClose": "Discard and close",
+      "loadingTitle": "Role",
+      "loading": "Loading permissions.",
+      "notFound": "This role no longer exists."
+    },
+    "review": {
+      "title": "Review changes",
+      "description": "Check what will change before it is saved.",
+      "granted": "Allowed",
+      "removed": "Removed",
+      "addedTitle": "{count, plural, one {# permission to allow} other {# permissions to allow}}",
+      "removedTitle": "{count, plural, one {# permission to remove} other {# permissions to remove}}",
+      "ack": "{count, plural, one {I understand this gives access to sensitive information or actions.} other {I understand these give access to sensitive information or actions.}}",
+      "back": "Back",
+      "saving": "Saving",
+      "save": "Save changes"
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "saving": "Saving"
+    },
+    "create": {
+      "title": "Create role",
+      "description": "Name the role, then choose what it can do.",
+      "name": "Name",
+      "descriptionLabel": "Description (optional)",
+      "startFrom": "Start from",
+      "blank": "No permissions",
+      "copyOf": "Copy of {name}",
+      "scopeNote": "A custom role sees data of the whole school.",
+      "saved": "Role {name} created.",
+      "submit": "Create role"
+    },
+    "invite": {
+      "messageText": "Assalam o Alaikum {name}, you have been invited to sign in to the school's app. Open this link to set up your account: {link}\nThe link works until {expires}.",
+      "notSent": "Nothing has been sent yet. Copy this message or open it in WhatsApp to send it yourself.",
+      "messageLabel": "Invitation message",
+      "copy": "Copy message",
+      "copied": "Copied",
+      "whatsapp": "Open WhatsApp",
+      "done": "Done",
+      "renewedTitle": "New link for {name}",
+      "renewedDescription": "The old link no longer works.",
+      "createdTitle": "Invitation ready for {name}",
+      "createdDescription": "Share the message below with them.",
+      "title": "Invite user",
+      "description": "Give someone an account and a role.",
+      "person": "Person",
+      "notStaff": "Someone not on the staff list",
+      "name": "Full name",
+      "email": "Email",
+      "role": "Role",
+      "ownerAck": "I understand this person will have full access, including roles and salaries.",
+      "notSentYet": "This creates the invitation. You then send the message yourself.",
+      "submit": "Create invitation"
+    },
+    "change": {
+      "title": "Change role of {name}",
+      "description": "The new role applies the next time they open the app.",
+      "role": "New role",
+      "ownerAck": "I understand this person will have full access, including roles and salaries.",
+      "same": "This is already their role.",
+      "loses": "Loses:",
+      "gains": "Gains:",
+      "nothing": "nothing",
+      "saved": "Role of {name} changed.",
+      "submit": "Change role"
+    },
+    "deactivate": {
+      "title": "Deactivate {name}?",
+      "description": "They can no longer sign in. Their record and history stay, and you can reactivate them later.",
+      "confirm": "Deactivate",
+      "saved": "{name} deactivated."
+    },
+    "reactivate": {
+      "title": "Reactivate {name}?",
+      "description": "They can sign in again with their current role.",
+      "confirm": "Reactivate",
+      "saved": "{name} reactivated."
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "The role is removed for good. Nobody has it now.",
+      "confirm": "Delete role",
+      "saved": "Role {name} deleted."
+    },
+    "reset": {
+      "title": "Reset {name}?",
+      "description": "Its permissions go back to the default. Everyone with this role is affected.",
+      "confirm": "Reset",
+      "saved": "{name} reset to default."
+    },
+    "errors": {
+      "notFound": "This no longer exists. Refresh and try again.",
+      "invalid": "Something is not right. Check the details and try again.",
+      "nameTaken": "A role with this name already exists.",
+      "systemRole": "A built-in role cannot be changed this way.",
+      "customRole": "Only a custom role can be changed this way.",
+      "ownerLocked": "The owner role cannot be changed.",
+      "lockedRole": "This role is fixed and cannot be changed.",
+      "reserved": "Only the owner can have this permission.",
+      "needsView": "Allow viewing in that module first.",
+      "dependency": "Another permission depends on this one.",
+      "needsConfirm": "Confirm the sensitive permissions first.",
+      "needsAck": "Confirm that you understand before continuing.",
+      "roleInUse": "People still have this role. Move them first.",
+      "emailTaken": "This email already has an account.",
+      "alreadyHasAccount": "This person already has an account.",
+      "staffNotActive": "This staff member has left. Reinstate them first.",
+      "notInvited": "This person has not been invited.",
+      "deactivated": "This account is deactivated.",
+      "sameRole": "This is already their role.",
+      "lastOwner": "The school must keep at least one active owner.",
+      "alreadyDeactivated": "This account is already deactivated.",
+      "notDeactivated": "This account is not deactivated.",
+      "staffEnded": "This staff member has left.",
+      "forbidden": "You do not have permission to do this.",
+      "required": "This is required.",
+      "tooLong": "This is too long.",
+      "email": "Enter a valid email."
+    },
+    "home": {
+      "title": "Welcome, {role}",
+      "description": "These are the pages your role can open.",
+      "links": "Your pages",
+      "none": "Your role has no pages yet. Ask the owner."
+    }
+  },
+  "Forbidden": {
+    "title": "You do not have access to this page",
+    "description": "Your role does not include it. Ask the owner if you need it.",
+    "home": "Back to home"
   }
 }

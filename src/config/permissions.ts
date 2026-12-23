@@ -27,6 +27,14 @@ const PERMISSIONS = [
   "fees.export",
   "staff.view",
   "staff.leave",
+  "staff.manage",
+  "staff.mark",
+  "staff.view_salary",
+  "roles.view",
+  "roles.manage",
+  "users.view",
+  "users.manage",
+  "audit.view",
   "exams.view",
   "exams.create",
   "exams.update",
@@ -63,12 +71,32 @@ export const ROLES = [
 ] as const;
 export type Role = (typeof ROLES)[number];
 
-const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
+/** Access keys only the owner holds. They can never be granted to another role. */
+export const RESERVED_PERMISSIONS = [
+  "roles.view",
+  "roles.manage",
+  "users.view",
+  "users.manage",
+  "audit.view",
+] as const satisfies readonly Permission[];
+const OWNER_ONLY: readonly Permission[] = [
+  ...RESERVED_PERMISSIONS,
+  "staff.view_salary",
+];
+
+export const ALL_PERMISSIONS: readonly Permission[] = PERMISSIONS;
+
+/** What each system role holds before anyone edits it. */
+export const DEFAULT_ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   owner: PERMISSIONS,
   // The principal has no Fees pages.
   // The principal has everything in Exams except unpublishing, which is the owner's.
+  // Access to roles and users, and salaries, stay with the owner.
   principal: PERMISSIONS.filter(
-    (p) => !p.startsWith("fees.") && p !== "exams.unpublish",
+    (p) =>
+      !p.startsWith("fees.") &&
+      p !== "exams.unpublish" &&
+      !OWNER_ONLY.includes(p),
   ),
   // A teacher reads their own classes; the page scopes the data (see Scope in lib/mock/classes).
   teacher: [
@@ -108,13 +136,25 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   ],
 };
 
+/** Roles editable at run time. The roles store fills this in; until it does, the defaults apply. */
+const live = () =>
+  (globalThis as { __hazriRolePerms?: Map<string, readonly string[]> })
+    .__hazriRolePerms;
+
 // shortcut: the session does not carry a role yet, so everyone is the owner. Read it from the session once the API returns it.
-// In development MOCK_ROLE=accountant (or another role) shows the app as that role.
-export const currentRole: Role =
+// In development MOCK_ROLE=accountant (or another role id from the roles store) shows the app as that role.
+const SEEDED_CUSTOM_ROLES = ["front_desk"];
+const requested = process.env.MOCK_ROLE;
+export const currentRoleId: string =
   process.env.NODE_ENV === "development" &&
-  ROLES.includes(process.env.MOCK_ROLE as Role)
-    ? (process.env.MOCK_ROLE as Role)
+  requested &&
+  (ROLES.includes(requested as Role) || SEEDED_CUSTOM_ROLES.includes(requested))
+    ? requested
     : "owner";
+/** The system role whose data scope applies. A custom role sees all school data, like the principal. */
+export const currentRole: Role = ROLES.includes(currentRoleId as Role)
+  ? (currentRoleId as Role)
+  : "principal";
 
 /** The mock session: the role and, for a teacher, which staff member they are. */
 export const mockSession = {
@@ -127,6 +167,8 @@ export const mockSession = {
   guardianId: "g-0001",
 } as const;
 
-export function can(permission: Permission, role: Role = currentRole) {
-  return ROLE_PERMISSIONS[role].includes(permission);
+export function can(permission: Permission, role: string = currentRoleId) {
+  const granted = live()?.get(role);
+  if (granted) return granted.includes(permission);
+  return (DEFAULT_ROLE_PERMISSIONS[role as Role] ?? []).includes(permission);
 }

@@ -27,9 +27,14 @@ import {
 export default async function DashboardLayout({
   children,
   user,
+  granted,
+  roleName,
 }: {
   children: React.ReactNode;
   user: SessionUser;
+  granted: readonly string[];
+  /** Set for a custom role, whose name is not in the messages. */
+  roleName: string | null;
 }) {
   const [school, t] = await Promise.all([
     getSchoolProfile(),
@@ -38,7 +43,7 @@ export default async function DashboardLayout({
 
   return (
     <SidebarProvider>
-      <AppSidebar school={school} />
+      <AppSidebar school={school} granted={granted} />
       <SidebarInset>
         <header className="flex h-16 shrink-0 items-center gap-3 border-b px-4">
           <SidebarTrigger className="-ms-1" />
@@ -64,7 +69,7 @@ export default async function DashboardLayout({
             <LanguageSwitcher className="min-h-8 min-w-8" />
             <NavUser
               user={user}
-              roleLabel={t(`roles.${currentRole}`)}
+              roleLabel={roleName ?? t(`roles.${currentRole}`)}
               signOut={<SignOutMenuItem />}
             />
           </div>

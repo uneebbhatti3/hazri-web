@@ -19,9 +19,11 @@ import { Link } from "@/i18n/navigation";
 
 export function AppSidebar({
   school,
+  granted,
   ...props
 }: React.ComponentProps<typeof Sidebar> & {
   school: { name: string; city: string };
+  granted: readonly string[];
 }) {
   const side = useDirection() === "rtl" ? "right" : "left";
   return (
@@ -42,7 +44,7 @@ export function AppSidebar({
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain />
+        <NavMain granted={granted} />
       </SidebarContent>
       <SidebarRail />
     </Sidebar>
