@@ -48,7 +48,7 @@ import {
   statsOf,
   statusOf,
 } from "./notices-store.ts";
-import { school } from "./school.ts";
+import { brandingNow } from "./school-profile-store.ts";
 
 export * from "./notices-shared.ts";
 export { TEMPLATES, principalName, reachOf };
@@ -737,9 +737,7 @@ export async function deleteNotice(id: string): Promise<MutationResult> {
 }
 
 export const letterhead = () => ({
-  name: school.name,
-  city: school.city,
-  principal: principalName(),
+  school: brandingNow(),
   /** The mock clock, so the form checks a schedule against the same time the server does. */
   now: nowAt(),
 });

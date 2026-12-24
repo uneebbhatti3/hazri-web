@@ -64,3 +64,17 @@ Append only. Every change above writes an event: who, when, what, and for permis
 ## Dev switches
 
 `MOCK_ROLE=owner|principal|teacher|accountant|student|parent|front_desk`, `MOCK_SCENARIO=error|empty|loading`, `MOCK_NOW`.
+
+## School profile keys
+
+| Key                          | Sensitive | Requires                   | Default roles    |
+| ---------------------------- | --------- | -------------------------- | ---------------- |
+| `school.view`                | no        |                            | Owner, Principal |
+| `school.update`              | no        | `school.view`              | Owner            |
+| `school.view_registration`   | yes       | `school.view`              | Owner, Principal |
+| `school.update_registration` | yes       | `school.view_registration` | Owner            |
+| `school.view_bank`           | yes       | `school.view`              | Owner            |
+| `school.update_bank`         | yes       | `school.view_bank`         | Owner            |
+| `school.setup`               | no        |                            | Owner (reserved) |
+
+The Accountant has no bank key on purpose: challans print the bank details through `getChallanHeader`, which needs only `fees.view`. The Principal has no `fees.view`, so cannot print challans. `school.setup` lets the owner run onboarding and is in `RESERVED_PERMISSIONS`: it cannot be granted to another role. See `docs/mock-contract-school.md` and `docs/mock-contract-onboarding.md`.

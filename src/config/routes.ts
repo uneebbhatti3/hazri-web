@@ -26,6 +26,7 @@ export const APP_ROUTES: readonly AppRoute[] = [
   { href: "/staff", anyOf: ["staff.view"], label: "staff" },
   { href: "/roles", anyOf: ["roles.view"], label: "roles" },
   { href: "/notices", anyOf: ["notices.view"], label: "notices" },
+  { href: "/school-profile", anyOf: ["school.view"], label: "schoolProfile" },
 ];
 
 /** The route a path belongs to: the longest href that prefixes it. */

@@ -2,3 +2,4 @@
 export { ExamsPage } from "./components/exams-page";
 export { ExamPage } from "./components/exam-page";
 export { ExamsLoading, ExamLoading } from "./components/skeletons";
+export { ReportCardDocument } from "./components/report-card";

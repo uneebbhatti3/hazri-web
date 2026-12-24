@@ -1,6 +1,7 @@
 // The notice board's in-memory store: notices, history, reads, and everything derived from the school.
 // Status, reach and reads are derived, never stored. The API replaces this file.
 import { now } from "./clock.ts";
+import { tenantOf } from "./tenant.ts";
 import { peekSections } from "./classes.ts";
 import { rand } from "./random.ts";
 import { OWNER_NAME } from "./roles-store.ts";
@@ -176,6 +177,15 @@ export type Reader = {
 export function readerFor(role: string): Reader {
   const school = getSchool();
   const f = facts();
+  // A school with no students has no parent or student to read as.
+  if ((role === "parent" || role === "student") && school.students.length === 0)
+    return {
+      role,
+      group: role === "parent" ? "parents" : "students",
+      key: `none:${role}`,
+      sectionIds: [],
+      studentIds: [],
+    };
   if (role === "parent") {
     const byGuardian = new Map<string, string[]>();
     for (const st of school.students) {
@@ -372,7 +382,7 @@ export function state(): State {
     reads: new Map(),
     readsRev: 0,
     seq: 0,
-    nextRef: Math.max(...notices.map((n) => n.ref ?? 0)) + 1,
+    nextRef: Math.max(0, ...notices.map((n) => n.ref ?? 0)) + 1,
   };
   g.__hazriNotices = s;
   s.history = seedHistory(notices, s);
@@ -653,7 +663,8 @@ const SEEDS: Seed[] = [
 
 function seed(): Notice[] {
   let ref = 0;
-  return SEEDS.map((s, i) => {
+  // A new school has not sent anything.
+  return (tenantOf() === "new" ? [] : SEEDS).map((s, i) => {
     const by = s.by ?? "owner";
     const created = s.created
       ? atOf(...s.created)

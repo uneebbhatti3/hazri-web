@@ -1,3 +1,4 @@
+import type { SchoolBranding } from "./school-profile-shared.ts";
 // Types and constants the exams pages share with the browser. No school data here.
 
 export const EXAM_TYPES = [
@@ -364,7 +365,7 @@ export type CardRow = {
 };
 export type ReportCard = {
   exam: Exam;
-  school: { name: string; city: string };
+  school: SchoolBranding;
   pupil: {
     id: string;
     name: string;

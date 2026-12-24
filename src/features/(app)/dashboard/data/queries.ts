@@ -16,17 +16,19 @@ import {
   needsAttention,
   notifications,
   payments,
-  school,
   SNAPSHOT_AT,
   staffToday,
   termOf,
   TODAY,
   type School,
 } from "@/lib/mock/school";
+import { cache } from "react";
+
 import { ensureExams } from "@/lib/mock/exams";
 import { coverFor } from "@/lib/mock/timetable";
 import { can, currentRoleId } from "@/config/permissions";
 import { getRecent } from "@/lib/mock/notices";
+import { getBranding } from "@/lib/mock/school-profile";
 
 async function load<T>(pick: (s: School) => T): Promise<T> {
   // The exams module owns the exam list the dashboard shows; make sure it is loaded.
@@ -35,9 +37,10 @@ async function load<T>(pick: (s: School) => T): Promise<T> {
 }
 
 /** School name and city for the shell. Not delayed: the sidebar always needs it. */
-export async function getSchoolProfile() {
-  return { name: school.name, city: school.city };
-}
+export const getSchoolProfile = cache(async () => {
+  const b = await getBranding();
+  return { name: b.name, shortName: b.shortName, city: b.city, logo: b.logo };
+});
 
 export const getSnapshot = () =>
   load(() => ({ today: TODAY, snapshotAt: SNAPSHOT_AT }));

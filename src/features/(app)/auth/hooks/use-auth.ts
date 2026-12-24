@@ -6,6 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 
 import type { LoginInput } from "../schemas/login.schema";
 import type { SignupInput } from "../schemas/signup.schema";
+import { startSchoolAction } from "../server/start-school";
 import {
   getGoogleSignInUrl,
   signIn,
@@ -16,12 +17,12 @@ import {
 import { authKeys } from "./keys";
 
 /** On success the session cookie is set: refresh and go to the app. */
-function useEnterApp() {
+function useEnterApp(to: "/dashboard" | "/onboarding" = "/dashboard") {
   const router = useRouter();
   const queryClient = useQueryClient();
   return () => {
     queryClient.invalidateQueries({ queryKey: authKeys.session() });
-    router.replace("/dashboard");
+    router.replace(to);
     router.refresh();
   };
 }
@@ -35,9 +36,13 @@ export function useLogin() {
 }
 
 export function useSignup() {
-  const onSuccess = useEnterApp();
+  // A new account is a new school: it sets itself up first.
+  const onSuccess = useEnterApp("/onboarding");
   return useMutation({
-    mutationFn: (input: SignupInput) => signUp(input),
+    mutationFn: async (input: SignupInput) => {
+      await signUp(input);
+      await startSchoolAction();
+    },
     onSuccess,
   });
 }

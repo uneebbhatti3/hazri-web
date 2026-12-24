@@ -1,6 +1,10 @@
 // The roles, accounts, invitations and audit log, kept in memory for the running server.
 // The API replaces this; see docs/mock-contract-roles.md.
-import { DEFAULT_ROLE_PERMISSIONS, ROLES } from "../../config/permissions.ts";
+import {
+  ALL_PERMISSIONS,
+  DEFAULT_ROLE_PERMISSIONS,
+  ROLES,
+} from "../../config/permissions.ts";
 
 import { peekSchool } from "./classes.ts";
 import { now } from "./clock.ts";
@@ -190,6 +194,7 @@ function seedAudit(accounts: Account[]): AuditEvent[] {
       | "removed"
       | "fromRole"
       | "toRole"
+      | "changes"
     > &
       Partial<AuditEvent>,
   ) =>
@@ -198,6 +203,7 @@ function seedAudit(accounts: Account[]): AuditEvent[] {
       actorId: SELF_ID,
       actorName: OWNER_NAME,
       added: [],
+      changes: [],
       removed: [],
       fromRole: null,
       toRole: null,
@@ -238,7 +244,15 @@ function seedAudit(accounts: Account[]): AuditEvent[] {
 }
 
 export function store(): Store {
-  if (g.__hazriRoles?.version === 1) return g.__hazriRoles;
+  if (g.__hazriRoles?.version === 1) {
+    // The owner is locked and holds every key, including ones added since this server started.
+    const owner = g.__hazriRoles.perms.get("owner");
+    if (owner && ALL_PERMISSIONS.some((k) => !owner.has(k))) {
+      for (const k of ALL_PERMISSIONS) owner.add(k);
+      sync(g.__hazriRoles);
+    }
+    return g.__hazriRoles;
+  }
   const { roles, perms } = seedRoles();
   const accounts = seedAccounts();
   const s: Store = {
@@ -271,7 +285,7 @@ export const nextId = (prefix: string) => `${prefix}-${++store().seq}`;
 
 export function log(
   action: AuditAction,
-  target: { type: "role" | "account"; id: string; name: string },
+  target: { type: "role" | "account" | "school"; id: string; name: string },
   extra: Partial<AuditEvent> = {},
   actorId = SELF_ID,
 ) {
@@ -291,6 +305,7 @@ export function log(
     removed: [],
     fromRole: null,
     toRole: null,
+    changes: [],
     ...extra,
   });
 }
@@ -326,3 +341,18 @@ export const formerWithAccess = () =>
   store().accounts.filter(
     (a) => a.staffId && a.status !== "deactivated" && !isActive(a.staffId),
   );
+
+/** A copy of the accounts, invitations and audit log; the returned function puts them back. Onboarding rolls back with it. */
+export function snapshotRoles() {
+  const s = store();
+  const accounts = s.accounts.map((a) => ({ ...a }));
+  const invites = new Map(s.invites);
+  const audit = [...s.audit];
+  const seq = s.seq;
+  return () => {
+    s.accounts = accounts;
+    s.invites = invites;
+    s.audit = audit;
+    s.seq = seq;
+  };
+}

@@ -4210,7 +4210,8 @@
       "phone": "Use the form 0300-1234567.",
       "email": "Enter a valid email.",
       "cnic": "Use the form 35202-1234567-1.",
-      "number": "Enter a valid number."
+      "number": "Enter a valid number.",
+      "cnicTaken": "Another staff member already has this CNIC."
     },
     "profile": {
       "tabs": {
@@ -4502,7 +4503,9 @@
         "invitation_renewed": "renewed the invitation of {target}.",
         "user_role_changed": "changed the role of {target} from {from} to {to}.",
         "user_deactivated": "deactivated {target}.",
-        "user_reactivated": "reactivated {target}."
+        "user_reactivated": "reactivated {target}.",
+        "school_updated": "updated {target}.",
+        "school_setup": "set up {target}."
       },
       "types": {
         "role_created": "Role created",
@@ -4515,7 +4518,9 @@
         "invitation_renewed": "Invitation renewed",
         "user_role_changed": "Role changed",
         "user_deactivated": "User deactivated",
-        "user_reactivated": "User reactivated"
+        "user_reactivated": "User reactivated",
+        "school_updated": "School profile updated",
+        "school_setup": "School set up"
       },
       "added": "Added",
       "removed": "Removed",
@@ -4547,7 +4552,8 @@
         "exams": "Exams and results",
         "staff": "Staff",
         "notices": "Notices",
-        "access": "Roles and access"
+        "access": "Roles and access",
+        "school": "School profile"
       },
       "classes_view": {
         "label": "View classes",
@@ -4796,6 +4802,34 @@
       "notices_export_recipients": {
         "label": "Export recipient lists",
         "description": "Download names, phone numbers and classes of people who have not read."
+      },
+      "school_view": {
+        "label": "View the school profile",
+        "description": "See the school's identity, contact, leadership and academic setup."
+      },
+      "school_update": {
+        "label": "Edit the school profile",
+        "description": "Change identity, contact, leadership and academic setup."
+      },
+      "school_view_registration": {
+        "label": "View registration details",
+        "description": "See the registration number, board and NTN."
+      },
+      "school_update_registration": {
+        "label": "Edit registration details",
+        "description": "Change the registration number, board and NTN."
+      },
+      "school_view_bank": {
+        "label": "View bank details",
+        "description": "See the account that fee challans print."
+      },
+      "school_update_bank": {
+        "label": "Edit bank details",
+        "description": "Change the account printed on fee challans."
+      },
+      "school_setup": {
+        "label": "Set up the school",
+        "description": "Only the owner sets up a new school."
       }
     },
     "sheet": {
@@ -5319,6 +5353,387 @@
       "discardBody": "Your changes have not been saved.",
       "keepEditing": "Keep editing",
       "discard": "Discard"
+    }
+  },
+  "School": {
+    "title": "School profile",
+    "description": "Your school's identity, as it appears on documents.",
+    "documentsPreview": "Documents preview",
+    "sections": {
+      "identity": "Identity",
+      "contact": "Contact and location",
+      "leadership": "Leadership and signatory",
+      "academic": "Academic setup",
+      "registration": "Registration and affiliation",
+      "bank": "Bank details"
+    },
+    "fields": {
+      "nameEn": "School name",
+      "nameUr": "School name in Urdu",
+      "shortName": "Short name",
+      "tagline": "Tagline",
+      "logo": "Logo",
+      "establishedYear": "Year established",
+      "type": "School type",
+      "genderMix": "Boys, girls or co-education",
+      "medium": "Medium of instruction",
+      "addressEn": "Address (English)",
+      "addressUr": "Address (Urdu)",
+      "area": "Area",
+      "city": "City",
+      "province": "Province",
+      "postalCode": "Postal code",
+      "phone": "Phone",
+      "phone2": "Second phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "website": "Website",
+      "officeHours": "Office hours",
+      "owner": "Owner",
+      "principal": "Principal",
+      "principalTitle": "Principal's title",
+      "signatoryName": "Signatory name",
+      "signatoryTitle": "Signatory title",
+      "vicePrincipal": "Vice principal",
+      "levels": "Levels",
+      "classesFrom": "Lowest class",
+      "classesTo": "Highest class",
+      "startMonth": "Academic year starts in",
+      "terms": "Terms",
+      "offDays": "Weekly off days",
+      "registrationNo": "Registration number",
+      "authority": "Registering authority",
+      "board": "Board",
+      "boardCode": "Board code",
+      "ntn": "NTN",
+      "bankName": "Bank",
+      "branch": "Branch",
+      "accountTitle": "Account title",
+      "accountNo": "Account number or IBAN",
+      "instruction": "Deposit instruction"
+    },
+    "titles": {
+      "principal": "Principal",
+      "headmaster": "Headmaster",
+      "headmistress": "Headmistress",
+      "vicePrincipal": "Vice principal",
+      "chairperson": "Chairperson",
+      "owner": "Owner"
+    },
+    "bank": {
+      "bankName": "Bank",
+      "accountTitle": "Account title",
+      "accountNo": "Account number"
+    },
+    "types": {
+      "private": "Private",
+      "trust": "Trust",
+      "society": "Society"
+    },
+    "gender": {
+      "boys": "Boys",
+      "girls": "Girls",
+      "co": "Co-education"
+    },
+    "media": {
+      "english": "English",
+      "urdu": "Urdu",
+      "both": "English and Urdu"
+    },
+    "levels": {
+      "preschool": "Pre-school",
+      "primary": "Primary",
+      "middle": "Middle",
+      "secondary": "Secondary"
+    },
+    "provinces": {
+      "punjab": "Punjab",
+      "sindh": "Sindh",
+      "kp": "Khyber Pakhtunkhwa",
+      "balochistan": "Balochistan",
+      "islamabad": "Islamabad",
+      "gb": "Gilgit-Baltistan",
+      "ajk": "Azad Kashmir"
+    },
+    "boards": {
+      "none": "Not affiliated",
+      "lahore": "BISE Lahore",
+      "gujranwala": "BISE Gujranwala",
+      "rawalpindi": "BISE Rawalpindi",
+      "faisalabad": "BISE Faisalabad",
+      "multan": "BISE Multan",
+      "fbise": "Federal Board"
+    },
+    "months": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    },
+    "days": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "edit": "Edit",
+    "editSection": "Edit {section}",
+    "reveal": "Reveal",
+    "hide": "Hide",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving",
+    "saved": "Saved {section}.",
+    "notSet": "Not set",
+    "logoSet": "Uploaded",
+    "classes": "Classes",
+    "classesRange": "Class {from} to {to}",
+    "noTerms": "No terms are set.",
+    "termHeading": "Term",
+    "termStart": "Starts",
+    "termEnd": "Ends",
+    "termName": "Term {n} name",
+    "addTerm": "Add a term",
+    "termUp": "Move term {n} up",
+    "termDown": "Move term {n} down",
+    "termRemove": "Remove term {n}",
+    "termPages": "Term dates are read by Timetable, Attendance and Exams. Changing them changes those pages.",
+    "sameAsPrincipal": "Same as principal",
+    "signatoryNote": "The signatory appears on circulars, receipts and report cards.",
+    "bankNote": "These details print on every fee challan. A change applies to challans of the current month and later; earlier months keep the old details.",
+    "confirm_registration": "I confirm these registration details are correct. They appear on official documents.",
+    "confirm_bank": "I confirm these bank details are correct. Parents will pay into this account.",
+    "lockupPreview": "How the header looks on documents",
+    "logoHint": "PNG, JPEG or WebP, up to 1 MB. SVG is not accepted.",
+    "removeLogo": "Remove logo",
+    "unsaved": {
+      "title": "Discard your changes?",
+      "body": "What you changed has not been saved.",
+      "keep": "Keep editing",
+      "discard": "Discard"
+    },
+    "completeness": {
+      "title": "Profile completeness",
+      "percent": "{percent}% complete",
+      "done": "Everything is filled in.",
+      "missing": "Still missing",
+      "items": {
+        "logo": "Logo",
+        "urduName": "Urdu name",
+        "established": "Year established",
+        "registration": "Registration number",
+        "board": "Board affiliation",
+        "bank": "Bank details",
+        "signatory": "Signatory",
+        "contact": "Phone and email",
+        "terms": "Terms"
+      }
+    },
+    "glance": {
+      "sections": "Sections",
+      "students": "Students",
+      "teachers": "Teachers",
+      "staff": "Other staff"
+    },
+    "history": {
+      "title": "Change history",
+      "empty": "Nothing has changed yet.",
+      "viewAll": "Open the full activity log"
+    },
+    "docs": {
+      "title": "Documents preview",
+      "circular": "Circular",
+      "challan": "Fee challan",
+      "receipt": "Receipt",
+      "card": "Report card header",
+      "lang": "Circular language",
+      "en": "English",
+      "ur": "Urdu",
+      "both": "Both",
+      "to": "All parents"
+    },
+    "errors": {
+      "required": "This is required.",
+      "tooLong": "This is too long.",
+      "year": "Enter a year from 1900 to this year.",
+      "phone": "Enter a valid phone number, like 0300-1234567 or 042-35761234.",
+      "whatsapp": "Enter a mobile number, like 0300-1234567.",
+      "email": "Enter a valid email address.",
+      "website": "Enter a website starting with https://.",
+      "logoType": "Use a PNG, JPEG or WebP image. SVG is not accepted.",
+      "logoSize": "The logo must be 1 MB or smaller.",
+      "termOrder": "The end date is before the start date.",
+      "termOutside": "Terms must stay inside one academic year.",
+      "termOverlap": "This term overlaps an earlier one.",
+      "levels": "Choose at least one level.",
+      "classesRange": "Choose classes from 1 to 12, lowest first.",
+      "invalid": "Check the highlighted fields.",
+      "ntn": "Enter a valid NTN.",
+      "account": "Enter a valid account number or IBAN.",
+      "tooMany": "Too many terms.",
+      "forbidden": "You do not have permission to do this.",
+      "confirmNeeded": "Tick the confirmation before saving."
+    },
+    "edit_identity": {
+      "title": "Edit identity",
+      "description": "Changes are recorded in the activity log."
+    },
+    "edit_contact": {
+      "title": "Edit contact and location",
+      "description": "Changes are recorded in the activity log."
+    },
+    "edit_leadership": {
+      "title": "Edit leadership",
+      "description": "Changes are recorded in the activity log."
+    },
+    "edit_academic": {
+      "title": "Edit academic setup",
+      "description": "Changes are recorded in the activity log."
+    },
+    "edit_registration": {
+      "title": "Edit registration",
+      "description": "Changes are recorded in the activity log."
+    },
+    "edit_bank": {
+      "title": "Edit bank details",
+      "description": "Changes are recorded in the activity log."
+    }
+  },
+  "Onboarding": {
+    "home": "Hazri home",
+    "saveExit": "Save and exit",
+    "progress": "Setup progress",
+    "stepOf": "Step {n} of {total}",
+    "status": {
+      "current": "Current step",
+      "completed": "Done",
+      "skipped": "Skipped",
+      "locked": "Locked"
+    },
+    "steps": {
+      "school": {
+        "name": "School",
+        "title": "Tell us about your school",
+        "reason": "Your name and details print on every circular, challan and receipt."
+      },
+      "academic": {
+        "name": "Classes",
+        "title": "How is your school organized?",
+        "reason": "We create your classes and sections from this, so the Classes page is ready."
+      },
+      "team": {
+        "name": "Team",
+        "title": "Bring your team in",
+        "reason": "Invite your principal and accountant now, or do it later. You can skip this."
+      },
+      "review": {
+        "name": "Review",
+        "title": "Everything look right?",
+        "reason": "Check your answers, then create your school."
+      }
+    },
+    "back": "Back",
+    "continue": "Continue",
+    "skip": "Set this up later",
+    "create": "Create my school",
+    "creating": "Creating your school…",
+    "tryAgain": "Try again",
+    "notice": {
+      "saveFailed": "We couldn't save your answers just now. You can keep going; we'll try again.",
+      "failed": "That didn't work. Please try again."
+    },
+    "school": {
+      "contactHeading": "Contact",
+      "previewHeading": "How your school will appear",
+      "previewEmpty": "Type your school's name to see it here.",
+      "previewNote": "This is the header on your circulars, challans and receipts."
+    },
+    "academic": {
+      "presets": "Classes your school teaches",
+      "preset": {
+        "class1to10": "Class 1 to 10",
+        "preschoolTo10": "Pre-school to Class 10",
+        "class1to8": "Class 1 to 8",
+        "custom": "Custom range"
+      },
+      "levelsError": "Choose at least one level.",
+      "sectionsEvery": "Sections in every class",
+      "perClass": "Change the sections of a single class",
+      "fewer": "Fewer sections: {name}",
+      "more": "More sections: {name}",
+      "later": "You can change classes later on the Classes page. Students are assigned to sections there.",
+      "previewHeading": "Your classes",
+      "counts": "{classes, plural, one {# class} other {# classes}}, {sections, plural, one {# section} other {# sections}}",
+      "noClasses": "No classes yet. Choose a level and a range."
+    },
+    "team": {
+      "notSent": "Nothing is sent from here. After your school is created you get a message to copy or open in WhatsApp, and you send it yourself.",
+      "role": {
+        "principal": "Principal",
+        "accountant": "Accountant"
+      },
+      "name": "Full name",
+      "email": "Email",
+      "teachersLater": "Add teachers later from Staff."
+    },
+    "review": {
+      "editStep": "Edit {name}",
+      "edit": "Edit",
+      "school": "School",
+      "academic": "Classes",
+      "team": "Team",
+      "counts": "{classes, plural, one {# class} other {# classes}}, {sections, plural, one {# section} other {# sections}}",
+      "terms": "{n, plural, one {# term} other {# terms}}",
+      "starts": "Year starts in {month}",
+      "teamSkipped": "Not invited yet",
+      "teamNone": "Not invited yet",
+      "failed": "We couldn't create your school. Nothing was saved, and your answers are kept. Try again.",
+      "note": "You can change all of this later on the School profile and Classes pages."
+    },
+    "done": {
+      "title": "Your school is ready",
+      "created": "We created {classes, plural, one {# class} other {# classes}} and {sections, plural, one {# section} other {# sections}}.",
+      "invitations": "Invitations",
+      "notSent": "Nothing has been sent. Copy each message or open it in WhatsApp, and send it yourself.",
+      "dashboard": "Go to dashboard",
+      "profile": "Open School profile"
+    },
+    "started": {
+      "title": "Get started",
+      "progress": "{done} of {total} done",
+      "dismiss": "Hide this card",
+      "done": "Done",
+      "todo": "To do",
+      "items": {
+        "profile": "Complete your school profile",
+        "teachers": "Add your teachers",
+        "students": "Add your students",
+        "principal": "Invite your principal",
+        "notice": "Send your first notice"
+      },
+      "actions": {
+        "profile": "Open profile",
+        "teachers": "Add teachers",
+        "students": "Add students",
+        "principal": "Invite",
+        "notice": "Write a notice"
+      }
+    },
+    "error": {
+      "title": "We couldn't load your setup",
+      "description": "Your answers are safe. Try again.",
+      "retry": "Try again"
     }
   }
 }

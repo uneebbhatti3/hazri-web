@@ -64,7 +64,8 @@ import {
   type TrendGroup,
 } from "./exams-shared.ts";
 import { rand } from "./random.ts";
-import { getSchool, school as schoolInfo, type School } from "./school.ts";
+import { getSchool, type School } from "./school.ts";
+import { brandingNow } from "./school-profile-store.ts";
 import { peek as peekStudents } from "./students.ts";
 
 export * from "./exams-shared.ts";
@@ -1600,7 +1601,7 @@ export function reportCard(
   const att = attendanceFor(exam, r.pupil);
   return {
     exam,
-    school: { name: schoolInfo.name, city: schoolInfo.city },
+    school: brandingNow(),
     pupil: {
       id: r.pupil.id,
       name: r.pupil.name,

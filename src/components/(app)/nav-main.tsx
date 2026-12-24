@@ -109,7 +109,7 @@ const navGroups: readonly { label: Label; links: readonly NavLink[] }[] = [
         href: "/settings",
         label: "settings",
         icon: Settings,
-        items: [{ href: "/settings/school", label: "schoolProfile" }],
+        items: [{ href: "/school-profile", label: "schoolProfile" }],
       },
     ],
   },

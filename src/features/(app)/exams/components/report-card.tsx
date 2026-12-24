@@ -12,12 +12,15 @@ import {
 } from "@/components/ui/table";
 import type { ReportCard } from "@/lib/mock/exams-shared";
 
+import { SchoolLockup } from "@/components/(app)/school-lockup";
+
 import { useDates, useNumbers } from "./shared";
 
 /** One report card. The same layout is shown in the preview and printed on A4. */
 export function ReportCardDocument({ card }: { card: ReportCard }) {
   const t = useTranslations("Exams.card");
   const tr = useTranslations("Exams.result");
+  const ts = useTranslations("School.titles");
   const dates = useDates();
   const { n, marks, pct } = useNumbers();
   const a = card.attendance;
@@ -30,8 +33,7 @@ export function ReportCardDocument({ card }: { card: ReportCard }) {
       aria-label={t("label", { name: card.pupil.name })}
     >
       <header className="grid gap-1 text-center">
-        <h2 className="text-lg font-semibold">{card.school.name}</h2>
-        <p className="text-muted-foreground">{card.school.city}</p>
+        <SchoolLockup school={card.school} />
         <p className="font-medium">
           {card.exam.name} · {t("term", { term: n(card.exam.term) })}
         </p>
@@ -145,7 +147,9 @@ export function ReportCardDocument({ card }: { card: ReportCard }) {
           <div key={k} className="border-t pt-1">
             {k === "classTeacher" && card.classTeacher
               ? `${t(k)}: ${card.classTeacher}`
-              : t(k)}
+              : k === "principal"
+                ? `${ts(card.school.signatory.title as never)}: ${card.school.signatory.name}`
+                : t(k)}
           </div>
         ))}
       </footer>

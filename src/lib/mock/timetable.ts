@@ -302,6 +302,18 @@ function seed(): State {
   const deliberate = new Set<string>();
   const mark = (s: Slot) =>
     deliberate.add(slotKey(s.sectionId, s.day, s.period));
+  const finish = (): State => ({
+    version: 2,
+    bell: BELL.map((b) => ({ ...b })),
+    perDay: { ...PERIODS_PER_DAY },
+    slots,
+    subs: [],
+    seeded: new Set(),
+    deliberate,
+    updatedAt: `${now().date}T${now().time}`,
+  });
+  // A school with no teachers has nothing to put on a timetable yet.
+  if (slots.size === 0) return finish();
   const at = (sectionIndex: number, day: Day, period: number) =>
     slots.get(slotKey(sections[sectionIndex]!.id, day, period))!;
   const busyAt = (teacher: string, day: Day, period: number) =>
@@ -360,16 +372,7 @@ function seed(): State {
     mark(second);
   }
 
-  return {
-    version: 2,
-    bell: BELL.map((b) => ({ ...b })),
-    perDay: { ...PERIODS_PER_DAY },
-    slots,
-    subs: [],
-    seeded: new Set(),
-    deliberate,
-    updatedAt: `${now().date}T${now().time}`,
-  };
+  return finish();
 }
 
 const g = globalThis as unknown as { __hazriTimetable?: State };

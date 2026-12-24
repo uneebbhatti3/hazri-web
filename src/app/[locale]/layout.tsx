@@ -81,6 +81,8 @@ export default async function LocaleLayout({
     Auth: messages.Auth,
     Dashboard: messages.Dashboard,
     AppNav: messages.AppNav,
+    School: messages.School,
+    Onboarding: messages.Onboarding,
     Classes: messages.Classes,
     Timetable: messages.Timetable,
     Students: messages.Students,

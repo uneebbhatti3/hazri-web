@@ -12,8 +12,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { siteConfig } from "@/config/site";
+import { SchoolLockup } from "@/components/(app)/school-lockup";
 import type { ChallanDetail, ReceiptDetail } from "@/lib/mock/fees-shared";
+import type { Bank, SchoolBranding } from "@/lib/mock/school-profile-shared";
 
 import type { PrintDocs } from "../server/actions";
 
@@ -51,19 +52,37 @@ export function PrintHost({
     <div id="print-root">
       <style>{`@page { size: ${landscape ? "A4 landscape" : "A4"}; margin: 8mm; }`}</style>
       {docs.kind === "challans" ? (
-        docs.docs.map((d) => <ChallanSheet key={d.id} detail={d} />)
+        docs.docs.map((d) => (
+          <ChallanSheet
+            key={d.id}
+            detail={d}
+            school={docs.school}
+            bank={docs.banks[d.month] ?? null}
+          />
+        ))
       ) : docs.kind === "receipts" ? (
-        docs.docs.map((d) => <ReceiptSheet key={d.number} receipt={d} />)
+        docs.docs.map((d) => (
+          <ReceiptSheet key={d.number} receipt={d} school={docs.school} />
+        ))
       ) : (
-        <DailyReport report={docs.report} />
+        <DailyReport report={docs.report} school={docs.school} />
       )}
     </div>,
     document.body,
   );
 }
 
-function ChallanSheet({ detail }: { detail: ChallanDetail }) {
+export function ChallanSheet({
+  detail,
+  school,
+  bank,
+}: {
+  detail: ChallanDetail;
+  school: SchoolBranding;
+  bank: Bank | null;
+}) {
   const t = useTranslations("Challans.print");
+  const tb = useTranslations("School.bank");
   const money = useMoney();
   const dates = useDates();
   return (
@@ -71,8 +90,8 @@ function ChallanSheet({ detail }: { detail: ChallanDetail }) {
       {CHALLAN_COPIES.map((copy) => (
         <article key={copy} className="grid content-start gap-2 border p-3">
           <header className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-sm font-semibold">{siteConfig.name}</p>
+            <div className="grid gap-1">
+              <SchoolLockup school={school} align="start" />
               <p>{t("challanTitle")}</p>
             </div>
             <p className="font-medium">{t(`copy.${copy}`)}</p>
@@ -127,6 +146,24 @@ function ChallanSheet({ detail }: { detail: ChallanDetail }) {
               </TableRow>
             </TableBody>
           </Table>
+          {bank ? (
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 border-t pt-2">
+              <dt>{tb("bankName")}</dt>
+              <dd>
+                {bank.bankName}
+                {bank.branch ? `, ${bank.branch}` : ""}
+              </dd>
+              <dt>{tb("accountTitle")}</dt>
+              <dd>{bank.accountTitle}</dd>
+              <dt>{tb("accountNo")}</dt>
+              <dd className="tabular-nums" dir="ltr">
+                {bank.accountNo}
+              </dd>
+              {bank.instruction ? (
+                <dd className="col-span-2">{bank.instruction}</dd>
+              ) : null}
+            </dl>
+          ) : null}
           <p className="pt-6">{t("stamp")}</p>
         </article>
       ))}
@@ -134,7 +171,13 @@ function ChallanSheet({ detail }: { detail: ChallanDetail }) {
   );
 }
 
-function ReceiptSheet({ receipt }: { receipt: ReceiptDetail }) {
+export function ReceiptSheet({
+  receipt,
+  school,
+}: {
+  receipt: ReceiptDetail;
+  school: SchoolBranding;
+}) {
   const t = useTranslations("Challans.print");
   const tm = useTranslations("Challans.methods");
   const money = useMoney();
@@ -144,8 +187,8 @@ function ReceiptSheet({ receipt }: { receipt: ReceiptDetail }) {
       {RECEIPT_COPIES.map((copy) => (
         <article key={copy} className="grid content-start gap-3 border p-4">
           <header className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-base font-semibold">{siteConfig.name}</p>
+            <div className="grid gap-1">
+              <SchoolLockup school={school} align="start" />
               <p>{t("receiptTitle")}</p>
             </div>
             <div className="text-end">
@@ -213,8 +256,10 @@ function ReceiptSheet({ receipt }: { receipt: ReceiptDetail }) {
 
 function DailyReport({
   report,
+  school,
 }: {
   report: Extract<PrintDocs, { kind: "report" }>["report"];
+  school: SchoolBranding;
 }) {
   const t = useTranslations("Challans.print");
   const tm = useTranslations("Challans.methods");
@@ -222,8 +267,8 @@ function DailyReport({
   const dates = useDates();
   return (
     <section className="grid gap-4 text-sm">
-      <header>
-        <p className="text-base font-semibold">{siteConfig.name}</p>
+      <header className="grid gap-1">
+        <SchoolLockup school={school} align="start" />
         <p>{t("reportTitle", { date: dates.day(report.date) })}</p>
       </header>
       <Table>

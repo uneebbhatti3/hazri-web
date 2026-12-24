@@ -21,6 +21,7 @@ import { lastSchoolDays } from "./calendar.ts";
 import { isoDate, pad, rand } from "./random.ts";
 import { core, isActive, pendingLeaveCount, statusOn } from "./staff-status.ts";
 import { SNAPSHOT_AT, TODAY } from "./today.ts";
+import { startsWithClasses, tenantOf } from "./tenant.ts";
 export { SNAPSHOT_AT, TODAY };
 /** Monthly fee invoices fall due on this day of the month. */
 const FEE_DUE_DAY = 10;
@@ -482,11 +483,22 @@ export const examDaysNow = (): readonly string[] =>
 
 export function buildSchool() {
   const [current, previous] = academicYears;
-  const classes = buildClasses();
+  // A new school has no people. One that has finished setting up has its default sections, still empty.
+  const empty = tenantOf() === "new";
+  const classes = !empty
+    ? buildClasses()
+    : startsWithClasses()
+      ? buildClasses().map((c) => ({
+          ...c,
+          feePaisa: 0,
+          challanGenerated: false,
+          attendanceMarked: false,
+        }))
+      : [];
   const classById = new Map(classes.map((c) => [c.id, c]));
   const month = Number(TODAY.slice(5, 7));
   const currentMonth = (month + 8) % 12; // April = 0
-  const students = buildStudents(classes, currentMonth);
+  const students = empty ? [] : buildStudents(classes, currentMonth);
   const invoices = buildInvoices(
     students,
     classById,
@@ -503,7 +515,7 @@ export function buildSchool() {
     null,
   );
   // A person's status today is read live from the staff source, so a change there shows everywhere.
-  const staff: StaffMember[] = STAFF_ROSTER.map((m) =>
+  const staff: StaffMember[] = (empty ? [] : STAFF_ROSTER).map((m) =>
     Object.defineProperty({ ...m, substitute: null } as StaffMember, "status", {
       enumerable: true,
       get: (): StaffStatus => {
@@ -520,7 +532,7 @@ export function buildSchool() {
     previousInvoices,
     currentMonth,
     staff,
-    withdrawals: buildWithdrawals(current.startYear, currentMonth),
+    withdrawals: empty ? [] : buildWithdrawals(current.startYear, currentMonth),
     attendance: newAttendanceStore(),
     /** Bumped whenever a student is admitted, moved or withdrawn, so derived figures are rebuilt. */
     version: 0,
@@ -757,7 +769,7 @@ export function kpis(s: School) {
     attendance: {
       present,
       strength,
-      rate: present / strength,
+      rate: strength ? present / strength : 0,
       yesterday: trend[TREND_DAYS - 2]!.rate,
     },
     collected: {
