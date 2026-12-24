@@ -20,6 +20,7 @@ export function useNoticeTools() {
   const format = useFormatter();
   const t = useTranslations("Notices");
   const tp = useTranslations("Notices.print");
+  const ts = useTranslations("School.titles");
 
   const load = async (id: string) => {
     const [d, head] = await Promise.all([
@@ -55,7 +56,7 @@ export function useNoticeTools() {
             date: tp("date"),
             to: tp("to"),
             subject: tp("subject"),
-            principal: tp("principal"),
+            principal: ts(head.school.signatory.title),
             audience: "",
             urdu: "",
           },
@@ -69,7 +70,7 @@ export function useNoticeTools() {
       const got = await load(id);
       if (!got) return false;
       await navigator.clipboard.writeText(
-        shareText(got.d, locale, got.head.name),
+        shareText(got.d, locale, got.head.school.name),
       );
       return true;
     },
@@ -77,7 +78,9 @@ export function useNoticeTools() {
       const w = openWindow();
       const got = await load(id);
       if (!got || !w) return w?.close();
-      w.location.href = whatsappHref(shareText(got.d, locale, got.head.name));
+      w.location.href = whatsappHref(
+        shareText(got.d, locale, got.head.school.name),
+      );
     },
   };
 }

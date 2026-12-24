@@ -156,18 +156,23 @@ function seed(): State {
   const teachers = school.staff
     .filter((m) => m.role === "teacher")
     .map((m) => ({ id: m.id, name: m.name }));
-  const classes: ClassRoom[] = Array.from({ length: 10 }, (_, i) => ({
-    id: `class-${i + 1}`,
-    name: `Class ${i + 1}`,
-    wing: wingOf(i + 1),
-    order: i + 1,
-  }));
+  const classes: ClassRoom[] = Array.from(
+    { length: school.classes.length === 0 ? 0 : 10 },
+    (_, i) => ({
+      id: `class-${i + 1}`,
+      name: `Class ${i + 1}`,
+      wing: wingOf(i + 1),
+      order: i + 1,
+    }),
+  );
   let next = 0;
   const sections = school.classes.map((c, i) => ({
     id: c.id,
     classId: `class-${c.grade}`,
     name: c.name.split("-")[1]!,
-    teacherId: WITHOUT_TEACHER.has(c.name) ? null : teachers[next++]!.id,
+    teacherId: WITHOUT_TEACHER.has(c.name)
+      ? null
+      : (teachers[next++]?.id ?? null),
     room: `Room ${c.grade * 10 + (i % 2) + 1}`,
     capacity: CAPACITY[c.name] ?? DEFAULT_CAPACITY,
   }));
@@ -176,7 +181,7 @@ function seed(): State {
   let turn = 0;
   for (const cfg of sections) {
     const wing = classes.find((c) => c.id === cfg.classId)!.wing;
-    for (const subject of SUBJECTS[wing]) {
+    for (const subject of teachers.length ? SUBJECTS[wing] : []) {
       subjectTeachers.set(
         `${cfg.id}:${subject}`,
         teachers[turn++ % teachers.length]!.id,
@@ -264,6 +269,8 @@ function view(st: State, cfg: SectionConfig): SectionView {
 /** Each subject of a section with its teacher; teachers are picked from the staff list. */
 function subjectsOf(st: State, v: SectionView) {
   const wing = v.wing;
+  // A school with no teachers has no subject teachers to list.
+  if (st.teachers.length === 0) return [];
   return SUBJECTS[wing].map((name, k) => {
     // A section added later has no seeded teachers yet, so it falls back to a stable pick.
     const id =
@@ -528,17 +535,20 @@ function claimTeacher(
   return null;
 }
 
-export async function createClass(input: {
+type NewClass = {
   name: string;
   wing: Wing;
   order: number;
   sections?: { count: number; capacity: number };
-}): Promise<MutationResult> {
-  await sleep(process.env.NODE_ENV === "development" ? 300 : 0);
+};
+let classSeq = 0;
+
+/** The write behind createClass, without the wait. Onboarding creates a whole school's classes with it. */
+export function addClass(input: NewClass): MutationResult {
   const st = state();
   if (st.classes.some((c) => sameName(c.name, input.name)))
     return fail("duplicate");
-  const id = `class-${Date.now().toString(36)}`;
+  const id = `class-${Date.now().toString(36)}-${(classSeq++).toString(36)}`;
   st.classes.push({
     id,
     name: input.name.trim(),
@@ -556,6 +566,22 @@ export async function createClass(input: {
     });
   }
   return { ok: true, id };
+}
+
+export async function createClass(input: NewClass): Promise<MutationResult> {
+  await sleep(process.env.NODE_ENV === "development" ? 300 : 0);
+  return addClass(input);
+}
+
+/** A copy of the classes and sections; the returned function puts them back. Onboarding rolls back with it. */
+export function snapshotClasses() {
+  const st = state();
+  const classes = st.classes.map((c) => ({ ...c }));
+  const sections = st.sections.map((c) => ({ ...c }));
+  return () => {
+    st.classes = classes;
+    st.sections = sections;
+  };
 }
 
 export async function updateClass(

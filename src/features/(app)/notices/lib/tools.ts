@@ -1,10 +1,9 @@
 import type { Detail, Locale } from "@/lib/mock/notices-shared";
 import { pick } from "@/lib/mock/notices-shared";
+import type { SchoolBranding } from "@/lib/mock/school-profile-shared";
 
 export type Letterhead = {
-  name: string;
-  city: string;
-  principal: string;
+  school: SchoolBranding;
   now: string;
 };
 
@@ -51,7 +50,25 @@ export function circularHtml(
   date: string,
   to: string,
   dir: "ltr" | "rtl",
+  autoPrint = true,
 ) {
+  const school = head.school;
+  const names =
+    mode === "both"
+      ? [school.name, school.nameUr]
+      : mode === "ur"
+        ? [school.nameUr || school.name]
+        : [school.name || school.nameUr];
+  const lines =
+    mode === "ur" && school.address.ur.length
+      ? school.address.ur
+      : school.address.en;
+  const contact = [school.phone, school.email, school.website]
+    .filter(Boolean)
+    .join(" · ");
+  const logo = school.logo
+    ? `<img class="logo" src="${esc(school.logo)}" alt="" />`
+    : "";
   const langs: Locale[] = mode === "both" ? ["en", "ur"] : [mode];
   const blocks = langs
     .filter((l) => (d.title[l] + d.body[l]).trim())
@@ -63,24 +80,29 @@ export function circularHtml(
     })
     .join('<hr class="rule" />');
   return `<!doctype html><html dir="${dir}"><head><meta charset="utf-8" />
-<title>${esc(head.name)} · ${esc(labels.circular)}</title>
+<title>${esc(names.filter(Boolean)[0] ?? "")} · ${esc(labels.circular)}</title>
 <style>
 @page { size: A4 portrait; margin: 18mm; }
 body { font: 12pt/1.6 system-ui, "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif; margin: 0; }
 header { text-align: center; border-bottom: 2px solid currentColor; padding-bottom: 8px; margin-bottom: 14px; }
-header h1 { margin: 0; font-size: 20pt; } header p { margin: 2px 0 0; }
+header h1 { margin: 0; font-size: 20pt; } .logo { height: 56px; max-width: 160px; object-fit: contain; } header p { margin: 2px 0 0; }
 .meta { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0; }
 .body { white-space: pre-wrap; margin: 10px 0 0; } .subject { margin: 14px 0 0; }
 .rule { border: 0; border-top: 1px dashed currentColor; margin: 18px 0; }
 .sign { margin-top: 48px; text-align: end; } .sign p { margin: 0; } .line { border-top: 1px solid currentColor; display: inline-block; min-width: 180px; padding-top: 4px; }
 section[lang="ur"] { font-size: 14pt; line-height: 2; }
 </style></head><body>
-<header><h1>${esc(head.name)}</h1><p>${esc(head.city)}</p><p><b>${esc(`${labels.notice} · ${labels.circular}`)}</b></p></header>
+<header>${logo}${names
+    .filter(Boolean)
+    .map((n) => `<h1>${esc(n)}</h1>`)
+    .join(
+      "",
+    )}${school.tagline ? `<p>${esc(school.tagline)}</p>` : ""}${lines.length ? `<p>${esc(lines.join(", "))}</p>` : ""}${contact ? `<p>${esc(contact)}</p>` : ""}<p><b>${esc(`${labels.notice} · ${labels.circular}`)}</b></p></header>
 <div class="meta"><span>${esc(labels.ref)}: ${esc(d.ref === null ? "—" : `N-${String(d.ref).padStart(3, "0")}`)}</span><span>${esc(labels.date)}: ${esc(date)}</span></div>
 <p><b>${esc(labels.to)}:</b> ${esc(to)}</p>
 ${blocks}
-<div class="sign"><p class="line">${esc(head.principal)}</p><p>${esc(labels.principal)}</p></div>
-<script>window.onload=function(){window.print()}</script>
+<div class="sign"><p class="line">${esc(school.signatory.name)}</p><p>${esc(labels.principal)}</p></div>
+${autoPrint ? "<script>window.onload=function(){window.print()}</script>" : ""}
 </body></html>`;
 }
 

@@ -38,6 +38,7 @@ export function ActivityToolbar({
     router.replace(
       rolesHref({
         view: "activity",
+        module: filters.module,
         type: filters.type,
         actor: filters.actor,
         from: filters.from,

@@ -309,6 +309,7 @@ export const listAudit = (f: ActivityFilters) =>
 const filterAudit = (f: ActivityFilters) =>
   store().audit.filter(
     (e) =>
+      (f.module !== "school" || e.targetType === "school") &&
       (!f.type || e.action === f.type) &&
       (!f.actor || e.actorId === f.actor) &&
       (!f.from || e.at.slice(0, 10) >= f.from) &&

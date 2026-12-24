@@ -28,6 +28,7 @@ export const MODULES = [
   "exams",
   "staff",
   "notices",
+  "school",
   "access",
 ] as const;
 export type PermissionModule = (typeof MODULES)[number];
@@ -64,6 +65,10 @@ export const SENSITIVE: ReadonlySet<Permission> = new Set<Permission>([
   "notices.target_by_dues",
   "notices.view_read_status",
   "notices.export_recipients",
+  "school.view_registration",
+  "school.update_registration",
+  "school.view_bank",
+  "school.update_bank",
 ]);
 
 /** The view permission of each module. Everything else in the module needs it. */
@@ -76,6 +81,7 @@ const VIEW_OF: Partial<Record<PermissionModule, Permission>> = {
   exams: "exams.view",
   staff: "staff.view",
   notices: "notices.view",
+  school: "school.view",
 };
 /** Permissions that do not need their module's view permission. */
 const STANDALONE: ReadonlySet<Permission> = new Set<Permission>([
@@ -85,6 +91,8 @@ const EXTRA_REQUIRES: Partial<Record<Permission, readonly Permission[]>> = {
   "attendance.edit_past": ["attendance.mark"],
   "roles.manage": ["roles.view"],
   "users.manage": ["users.view"],
+  "school.update_registration": ["school.view_registration"],
+  "school.update_bank": ["school.view_bank"],
 };
 
 function requiresOf(key: Permission): readonly Permission[] {
@@ -285,6 +293,8 @@ export const AUDIT_ACTIONS = [
   "user_role_changed",
   "user_deactivated",
   "user_reactivated",
+  "school_updated",
+  "school_setup",
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 
@@ -294,7 +304,7 @@ export type AuditEvent = {
   actorId: string;
   actorName: string;
   action: AuditAction;
-  targetType: "role" | "account";
+  targetType: "role" | "account" | "school";
   targetId: string;
   targetName: string;
   /** Permission keys, for a permission change. */
@@ -303,6 +313,8 @@ export type AuditEvent = {
   /** Role names, for a change of role. */
   fromRole: string | null;
   toRole: string | null;
+  /** Field changes, for a school profile change. Sensitive values are already masked. */
+  changes: { field: string; before: string; after: string }[];
 };
 
 export type Summary = {
@@ -333,6 +345,8 @@ export type PeopleFilters = {
 export const PAGE_SIZES = [10, 25, 50] as const;
 
 export type ActivityFilters = {
+  /** "school" shows only school profile changes. */
+  module: "" | "school";
   type: "" | AuditAction;
   actor: string;
   from: string;

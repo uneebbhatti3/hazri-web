@@ -46,6 +46,7 @@ export function parseParams(params: Params) {
     pageSize,
   };
   const activity: ActivityFilters = {
+    module: one(params.module) === "school" ? "school" : "",
     type: pick(one(params.type), ["", ...AUDIT_ACTIONS], ""),
     actor: one(params.actor) ?? "",
     from: isDate(one(params.from)) ? one(params.from)! : "",

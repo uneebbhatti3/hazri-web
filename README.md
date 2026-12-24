@@ -30,10 +30,11 @@ After that, every change goes through a `feat/*` branch.
 
 ### Environment variables
 
-| Variable              | Purpose                                                                   |
-| --------------------- | ------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_API_URL` | Base URL of hazri-api                                                     |
-| `NEXT_PUBLIC_APP_URL` | This site's own URL. Only `https://hazri.io` is indexed by search engines |
+| Variable              | Purpose                                                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL` | Base URL of hazri-api                                                                    |
+| `API_ORIGIN`          | Server-only. When set, `/api/*` is proxied to it. Leave `NEXT_PUBLIC_API_URL` unset then |
+| `NEXT_PUBLIC_APP_URL` | This site's own URL. Only `https://hazri.io` is indexed by search engines                |
 
 ## Scripts
 

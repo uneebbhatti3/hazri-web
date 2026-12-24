@@ -2,7 +2,7 @@ import { CalendarOff, CalendarX, GraduationCap, UserX } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import { getTerm } from "@/lib/mock/classes";
-import { school } from "@/lib/mock/school";
+import { getBranding } from "@/lib/mock/school-profile";
 import {
   getSectionBoard,
   getSectionSummary,
@@ -23,10 +23,11 @@ import { SubjectCoverage } from "./subject-coverage";
 
 /** Shown only when printing: school, what is printed, and the term. */
 export async function PrintHeader({ title }: { title: string }) {
-  const [{ year, term }, t, format] = await Promise.all([
+  const [{ year, term }, t, format, school] = await Promise.all([
     getTerm(),
     getTranslations("Timetable"),
     getFormatter(),
+    getBranding(),
   ]);
   return (
     <div className="hidden pb-2 print:block">

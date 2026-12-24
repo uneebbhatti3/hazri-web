@@ -14,6 +14,7 @@ import { ActivityToolbar } from "./activity-toolbar";
 
 const query = (f: ActivityFilters) => ({
   view: "activity",
+  module: f.module,
   type: f.type,
   actor: f.actor,
   from: f.from,
@@ -23,12 +24,13 @@ const query = (f: ActivityFilters) => ({
 
 /** The audit log, newest first. Events are written by every change and can never be edited. */
 export async function ActivityView({ filters }: { filters: ActivityFilters }) {
-  const [data, actors, t, tp, tr, format] = await Promise.all([
+  const [data, actors, t, tp, tr, ts, format] = await Promise.all([
     listAudit(filters),
     getAuditActors(),
     getTranslations("Roles.activity"),
     getTranslations("Roles.permissions"),
     getTranslations("Roles.roles"),
+    getTranslations("School"),
     getFormatter(),
   ]);
   const when = (iso: string) =>
@@ -67,12 +69,27 @@ export async function ActivityView({ filters }: { filters: ActivityFilters }) {
                   <p>
                     <span className="font-medium">{e.actorName}</span>{" "}
                     {t(`events.${e.action}`, {
-                      target: e.targetName,
+                      target:
+                        e.targetType === "school"
+                          ? ts(`sections.${e.targetId}` as never)
+                          : e.targetName,
                       from: roleName(e.fromRole) ?? "",
                       to: roleName(e.toRole) ?? "",
                     })}
                   </p>
                   <p className="text-muted-foreground text-xs">{when(e.at)}</p>
+                  {e.changes.length > 0 ? (
+                    <ul className="mt-1 grid gap-0.5 text-xs">
+                      {e.changes.map((c) => (
+                        <li key={c.field}>
+                          <span className="font-medium">
+                            {ts(`fields.${c.field}` as never)}
+                          </span>
+                          : {c.before || "—"} → {c.after || "—"}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   {e.added.length + e.removed.length > 0 ? (
                     <ul className="mt-1 grid gap-0.5 text-xs">
                       {e.added.map((k) => (

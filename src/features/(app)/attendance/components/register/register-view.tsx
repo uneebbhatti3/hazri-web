@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getRegister, getSectionDays } from "@/lib/mock/attendance";
-import { school } from "@/lib/mock/school";
+import { getBranding } from "@/lib/mock/school-profile";
 
 import { scope } from "../../lib/params";
 import { BlankState } from "../blank-state";
@@ -27,9 +27,10 @@ export async function RegisterView({
     scope,
   );
   const id = section ?? sections[0]?.id ?? null;
-  const [register, t] = await Promise.all([
+  const [register, t, school] = await Promise.all([
     id ? getRegister(id, month, scope) : null,
     getTranslations("Attendance.register"),
+    getBranding(),
   ]);
   return (
     <Card id="register">

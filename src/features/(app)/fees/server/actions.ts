@@ -5,6 +5,8 @@ import { getLocale } from "next-intl/server";
 import { requireSession } from "@/features/(app)/auth";
 import type { Locale } from "@/i18n/routing";
 import * as db from "@/lib/mock/fees";
+import { bankForMonth, brandingNow } from "@/lib/mock/school-profile-store";
+import type { Bank, SchoolBranding } from "@/lib/mock/school-profile-shared";
 import {
   FeesError,
   type ChallanDetail,
@@ -136,14 +138,20 @@ export async function openChallansAction(
   return run(() => db.openChallans(getActor(), studentIds.slice(0, 5)));
 }
 
-export type PrintDocs =
-  | { kind: "challans"; docs: ChallanDetail[] }
+export type PrintDocs = { school: SchoolBranding } & (
+  | {
+      kind: "challans";
+      docs: ChallanDetail[];
+      /** The bank details each challan month prints. Taken from the challan header, not from the school profile's permissioned sections. */
+      banks: Record<string, Bank | null>;
+    }
   | { kind: "receipts"; docs: ReceiptDetail[] }
   | {
       kind: "report";
       report: ReturnType<typeof db.dailyReport>;
       rows: ReceiptRow[];
-    };
+    }
+);
 
 /** Everything a print job needs, in one round trip. */
 export async function printAction(
@@ -154,11 +162,22 @@ export async function printAction(
   const job2 = p.data;
   return run<PrintDocs>(() => {
     const actor = getActor();
-    if (job2.kind === "challans")
-      return { kind: "challans", docs: db.printChallans(actor, job2.ids) };
+    const school = brandingNow();
+    // The data layer has already checked fees.view and the other fees keys for this job.
+    if (job2.kind === "challans") {
+      const docs = db.printChallans(actor, job2.ids);
+      const banks = Object.fromEntries(
+        [...new Set(docs.map((d) => d.month))].map((m) => [m, bankForMonth(m)]),
+      );
+      return { school, kind: "challans", docs, banks };
+    }
     if (job2.kind === "receipts")
-      return { kind: "receipts", docs: db.printReceipts(actor, job2.ids) };
+      return {
+        school,
+        kind: "receipts",
+        docs: db.printReceipts(actor, job2.ids),
+      };
     const report = db.dailyReport(actor, job2.date);
-    return { kind: "report", report, rows: report.rows };
+    return { school, kind: "report", report, rows: report.rows };
   });
 }

@@ -13,6 +13,7 @@ import { RecentPayments } from "./cards/recent-payments";
 import { StaffToday } from "./cards/staff-today";
 import { StatCards } from "./cards/stat-cards";
 import { CardBoundary } from "@/components/(app)/card-boundary";
+import { GetStarted } from "@/features/(app)/onboarding";
 import { Masonry, Tile } from "./row";
 import {
   AttendanceTrendSkeleton,
@@ -33,6 +34,11 @@ import {
 export function OwnerDashboard() {
   return (
     <div className="grid gap-4">
+      <CardBoundary>
+        <Suspense fallback={null}>
+          <GetStarted />
+        </Suspense>
+      </CardBoundary>
       <CardBoundary>
         <Suspense fallback={<HeroSkeleton />}>
           <Hero />

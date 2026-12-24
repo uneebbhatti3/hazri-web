@@ -36,8 +36,21 @@ const NOTICE_KEYS = [
   "notices.export_recipients",
 ];
 const DUES_KEY = "notices.target_by_dues";
+// The School profile module: the principal reads it and its registration details; the rest is the owner's.
+const SCHOOL_READ = ["school.view", "school.view_registration"];
+const SCHOOL_OWNER = [
+  "school.update",
+  "school.update_registration",
+  "school.view_bank",
+  "school.update_bank",
+  "school.setup",
+];
 const OLD_KEYS = ALL_PERMISSIONS.filter(
-  (k) => !NEW_KEYS.includes(k) && !NOTICE_KEYS.includes(k) && k !== DUES_KEY,
+  (k) =>
+    !NEW_KEYS.includes(k) &&
+    !NOTICE_KEYS.includes(k) &&
+    k !== DUES_KEY &&
+    !k.startsWith("school."),
 );
 // What the app held before roles became data.
 const BEFORE: Record<string, string[]> = {
@@ -47,13 +60,14 @@ const BEFORE: Record<string, string[]> = {
       (p) => !p.startsWith("fees.") && p !== "exams.unpublish",
     ),
     ...NOTICE_KEYS,
+    ...SCHOOL_READ,
   ],
   teacher: DEFAULT_ROLE_PERMISSIONS.teacher as string[],
   accountant: DEFAULT_ROLE_PERMISSIONS.accountant as string[],
   student: DEFAULT_ROLE_PERMISSIONS.student as string[],
   parent: DEFAULT_ROLE_PERMISSIONS.parent as string[],
 };
-const OWNER_ONLY = [...NEW_KEYS, DUES_KEY];
+const OWNER_ONLY = [...NEW_KEYS, DUES_KEY, ...SCHOOL_OWNER];
 
 test("baseline: every role resolves to what the app used before, apart from owner-only keys", async () => {
   for (const [id, before] of Object.entries(BEFORE)) {
@@ -362,6 +376,7 @@ test("every change wrote an audit event, newest first, and events cannot be edit
   const perm = log.find((e) => e.action === "role_permissions_changed")!;
   assert.ok(perm.added.length + perm.removed.length > 0);
   const page = await db.listAudit({
+    module: "",
     type: "",
     actor: "",
     from: "",

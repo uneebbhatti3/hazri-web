@@ -171,6 +171,9 @@ function StaffForm({
       announce(t(editId ? "savedEdit" : "savedAdd", { name: input.name }));
       return onClose();
     }
+    // A CNIC already on another staff member shows on its own field, not as a general failure.
+    if ("detail" in result && result.detail === "cnic")
+      return form.setError("cnic", { message: "cnicTaken" });
     form.setError("root", { message: result.error });
   });
 

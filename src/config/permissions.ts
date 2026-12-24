@@ -57,6 +57,13 @@ const PERMISSIONS = [
   "notices.target_by_dues",
   "notices.view_read_status",
   "notices.export_recipients",
+  "school.view",
+  "school.update",
+  "school.view_registration",
+  "school.update_registration",
+  "school.view_bank",
+  "school.update_bank",
+  "school.setup",
   "classes.view",
   "classes.manage",
   "sections.manage",
@@ -85,12 +92,22 @@ export const RESERVED_PERMISSIONS = [
   "users.view",
   "users.manage",
   "audit.view",
+  // Only the account that owns the school sets it up.
+  "school.setup",
 ] as const satisfies readonly Permission[];
 const OWNER_ONLY: readonly Permission[] = [
   ...RESERVED_PERMISSIONS,
   "staff.view_salary",
   // Targets by fee dues, and the principal has no Fees access.
   "notices.target_by_dues",
+];
+
+// The principal reads the school profile and its registration details; editing and the bank card stay with the owner.
+const PRINCIPAL_NOT: readonly Permission[] = [
+  "school.update",
+  "school.update_registration",
+  "school.view_bank",
+  "school.update_bank",
 ];
 
 export const ALL_PERMISSIONS: readonly Permission[] = PERMISSIONS;
@@ -105,7 +122,8 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     (p) =>
       !p.startsWith("fees.") &&
       p !== "exams.unpublish" &&
-      !OWNER_ONLY.includes(p),
+      !OWNER_ONLY.includes(p) &&
+      !PRINCIPAL_NOT.includes(p),
   ),
   // A teacher reads their own classes; the page scopes the data (see Scope in lib/mock/classes).
   teacher: [
@@ -184,6 +202,8 @@ export const mockSession = {
 } as const;
 
 export function can(permission: Permission, role: string = currentRoleId) {
+  // The owner is locked: every key, even ones added after the roles were last saved.
+  if (role === "owner") return true;
   const granted = live()?.get(role);
   if (granted) return granted.includes(permission);
   return (DEFAULT_ROLE_PERMISSIONS[role as Role] ?? []).includes(permission);
