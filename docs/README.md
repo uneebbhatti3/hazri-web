@@ -10,6 +10,7 @@
 | [security.md](security.md)           | Threat model, authentication, tenant isolation, privacy, incidents      | Draft 0.1 |
 | [deployment.md](deployment.md)       | Environments, CI/CD, domains, backups, monitoring, launch checklist     | Draft 0.1 |
 | [git-workflow.md](git-workflow.md)   | Branches, merge strategy and local hooks                                | Current   |
+| [auth-api.md](auth-api.md)           | How the web app signs users up and in through the Hazri API             | Current   |
 
 ## How to use these documents
 

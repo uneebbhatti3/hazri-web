@@ -21,6 +21,14 @@ const nextConfig: NextConfig = {
       },
     ]);
   },
+  // Same-origin proxy (docs/deployment.md 4.2): the browser calls /api/... on this
+  // origin and Next forwards it to API_ORIGIN, so no CORS is needed. Off when unset.
+  async rewrites() {
+    const api = process.env.API_ORIGIN;
+    return api
+      ? [{ source: "/api/:path*", destination: `${api}/api/:path*` }]
+      : [];
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -75,6 +75,14 @@
       "contact": {
         "title": "Contact",
         "description": "Book a demo or send us an email."
+      },
+      "login": {
+        "title": "Log in",
+        "description": "Log in to your school account to manage attendance, fees, exams, timetables and notices."
+      },
+      "signup": {
+        "title": "Create your school account",
+        "description": "Create an account for your school with your email or Google, and start managing attendance, fees and exams in one place."
       }
     }
   },
@@ -90,10 +98,226 @@
   },
   "Auth": {
     "loginTitle": "Welcome back",
-    "signupTitle": "Create your school account"
+    "signupTitle": "Create your school account",
+    "loginDescription": "Enter your email and password to log in.",
+    "signupDescription": "Enter your details to create your account.",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "8 to 128 characters.",
+    "login": "Log in",
+    "loggingIn": "Logging in…",
+    "signup": "Sign up",
+    "createAccount": "Create account",
+    "creating": "Creating account…",
+    "google": "Continue with Google",
+    "noAccount": "Don’t have an account?",
+    "haveAccount": "Already have an account?",
+    "signOut": "Sign out",
+    "errors": {
+      "exists": "An account with this email already exists.",
+      "invalidCredentials": "Incorrect email or password. If you signed up with Google, use the Google button.",
+      "passwordLength": "Password must be 8 to 128 characters.",
+      "invalidEmail": "Enter a valid email.",
+      "passwordRequired": "Enter your password.",
+      "nameRequired": "Enter your name.",
+      "google": "Google sign-in failed. Please try again.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "orContinue": "Or continue with"
   },
   "Dashboard": {
-    "title": "Dashboard"
+    "account": "Account",
+    "settings": "Settings",
+    "money": "Rs {amount}",
+    "loading": "Loading",
+    "viewAll": "View all",
+    "roles": {
+      "owner": "Owner",
+      "principal": "Principal",
+      "teacher": "Teacher",
+      "student": "Student",
+      "parent": "Parent",
+      "accountant": "Accountant"
+    },
+    "error": {
+      "title": "This card could not load",
+      "description": "Something went wrong. Try again.",
+      "retry": "Try again"
+    },
+    "header": {
+      "search": "Search",
+      "notificationsTitle": "Notifications",
+      "emptyTitle": "No notifications",
+      "emptyDescription": "You are all caught up. New alerts will show here.",
+      "userMenu": "Account menu",
+      "term": "{year} · Term {term}",
+      "notifications": "{count, plural, one {# unread notification} other {# unread notifications}}"
+    },
+    "stats": {
+      "label": "School overview",
+      "students": "Total students",
+      "teachers": "Total teachers",
+      "staff": "Other staff",
+      "classes": "Classes and sections"
+    },
+    "hero": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "students": "Students",
+      "admitted": "{count} admitted this month",
+      "withdrawn": "{count} withdrawn this month",
+      "attendance": "Today's attendance",
+      "studentsPresent": "{present} of {total} students",
+      "staffPresent": "{present} of {total} staff",
+      "fees": "Fees collection",
+      "collected": "Collected {amount}",
+      "billed": "Billed {amount}"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "description": "Exam days are marked",
+      "exam": "Exam day"
+    },
+    "attention": {
+      "emptyTitle": "Nothing needs attention",
+      "emptyDescription": "Every task for today is done.",
+      "title": "Needs attention",
+      "description": "Open items across the school today",
+      "attendanceNotMarked": "Classes with attendance not marked today",
+      "teachersUncovered": "Absent teachers with no substitute",
+      "duesOverdue": "Dues overdue more than {days} days",
+      "challansPending": "Classes without this month's fee challans",
+      "resultsReady": "Exam results ready to publish",
+      "leaveRequests": "Staff leave requests pending"
+    },
+    "actions": {
+      "title": "Quick actions",
+      "collectFee": "Collect a fee",
+      "markAttendance": "Mark attendance",
+      "addStudent": "Add a student",
+      "sendNotice": "Send a notice"
+    },
+    "feeChart": {
+      "emptyTitle": "No fees billed yet",
+      "emptyDescription": "Collection figures appear once fee challans are issued.",
+      "title": "Fee collection",
+      "description": "{from} to {to}",
+      "year": "Academic year",
+      "collected": "Collected",
+      "outstanding": "Outstanding",
+      "rate": "{rate} of billed fees collected",
+      "collectionRate": "Collection rate",
+      "monthToDate": "Month to date",
+      "mtdNote": "* {month} is month to date"
+    },
+    "dues": {
+      "emptyTitle": "No dues",
+      "emptyDescription": "Every student is paid up for this year.",
+      "title": "Students with dues",
+      "description": "{count} students owe {amount}",
+      "student": "Student",
+      "due": "Due",
+      "action": "Reminder",
+      "classRoll": "{className} · Roll no. {roll}",
+      "overdue": "{days, plural, =0 {Due today} one {# day overdue} other {# days overdue}}",
+      "remind": "Send reminder",
+      "reminded": "Reminder sent",
+      "remindedTo": "Reminder sent to the guardian of {name}",
+      "showing": "Largest {count} of {total}",
+      "aging": {
+        "title": "Dues by age",
+        "0-30": "0–30 days",
+        "31-60": "31–60 days",
+        "61-90": "61–90 days",
+        "90+": "Over 90 days",
+        "students": "{count, plural, one {# student} other {# students}}"
+      }
+    },
+    "trend": {
+      "emptyTitle": "No attendance yet",
+      "emptyDescription": "The trend appears after attendance is marked.",
+      "title": "Attendance trend",
+      "description": "Last 30 school days",
+      "average": "{rate} average",
+      "threshold": "Low: under {rate}",
+      "present": "Present"
+    },
+    "classAttendance": {
+      "emptyTitle": "No classes yet",
+      "emptyDescription": "Classes appear here once they are added.",
+      "title": "Attendance by class",
+      "description": "{present} of {total} students present in marked classes",
+      "class": "Class {name}",
+      "strength": "{count} students",
+      "absent": "{count} absent",
+      "low": "Low",
+      "legend": "Low means under {rate} of the class present",
+      "notMarked": "Not marked yet"
+    },
+    "payments": {
+      "emptyTitle": "No payments yet",
+      "emptyDescription": "Fee receipts appear here as they are recorded.",
+      "title": "Recent payments",
+      "description": "Latest fee receipts",
+      "receipt": "Receipt",
+      "student": "Student",
+      "amount": "Amount",
+      "method": "Method",
+      "time": "Time",
+      "methods": {
+        "cash": "Cash",
+        "bank": "Bank transfer",
+        "wallet": "Mobile wallet"
+      }
+    },
+    "staffToday": {
+      "emptyTitle": "No staff added",
+      "emptyDescription": "Add staff members to see who is in today.",
+      "title": "Staff today",
+      "description": "{total} staff members",
+      "present": "Present",
+      "leave": "On leave",
+      "absent": "Absent",
+      "away": "Not in today",
+      "role": {
+        "teacher": "Teacher",
+        "accountant": "Accountant",
+        "admin": "Office staff",
+        "guard": "Security guard"
+      },
+      "covered": "Covered by {name}",
+      "noSubstitute": "No substitute",
+      "pendingLeave": "{count, plural, one {# leave request} other {# leave requests}} pending"
+    },
+    "exams": {
+      "emptyTitle": "No exams yet",
+      "emptyDescription": "Scheduled exams and results appear here.",
+      "title": "Exams and results",
+      "description": "Recent and upcoming exams",
+      "gradeOne": "Class {grade}",
+      "gradeRange": "Classes {from}–{to}",
+      "status": {
+        "draft": "Draft",
+        "ready": "Ready to publish",
+        "published": "Published"
+      },
+      "latest": "Latest published result",
+      "passRate": "{rate} passed",
+      "passDetail": "{passed} of {appeared} students · {name}, {classes}"
+    },
+    "notices": {
+      "emptyTitle": "No notices yet",
+      "emptyDescription": "Notices you send appear here.",
+      "title": "Recent notices",
+      "description": "Latest notices sent from the school",
+      "audience": {
+        "everyone": "Parents and staff",
+        "parents": "Parents",
+        "staff": "Staff"
+      }
+    }
   },
   "Nav": {
     "mainLabel": "Main",
@@ -169,7 +393,8 @@
         "urdu": "Works in Urdu and English",
         "phone": "Runs on any phone",
         "separate": "Every school's data kept separate"
-      }
+      },
+      "video": "Product video: a tour of the school dashboard"
     },
     "proof": {
       "label": "Made for the school day",
@@ -1705,6 +1930,3810 @@
       "sentTitle": "Thank you",
       "sentBody": "We have your details and will reply within one working day.",
       "failed": "We could not send your request. Please email us at {email}."
+    }
+  },
+  "AppNav": {
+    "administration": "Administration",
+    "student": "Student",
+    "exam": "Exam",
+    "hr": "HR",
+    "accounts": "Accounts",
+    "utilities": "Utilities",
+    "report": "Report",
+    "settingsSection": "Settings",
+    "dashboard": "Dashboard",
+    "reports": "Reports",
+    "students": "Students",
+    "staff": "Staff",
+    "classes": "Classes and sections",
+    "attendance": "Attendance",
+    "timetable": "Timetable",
+    "exams": "Exams and results",
+    "fees": "Fees",
+    "challans": "Challans",
+    "receipts": "Receipts",
+    "ledger": "Ledger",
+    "notices": "Notices",
+    "settings": "Settings",
+    "schoolProfile": "School profile",
+    "roles": "Roles and permissions"
+  },
+  "Classes": {
+    "title": "Classes and sections",
+    "description": "Every class, its sections, teachers and strength in one place.",
+    "term": "{year} · Term {term}",
+    "addClass": "Add class",
+    "addSection": "Add section",
+    "money": "Rs {amount}",
+    "wings": {
+      "primary": "Primary",
+      "middle": "Middle",
+      "secondary": "Secondary"
+    },
+    "status": {
+      "over": "Over capacity",
+      "full": "Full",
+      "near": "Near full",
+      "available": "Seats available"
+    },
+    "summary": {
+      "label": "Classes overview",
+      "classes": "Classes",
+      "sections": "Sections",
+      "students": "Students",
+      "averageStrength": "Average section strength",
+      "capacityUsed": "Capacity used",
+      "withTeacher": "With a class teacher",
+      "ofTotal": "{n} of {total}"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "description": "Open items across sections today",
+      "noTeacher": "Sections without a class teacher",
+      "over": "Sections over capacity",
+      "notMarked": "Sections with attendance not marked today",
+      "emptyTitle": "Nothing needs attention",
+      "emptyDescription": "Every section has a class teacher, a seat for each student and attendance marked."
+    },
+    "chart": {
+      "title": "Strength by class",
+      "description": "Students against total seats in each class",
+      "students": "Students",
+      "free": "Free seats",
+      "overNote": "A class marked with ! has more students than seats.",
+      "label": "Students and seats for each class",
+      "summaryItem": "{name}: {students} students, {capacity} seats{over}",
+      "overWord": ", over capacity",
+      "emptyTitle": "No classes yet",
+      "emptyDescription": "Strength appears here once classes and sections are added."
+    },
+    "toolbar": {
+      "search": "Search class, section or teacher",
+      "wing": "Wing",
+      "allWings": "All wings",
+      "status": "Status",
+      "statuses": {
+        "all": "All sections",
+        "noTeacher": "No class teacher",
+        "over": "Over capacity",
+        "nearFull": "Near full or full",
+        "notMarked": "Attendance not marked"
+      },
+      "sort": "Sort by",
+      "sorts": {
+        "order": "Class order",
+        "strength": "Strength",
+        "attendance": "Attendance",
+        "fees": "Fee collection"
+      },
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "clear": "Clear filters"
+    },
+    "list": {
+      "title": "Classes",
+      "columns": {
+        "section": "Section",
+        "teacher": "Class teacher",
+        "room": "Room",
+        "students": "Students",
+        "attendance": "Attendance today",
+        "fees": "Fees collected"
+      },
+      "sectionName": "Section {name}",
+      "classMeta": "{wing} · {sections} · {students} students · {capacity} seats",
+      "sectionCount": "{count, plural, one {# section} other {# sections}}",
+      "assign": "Assign",
+      "noTeacher": "No class teacher",
+      "notMarked": "Not marked",
+      "noFees": "No challans",
+      "seats": "{n} of {capacity}",
+      "open": "Open {label}",
+      "addSectionTo": "Add section",
+      "menu": {
+        "more": "Actions for {label}",
+        "view": "View details",
+        "edit": "Edit",
+        "assign": "Assign class teacher",
+        "markAttendance": "Mark attendance",
+        "delete": "Delete",
+        "classActions": "Actions for {name}",
+        "editClass": "Edit class",
+        "deleteClass": "Delete class"
+      }
+    },
+    "empty": {
+      "noClassesTitle": "No classes yet",
+      "noClassesDescription": "Add your first class to start building the school.",
+      "noResultsTitle": "No sections match",
+      "noResultsDescription": "Try a different search, or clear the filters.",
+      "noSectionsTitle": "No sections yet",
+      "noSectionsDescription": "Add a section to this class."
+    },
+    "sheet": {
+      "description": "Details for the selected section",
+      "edit": "Edit section",
+      "notFound": "This section no longer exists",
+      "tabs": {
+        "overview": "Overview",
+        "students": "Students",
+        "subjects": "Subjects",
+        "attendance": "Attendance",
+        "fees": "Fees"
+      },
+      "overview": {
+        "teacher": "Class teacher",
+        "noTeacher": "Not assigned",
+        "room": "Room",
+        "strength": "Students",
+        "seats": "{n} of {capacity} seats",
+        "gender": "Boys and girls",
+        "split": "{boys} boys, {girls} girls",
+        "attendance": "Attendance today",
+        "notMarked": "Not marked",
+        "passRate": "Latest exam pass rate"
+      },
+      "students": {
+        "summary": "First {shown} by roll number, {total} in the section",
+        "viewAll": "View all students",
+        "emptyTitle": "No students yet",
+        "emptyDescription": "Students appear here once they are admitted to this section."
+      },
+      "subjects": {
+        "emptyTitle": "No subjects yet",
+        "emptyDescription": "Subjects and their teachers appear here once they are set up."
+      },
+      "attendance": {
+        "today": "Today",
+        "present": "{present} of {strength} present",
+        "notMarked": "Not marked",
+        "average": "30-day average",
+        "trend": "Last 30 school days",
+        "open": "Open attendance",
+        "emptyTitle": "No attendance yet",
+        "emptyDescription": "Attendance appears here once students are in this section and it is marked.",
+        "presentLabel": "Present"
+      },
+      "fees": {
+        "collected": "Collected this month",
+        "billed": "Billed this month",
+        "rate": "Collection rate",
+        "dues": "Students with dues",
+        "duesStudents": "{count, plural, one {# student} other {# students}}",
+        "open": "Open fees",
+        "emptyTitle": "No fees billed",
+        "emptyDescription": "Fees appear here once this month's challans are issued."
+      }
+    },
+    "dialog": {
+      "save": "Save",
+      "saving": "Saving",
+      "cancel": "Cancel",
+      "reassign": "Reassign and save",
+      "teacherBusy": "This teacher already leads {section}. Saving removes them from that section.",
+      "searchTeachers": "Search teachers",
+      "noTeacherOption": "Not assigned",
+      "noTeacherMatch": "No teacher matches",
+      "leads": "Leads {section}",
+      "class": {
+        "addTitle": "Add class",
+        "editTitle": "Edit class",
+        "description": "A class groups its sections and sets the order they appear in.",
+        "name": "Class name",
+        "wing": "Wing",
+        "order": "Display order",
+        "createSections": "Create sections now",
+        "sectionCount": "Number of sections",
+        "sectionCapacity": "Seats per section",
+        "created": "Class added",
+        "saved": "Class saved"
+      },
+      "section": {
+        "addTitle": "Add section",
+        "editTitle": "Edit section",
+        "description": "A section holds one group of students with its own class teacher and room.",
+        "class": "Class",
+        "name": "Section name",
+        "room": "Room",
+        "capacity": "Capacity",
+        "teacher": "Class teacher",
+        "overCapacity": "{count} students are enrolled, so this section will be over capacity.",
+        "created": "Section added",
+        "saved": "Section saved"
+      },
+      "assign": {
+        "title": "Assign class teacher",
+        "description": "Choose the class teacher for {section}.",
+        "saved": "Class teacher saved"
+      },
+      "delete": {
+        "title": "Delete {name}?",
+        "classBody": "This class has no sections. It will be removed and cannot be restored.",
+        "sectionBody": "This section has no students. It will be removed and cannot be restored.",
+        "hasSections": "Remove its {count, plural, one {# section} other {# sections}} first.",
+        "hasStudents": "Move or withdraw the {count} students first.",
+        "confirm": "Delete",
+        "deleted": "{name} deleted"
+      }
+    },
+    "errors": {
+      "summary": "Fix these to continue",
+      "required": "This is required",
+      "tooLong": "This is too long",
+      "range": "Enter a whole number in the allowed range",
+      "duplicate": "This name is already used",
+      "notFound": "It no longer exists",
+      "hasSections": "Remove its sections first",
+      "hasStudents": "Move or withdraw its students first",
+      "teacherBusy": "This teacher already leads another section",
+      "invalid": "Check the form and try again",
+      "forbidden": "You do not have permission for this"
+    }
+  },
+  "Timetable": {
+    "title": "Timetable",
+    "description": "See whether the school is running today, cover the periods that have no teacher, and check the timetable is sound and fair.",
+    "term": "{year} · Term {term}",
+    "updated": "Last updated {time}",
+    "print": "Print",
+    "exportCsv": "Export CSV",
+    "timings": {
+      "title": "Period timings",
+      "description": "The bell schedule every day shares.",
+      "mapNote": "Existing slots stay on their period number. Changing the number of periods hides the ones beyond it.",
+      "number": "Period",
+      "start": "Start",
+      "end": "End",
+      "type": "Type",
+      "lesson": "Lesson",
+      "break": "Break",
+      "remove": "Remove",
+      "removeRow": "Remove row {n}",
+      "add": "Add row",
+      "perDay": "Periods each day",
+      "save": "Save timings",
+      "saved": "Timings saved"
+    },
+    "strip": {
+      "label": "Today at school",
+      "inSession": "In session now",
+      "period": "Period {n}",
+      "sections": "{count, plural, one {# section} other {# sections}} in session",
+      "break": "Break",
+      "next": "Next: period {n} at {time}",
+      "beforeSchool": "School has not started",
+      "ended": "School day ended",
+      "noClasses": "No classes today",
+      "away": "Teachers away today",
+      "awayDetail": "{absent} absent, {leave} on leave",
+      "uncovered": "Uncovered periods",
+      "uncoveredDetail": "Periods with no substitute today",
+      "free": "Free teachers now",
+      "freeDetail": "Available to cover a period"
+    },
+    "coverage": {
+      "title": "Today's coverage",
+      "description": "{total, plural, one {# period} other {# periods}} of away teachers, {open} not covered",
+      "uncoveredOnly": "Uncovered only",
+      "noClassesTitle": "No classes today",
+      "noClassesDescription": "There are no periods to cover on a day without classes.",
+      "allCoveredTitle": "Every period is covered",
+      "allCoveredDescription": "No period today is waiting for a substitute.",
+      "period": "Period {n}",
+      "now": "now",
+      "past": "done",
+      "absent": "Absent",
+      "leave": "On leave",
+      "coveredBy": "Covered by {name}",
+      "notCovered": "Not covered",
+      "change": "Change",
+      "assign": "Assign substitute",
+      "remove": "Remove"
+    },
+    "health": {
+      "title": "Timetable health",
+      "description": "What to fix in the timetable itself",
+      "unassigned": "Slots with no teacher",
+      "clashes": "Teachers booked in two places at once",
+      "over": "Teachers over the weekly limit",
+      "under": "Teachers under the weekly minimum",
+      "subjects": "Sections with a subject over or under its periods",
+      "emptyTitle": "No issues found",
+      "emptyDescription": "Every slot has a teacher, nobody is double-booked and every subject has its periods."
+    },
+    "workload": {
+      "title": "Teacher workload",
+      "description": "Periods a week for each teacher. Minimum {min}, maximum {max}.",
+      "periods": "Periods a week",
+      "minLabel": "Min {n}",
+      "maxLabel": "Max {n}",
+      "label": "Periods a week for each teacher, against the minimum and maximum",
+      "legend": "▲ over the weekly limit · ▼ under the minimum. Select a bar to open that teacher's week.",
+      "over": "over the limit",
+      "under": "under the minimum",
+      "summaryItem": "{name}: {periods} periods a week {status}",
+      "showAll": "Show all {total}",
+      "showTop": "Show top 10",
+      "emptyTitle": "No teachers yet",
+      "emptyDescription": "Workload appears here once classes and teachers are set up."
+    },
+    "board": {
+      "title": "Timetable",
+      "gridLabel": "Timetable for {name}",
+      "rowHeader": "Section or period",
+      "period": "Period {n}",
+      "break": "Break {time}",
+      "breakRow": "Break",
+      "views": {
+        "today": "Today",
+        "section": "By section",
+        "teacher": "By teacher"
+      },
+      "pickSection": "Choose a section",
+      "pickTeacher": "Choose a teacher",
+      "searchTeacher": "Search teachers",
+      "addFirstPeriod": "Add first period",
+      "states": {
+        "awayUncovered": "Away, not covered",
+        "unassigned": "No teacher",
+        "clash": "Booked twice"
+      },
+      "noClassesToday": "No classes today",
+      "noClassesTodayDescription": "Today is not a school day. Choose a section or teacher to see their week.",
+      "noSectionsTitle": "No classes yet",
+      "noSectionsDescription": "Add classes and sections first, then their timetable appears here.",
+      "noTimetableTitle": "No timetable for this section yet",
+      "noTimetableDescription": "Add its first period to start building the week.",
+      "noTeacherTitle": "No teacher chosen",
+      "noTeacherDescription": "Choose a teacher to see their week.",
+      "noPeriodsTitle": "No periods yet",
+      "noPeriodsDescription": "This teacher has no periods in the timetable.",
+      "classTeacher": "Class teacher",
+      "room": "Room",
+      "students": "Students",
+      "noTeacher": "Not assigned",
+      "periodsWeek": "Periods a week",
+      "periodsOf": "{n} (minimum {min}, maximum {max})",
+      "overLimit": "over the limit",
+      "underMinimum": "under the minimum",
+      "freePeriods": "Free periods",
+      "sectionsTaught": "Sections taught",
+      "classTeacherOf": "Class teacher of",
+      "today": "Today",
+      "status": {
+        "present": "In school",
+        "absent": "Absent",
+        "leave": "On leave"
+      },
+      "subjects": {
+        "title": "Weekly periods by subject",
+        "description": "Periods scheduled against the periods required",
+        "scheduled": "{scheduled} of {required}",
+        "ok": "As required",
+        "over": "{count} too many",
+        "under": "{count} short"
+      }
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "saving": "Saving",
+      "save": "Save",
+      "slot": {
+        "title": "Edit period",
+        "period": "Period {n}",
+        "subject": "Subject",
+        "teacher": "Teacher",
+        "noTeacher": "No teacher",
+        "teaching": "teaching {section}",
+        "away": "away today",
+        "free": "free",
+        "busy": "This teacher is already teaching {section} in this period. Choose someone else.",
+        "clear": "Clear slot",
+        "saved": "Period saved"
+      },
+      "substitute": {
+        "title": "Assign substitute",
+        "changeTitle": "Change substitute",
+        "loading": "Loading",
+        "slot": "{section}, {subject}, {day}, {start} to {end}. {teacher} is away.",
+        "suggested": "Suggested",
+        "noneFree": "No teacher is free in this period.",
+        "allFree": "All free teachers ({count})",
+        "search": "Search free teachers",
+        "noMatch": "No free teacher matches",
+        "sameSubject": "Same subject",
+        "periodsToday": "{count, plural, one {# period} other {# periods}} that day",
+        "weekly": "{count} a week",
+        "heavyDay": "Heavy day",
+        "exceedWarning": "{name} would pass the daily maximum. You can still assign them.",
+        "assign": "Assign",
+        "change": "Change",
+        "saved": "Substitute saved"
+      },
+      "confirm": {
+        "clearTitle": "Clear {slot}?",
+        "clearBody": "The period is emptied, and any substitute for it is removed.",
+        "clear": "Clear slot",
+        "cleared": "Period cleared",
+        "removeTitle": "Remove the substitute for {slot}?",
+        "removeBody": "The period goes back to uncovered.",
+        "remove": "Remove",
+        "removed": "Substitute removed"
+      }
+    },
+    "errors": {
+      "notFound": "It no longer exists",
+      "invalid": "Check the details and try again",
+      "teacherBusy": "This teacher is already in {section} in this period",
+      "teacherAway": "This teacher is away today",
+      "subjectNotInSection": "This section does not study that subject",
+      "overlap": "Two periods overlap",
+      "order": "Periods must be in time order",
+      "tooShort": "A period must be at least 20 minutes",
+      "noLessons": "Keep at least one lesson",
+      "forbidden": "You do not have permission for this"
+    },
+    "timingsButton": "Period timings"
+  },
+  "Students": {
+    "title": "Students",
+    "description": "Find a student, see who is behind on fees or at risk, and keep records complete.",
+    "add": "Add student",
+    "exportCsv": "Export CSV",
+    "summary": {
+      "label": "Students overview",
+      "money": "Rs {amount}",
+      "total": "Total students",
+      "thisMonth": "{admitted} admitted, {withdrawn} withdrawn this month",
+      "dues": "Students with dues",
+      "duesDetail": "{amount} owed in total",
+      "duesNone": "All fees are clear",
+      "lowAttendance": "Low attendance",
+      "streakDetail": "{count} absent 3 or more days in a row",
+      "incomplete": "Incomplete records",
+      "incompleteDetail": "Missing a guardian phone or a date of birth",
+      "emptyTitle": "No students yet",
+      "emptyDescription": "Add your first student to start the register."
+    },
+    "insights": {
+      "hide": "Hide insights",
+      "show": "Show insights",
+      "enrolment": {
+        "title": "Enrolment this academic year",
+        "emptyTitle": "No admissions or withdrawals yet",
+        "emptyDescription": "The trend appears once students are admitted or withdrawn.",
+        "admitted": "Admitted",
+        "withdrawn": "Withdrawn",
+        "net": "{admitted} admitted and {withdrawn} withdrawn: net {net} students since April",
+        "label": "Students admitted and withdrawn each month",
+        "summaryItem": "{month}: {admitted} admitted, {withdrawn} withdrawn"
+      },
+      "reasons": {
+        "title": "Why students leave",
+        "description": "{count, plural, one {# student} other {# students}} withdrawn this academic year",
+        "emptyTitle": "No withdrawals",
+        "emptyDescription": "Reasons appear here when a student is withdrawn.",
+        "reasons": {
+          "fees": "Fee issues",
+          "relocated": "Relocated",
+          "otherSchool": "Moved to another school",
+          "completed": "Completed school",
+          "disciplinary": "Disciplinary",
+          "other": "Other"
+        }
+      }
+    },
+    "toolbar": {
+      "search": "Search name, number or guardian",
+      "allClasses": "All classes",
+      "allSections": "All sections",
+      "class": "Class",
+      "section": "Section",
+      "status": "Status",
+      "statuses": {
+        "active": "Active",
+        "new": "New this month",
+        "withdrawn": "Withdrawn"
+      },
+      "fees": "Fees",
+      "feesOptions": {
+        "all": "All fees",
+        "dues": "Has dues",
+        "over30": "Over 30 days",
+        "over90": "Over 90 days",
+        "clear": "Clear"
+      },
+      "attendance": "Attendance",
+      "attendanceOptions": {
+        "all": "All attendance",
+        "low": "Low attendance",
+        "streak": "Absent 3+ days",
+        "absentToday": "Absent today"
+      },
+      "record": "Record",
+      "recordOptions": {
+        "all": "All records",
+        "incomplete": "Incomplete"
+      },
+      "sort": "Sort by",
+      "sorts": {
+        "name": "Name",
+        "class": "Class and roll",
+        "dues": "Dues",
+        "attendance": "Attendance",
+        "admitted": "Admission date"
+      },
+      "direction": "Order",
+      "asc": "Ascending",
+      "desc": "Descending"
+    },
+    "list": {
+      "title": "Students",
+      "emptyTitle": "No students yet",
+      "emptyDescription": "Add a student to start the register.",
+      "noWithdrawnTitle": "No withdrawn students",
+      "noWithdrawnDescription": "Students appear here after they are withdrawn.",
+      "noResultsTitle": "No students match",
+      "noResultsDescription": "Try a different search, or clear the filters.",
+      "clearFilters": "Clear filters",
+      "selected": "{count} selected",
+      "exportSelected": "Export selected",
+      "copyPhones": "Copy guardian phones",
+      "copied": "Copied",
+      "clearSelection": "Clear selection",
+      "selectPage": "Select every student on this page",
+      "pagination": "Pages",
+      "columns": {
+        "student": "Student",
+        "class": "Class and roll",
+        "guardian": "Guardian",
+        "attendance": "Attendance",
+        "fees": "Fees",
+        "status": "Status"
+      },
+      "range": "{from}–{to} of {total}",
+      "pageSize": "Students per page",
+      "perPage": "{count} per page",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "select": "Select {name}",
+      "roll": "Roll {roll}",
+      "call": "Call {name}",
+      "whatsapp": "WhatsApp {name}",
+      "noPhone": "No phone number",
+      "low": "Low",
+      "streak": "{count} days absent",
+      "today": {
+        "present": "Present today",
+        "late": "Late today",
+        "absent": "Absent today",
+        "notMarked": "Not marked",
+        "none": "No record",
+        "leave": "On leave today"
+      },
+      "money": "Rs {amount}",
+      "overdue": "{days, plural, one {# day overdue} other {# days overdue}}",
+      "clear": "Clear",
+      "statuses": {
+        "active": "Active",
+        "new": "New",
+        "withdrawn": "Withdrawn"
+      },
+      "menu": {
+        "more": "Actions for {name}",
+        "view": "View profile",
+        "edit": "Edit",
+        "changeSection": "Change section",
+        "reminder": "Send reminder",
+        "withdraw": "Withdraw"
+      }
+    },
+    "sheet": {
+      "addTitle": "Add student",
+      "editTitle": "Edit student",
+      "addDescription": "Admit a student, link their guardian and place them in a section.",
+      "editDescription": "Update the student's details and primary guardian.",
+      "student": "Student",
+      "name": "Full name",
+      "gender": "Gender",
+      "male": "Boy",
+      "female": "Girl",
+      "dob": "Date of birth",
+      "ageWarning": "This age is unusual for Class {grade}. Check the date of birth.",
+      "previousSchool": "Previous school",
+      "bForm": "B-form number",
+      "bFormHint": "Format 12345-1234567-1",
+      "address": "Address",
+      "medical": "Medical notes",
+      "guardians": "Guardians",
+      "phone": "Primary guardian phone",
+      "phoneHint": "Format 03XX-XXXXXXX",
+      "guardianFound": "{name} already has a child here",
+      "children": "Children: {list}",
+      "noChildren": "No children at school yet",
+      "link": "Link to {name}",
+      "linked": "Linked to {name}. Their other children will show as siblings.",
+      "unlink": "Unlink",
+      "guardianName": "Primary guardian name",
+      "relation": "Relation",
+      "secondName": "Second guardian (optional)",
+      "secondPhone": "Second guardian phone",
+      "placement": "Placement",
+      "section": "Section",
+      "chooseSection": "Choose a section",
+      "seatsLeft": "{count, plural, one {# seat left} other {# seats left}}",
+      "overBy": "over capacity by {count}",
+      "roll": "Roll number",
+      "admittedOn": "Admission date",
+      "overCapacity": "This section is full. The student can still be admitted and the section will show as over capacity.",
+      "admissionNumber": "The admission number is generated when you save.",
+      "duplicate": "A student with this name and date of birth already exists.",
+      "admitAnyway": "Admit anyway",
+      "required": "required",
+      "saved": "{name} saved",
+      "admitted": "{name} admitted",
+      "save": "Save changes",
+      "admit": "Admit student",
+      "relations": {
+        "father": "Father",
+        "mother": "Mother",
+        "guardian": "Guardian"
+      }
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "saving": "Saving",
+      "section": {
+        "title": "Change section",
+        "description": "Move {name} from {from}.",
+        "section": "New section",
+        "choose": "Choose a section",
+        "seatsLeft": "{count, plural, one {# seat left} other {# seats left}}",
+        "overBy": "over capacity by {count}",
+        "overCapacity": "This section is full. The move is still allowed.",
+        "roll": "Roll number",
+        "today": "The move takes effect today.",
+        "save": "Move student",
+        "saved": "Section changed"
+      },
+      "withdraw": {
+        "title": "Withdraw {name}?",
+        "description": "The record is kept. Withdrawn students leave the register and all counts.",
+        "dues": "{amount} is still owed. Withdrawing does not clear dues.",
+        "money": "Rs {amount}",
+        "reason": "Reason",
+        "reasons": {
+          "fees": "Fee issues",
+          "relocated": "Relocated",
+          "otherSchool": "Moved to another school",
+          "completed": "Completed school",
+          "disciplinary": "Disciplinary",
+          "other": "Other"
+        },
+        "date": "Date",
+        "notes": "Notes",
+        "confirm": "Withdraw",
+        "saved": "{name} withdrawn"
+      },
+      "reminder": {
+        "title": "Fee reminder",
+        "description": "For {guardian}. Edit the message, then copy it or open it in WhatsApp.",
+        "money": "Rs {amount}",
+        "template": {
+          "en": "Dear parent, the school fee of {amount} for {name} is {days, plural, one {# day} other {# days}} overdue. Please pay at your earliest convenience. Thank you.",
+          "ur": "محترم والدین، {name} کی اسکول فیس {amount} {days} دن سے واجب الادا ہے۔ براہِ کرم جلد ادا کریں۔ شکریہ۔"
+        },
+        "english": "English",
+        "urdu": "Urdu",
+        "language": "Language",
+        "message": "Message",
+        "copy": "Copy message",
+        "copied": "Message copied",
+        "whatsapp": "Open WhatsApp",
+        "note": "Nothing is sent from here. Copy the message or open it in WhatsApp to send it yourself."
+      }
+    },
+    "errors": {
+      "summary": "Fix these to continue",
+      "notFound": "It no longer exists",
+      "invalid": "Check the details and try again",
+      "duplicate": "A student with this name and date of birth already exists",
+      "rollTaken": "This roll number is taken in that section",
+      "phoneTaken": "This phone belongs to another guardian. Link them above instead",
+      "alreadyWithdrawn": "This student is already withdrawn",
+      "forbidden": "You do not have permission for this",
+      "required": "This is required",
+      "tooLong": "This is too long",
+      "phone": "Use the format 03XX-XXXXXXX",
+      "bForm": "Use the format 12345-1234567-1",
+      "roll": "Enter a roll number of up to three digits"
+    },
+    "profile": {
+      "edit": "Edit",
+      "changeSection": "Change section",
+      "reminder": "Send reminder",
+      "withdraw": "Withdraw",
+      "print": "Print profile",
+      "roll": "Roll {roll}",
+      "admitted": "Admitted {date}",
+      "status": {
+        "active": "Active",
+        "withdrawn": "Withdrawn"
+      },
+      "withdrawnBanner": "Withdrawn on {date}. Reason: {reason}.",
+      "reasons": {
+        "fees": "Fee issues",
+        "relocated": "Relocated",
+        "otherSchool": "Moved to another school",
+        "completed": "Completed school",
+        "disciplinary": "Disciplinary",
+        "other": "Other"
+      },
+      "notFoundTitle": "Student not found",
+      "notFoundDescription": "This student does not exist or you cannot see them.",
+      "backToStudents": "Back to students",
+      "tabs": {
+        "overview": "Overview",
+        "attendance": "Attendance",
+        "fees": "Fees",
+        "results": "Results"
+      },
+      "overview": {
+        "personal": "Personal details",
+        "gender": "Gender",
+        "genders": {
+          "male": "Boy",
+          "female": "Girl"
+        },
+        "dob": "Date of birth",
+        "address": "Address",
+        "previousSchool": "Previous school",
+        "none": "None",
+        "missing": "Missing",
+        "bForm": "B-form number",
+        "medical": "Medical notes",
+        "hidden": "Hidden",
+        "reveal": "Reveal",
+        "hide": "Hide",
+        "revealFailed": "Not allowed",
+        "guardians": "Guardians",
+        "primary": "Primary",
+        "relations": {
+          "father": "Father",
+          "mother": "Mother",
+          "guardian": "Guardian"
+        },
+        "call": "Call {name}",
+        "whatsapp": "WhatsApp {name}",
+        "noPhone": "No phone number",
+        "siblings": "Siblings",
+        "noSiblingsTitle": "No siblings",
+        "noSiblingsDescription": "Children of the same guardian appear here.",
+        "withdrawn": "withdrawn"
+      },
+      "attendance": {
+        "emptyTitle": "No attendance yet",
+        "emptyDescription": "Attendance appears here once this student is marked.",
+        "percent": "Last 30 school days",
+        "streak": "Absent in a row now",
+        "days": "{count, plural, one {# day} other {# days}}",
+        "absencesYear": "Absences this academic year",
+        "status": {
+          "present": "Present",
+          "late": "Late",
+          "absent": "Absent",
+          "notMarked": "Not marked",
+          "none": "No record",
+          "leave": "Leave"
+        }
+      },
+      "fees": {
+        "emptyTitle": "No fee record",
+        "emptyDescription": "Fees appear here once this student is billed.",
+        "money": "Rs {amount}",
+        "billed": "Billed this month",
+        "collected": "Collected this month",
+        "dues": "Total dues",
+        "overdue": "{days, plural, one {# day overdue} other {# days overdue}}",
+        "clear": "All fees are clear",
+        "payments": "Recent payments",
+        "noPaymentsTitle": "No payments yet",
+        "noPaymentsDescription": "Receipts appear here as fees are paid.",
+        "receipt": "Receipt",
+        "date": "Date",
+        "method": "Method",
+        "amount": "Amount",
+        "methods": {
+          "cash": "Cash",
+          "bank": "Bank transfer",
+          "wallet": "Mobile wallet"
+        },
+        "open": "Open fees"
+      },
+      "results": {
+        "emptyTitle": "No results yet",
+        "emptyDescription": "Results appear here once exams are published.",
+        "exams": "Last three exams",
+        "exam": "Exam",
+        "date": "Date",
+        "percent": "Percentage",
+        "grade": "Grade",
+        "latest": "Marks in {name}",
+        "subject": "Subject",
+        "marks": "Marks"
+      }
+    }
+  },
+  "Attendance": {
+    "title": "Attendance",
+    "description": "See whether every class is marked, who is slipping, and keep a clean register.",
+    "view": "View",
+    "views": {
+      "overview": "Overview",
+      "register": "Monthly register"
+    },
+    "mark": "Mark attendance",
+    "markNow": "Mark now",
+    "exportCsv": "Export CSV",
+    "print": "Print",
+    "date": {
+      "previous": "Previous school day",
+      "next": "Next school day",
+      "disabled": "Sundays, holidays and future days cannot be chosen. Vacations: {vacations}.",
+      "sunday": "Sunday"
+    },
+    "summary": {
+      "label": "Attendance for the day",
+      "rate": "Attendance rate",
+      "rateDetail": "{attended} of {marked} students attended",
+      "absent": "Absent",
+      "absentDetail": "{leave} of them on leave",
+      "late": "Late",
+      "lateDetail": "Counted as attended",
+      "sections": "Sections marked",
+      "ofTotal": "{n} of {total}",
+      "allMarked": "Every section is marked",
+      "notMarkedDetail": "{count, plural, one {# section} other {# sections}} not marked",
+      "noSchoolTitle": "No school on this date",
+      "sunday": "Sunday is not a school day.",
+      "holiday": "{name}: the school is closed."
+    },
+    "notMarked": {
+      "title": "Not marked yet",
+      "description": "Sections waiting for attendance",
+      "emptyTitle": "Every section is marked",
+      "emptyDescription": "There is nothing to chase for this date.",
+      "noTeacher": "No class teacher",
+      "overdue": "Overdue by {time} min",
+      "notYet": "Not marked yet",
+      "call": "Call {name}",
+      "whatsapp": "WhatsApp {name}",
+      "markNow": "Mark now"
+    },
+    "atRisk": {
+      "title": "Students at risk",
+      "description": "{count, plural, one {# student} other {# students}} absent 3 school days in a row or below the low line",
+      "viewAll": "View all",
+      "emptyTitle": "No students need attention",
+      "emptyDescription": "Nobody has a long absence or low attendance in this range.",
+      "absentDays": "{count, plural, one {# day} other {# days}} absent",
+      "streak": "{count} in a row",
+      "call": "Call {name}",
+      "whatsapp": "WhatsApp {name}",
+      "message": "Absence message"
+    },
+    "message": {
+      "title": "Absence message",
+      "description": "For {guardian}. Edit the message, then copy it or open it in WhatsApp.",
+      "template": {
+        "en": "Dear parent, {name} has been absent for {days, plural, one {# school day} other {# school days}}. Please let us know the reason and when to expect them back. Thank you.",
+        "ur": "محترم والدین، {name} {days} اسکولی دن سے غیر حاضر ہے۔ براہِ کرم وجہ اور واپسی کے بارے میں آگاہ کریں۔ شکریہ۔"
+      },
+      "english": "English",
+      "urdu": "Urdu",
+      "language": "Language",
+      "message": "Message",
+      "copy": "Copy message",
+      "copied": "Message copied",
+      "whatsapp": "Open WhatsApp",
+      "note": "Nothing is sent from here. Copy the message or open it in WhatsApp to send it yourself."
+    },
+    "sections": {
+      "title": "Attendance by section",
+      "mine": "My sections today",
+      "filter": "Show",
+      "sort": "Sort by",
+      "filters": {
+        "all": "All sections",
+        "not-marked": "Not marked",
+        "low": "Low attendance"
+      },
+      "sorts": {
+        "section": "Section",
+        "rate": "Rate",
+        "absent": "Absent"
+      },
+      "columns": {
+        "section": "Section",
+        "teacher": "Class teacher",
+        "marked": "Students",
+        "present": "Present",
+        "absent": "Absent",
+        "late": "Late",
+        "leave": "Leave",
+        "rate": "Rate",
+        "trend": "10 days",
+        "markedBy": "Marked by"
+      },
+      "status": {
+        "ok": "On track",
+        "low": "Low",
+        "notMarked": "Not marked"
+      },
+      "spark": "Attendance over the last 10 days, latest {rate}",
+      "by": "{name}, {time}",
+      "open": "Open {label}",
+      "markNow": "Mark",
+      "edit": "Edit",
+      "view": "View",
+      "emptyTitle": "No sections",
+      "emptyDescription": "Nothing matches this filter.",
+      "noSchoolTitle": "No school on this date",
+      "sunday": "Sunday is not a school day.",
+      "holiday": "{name}: the school is closed."
+    },
+    "trend": {
+      "title": "Attendance trend",
+      "rate": "Attendance",
+      "summary": "Average {average}. Lowest day {low}.",
+      "lowLine": "Low {n}%",
+      "label": "School-wide attendance for each school day",
+      "ranges": {
+        "30d": "30 days",
+        "term": "This term",
+        "year": "Academic year"
+      },
+      "emptyTitle": "No records",
+      "emptyDescription": "There are no records in this range."
+    },
+    "weekday": {
+      "title": "Weekday pattern",
+      "average": "Average attendance",
+      "summary": "The lowest weekday is {day} at {rate}.",
+      "item": "{day}: {rate}",
+      "label": "Average attendance for each weekday",
+      "emptyTitle": "No records",
+      "emptyDescription": "There are no records in this range."
+    },
+    "register": {
+      "title": "Monthly register",
+      "section": "Section",
+      "month": "Month",
+      "roll": "Roll",
+      "student": "Student",
+      "teacher": "Class teacher",
+      "room": "Room",
+      "average": "Month average",
+      "presentDays": "Present",
+      "absentDays": "Absent",
+      "percent": "%",
+      "dayTotal": "Attended",
+      "legend": {
+        "present": "Present",
+        "absent": "Absent",
+        "late": "Late",
+        "leave": "Leave",
+        "closed": "Shaded: not a school day"
+      },
+      "sunday": "Sunday",
+      "gridLabel": "Register for {label}, {month}",
+      "printTitle": "Attendance register, {label}, {month}",
+      "classTeacher": "Class teacher: {name}",
+      "principal": "Principal",
+      "emptyTitle": "No register",
+      "emptyDescription": "Choose a section with students to see its register.",
+      "legendLabel": "Legend",
+      "layoutLabel": "Register layout",
+      "layout": {
+        "grid": "Grid",
+        "calendar": "Calendar"
+      },
+      "calendar": {
+        "attended": "{attended}/{counted}",
+        "open": "Open attendance for {date}"
+      }
+    },
+    "sheet": {
+      "title": "Mark attendance",
+      "titleFor": "Attendance for {label}",
+      "status": {
+        "present": "Present",
+        "absent": "Absent",
+        "late": "Late",
+        "leave": "Leave"
+      },
+      "statusOf": "Status of {name}",
+      "note": "Note (optional)",
+      "noteFor": "Note for {name}",
+      "edited": "edited",
+      "allPresent": "Mark all present",
+      "save": "Save attendance",
+      "saved": "Attendance saved for {label}",
+      "markedBy": "Marked by {name} at {time}",
+      "future": "This date is in the future and cannot be marked.",
+      "notSchoolDay": "{reason}: not a school day, so it cannot be marked.",
+      "sunday": "Sunday",
+      "readOnly": "You can view this day but not change it.",
+      "noStudents": "This section has no students on this date.",
+      "discardTitle": "Discard changes?",
+      "discardBody": "The changes on this sheet have not been saved.",
+      "keepEditing": "Keep editing",
+      "discard": "Discard",
+      "allAbsentTitle": "Everyone is marked absent",
+      "allAbsentBody": "Save {label} with every student absent?",
+      "saveAnyway": "Save anyway",
+      "reset": "Reset"
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "saving": "Saving",
+      "pick": {
+        "title": "Mark attendance",
+        "description": "Choose a section.",
+        "section": "Section",
+        "choose": "Choose a section",
+        "open": "Open",
+        "cancel": "Cancel"
+      },
+      "correct": {
+        "title": "Correct {name}",
+        "status": "Status",
+        "note": "Note",
+        "reason": "Reason for the change",
+        "reasonRequired": "A reason is required for a day other than today.",
+        "save": "Save correction",
+        "saved": "Record corrected"
+      }
+    },
+    "student": {
+      "title": "My attendance",
+      "children": "Children",
+      "percent": "Last 30 school days",
+      "streak": "Absent in a row now",
+      "absences": "Absences this academic year",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "emptyTitle": "No attendance yet",
+      "emptyDescription": "Attendance appears here once marking starts."
+    },
+    "errors": {
+      "notFound": "It no longer exists",
+      "invalid": "Check the details and try again",
+      "forbidden": "You do not have permission for this",
+      "notSchoolDay": "This is not a school day ({detail})",
+      "future": "This date is in the future",
+      "windowClosed": "Only today can be changed by a class teacher. Ask the owner to correct an older day.",
+      "reasonRequired": "A reason is required"
+    },
+    "markPage": {
+      "back": "Back to attendance",
+      "title": "Mark attendance",
+      "monthTitle": "Attendance this month",
+      "emptyTitle": "No register",
+      "emptyDescription": "This section has no register for the month."
+    }
+  },
+  "Challans": {
+    "title": "Challans",
+    "description": "Fee challans by month, with what is paid and what is still owed.",
+    "money": "Rs {amount}",
+    "actions": {
+      "generate": "Generate challans",
+      "report": "Daily report",
+      "collect": "Collect payment"
+    },
+    "denied": {
+      "title": "No access to fees",
+      "description": "Your role does not include the fee pages."
+    },
+    "summary": {
+      "title": "{month}",
+      "allMonths": "All months",
+      "billed": "Billed",
+      "collected": "Collected",
+      "outstanding": "Outstanding",
+      "collectedPercent": "{percent}% collected",
+      "sections": "Challans exist for {with} of {total} sections.",
+      "without": "Missing: {names}."
+    },
+    "aging": {
+      "title": "{count} students owe {amount}",
+      "0-30": "Up to 30 days late",
+      "31-60": "31 to 60 days late",
+      "61-90": "61 to 90 days late",
+      "90+": "Over 90 days late",
+      "line": "{count} students · {amount}",
+      "notify": "Notify these parents"
+    },
+    "empty": {
+      "challansTitle": "No challans yet",
+      "challansBody": "Challans appear here once they are generated for the month.",
+      "noMatchTitle": "No challans match",
+      "noMatchBody": "Change or clear the filters to see more."
+    },
+    "toolbar": {
+      "search": "Search student, roll number, phone or challan",
+      "month": "Month",
+      "allMonths": "All months",
+      "class": "Class",
+      "allClasses": "All classes",
+      "classN": "Class {grade}",
+      "section": "Section",
+      "allSections": "All sections",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "bucket": "Days late",
+      "allBuckets": "Any lateness",
+      "clear": "Clear filters",
+      "sort": "Sort by"
+    },
+    "status": {
+      "paid": "Paid",
+      "partial": "Part paid",
+      "unpaid": "Unpaid",
+      "overdue": "Overdue",
+      "valid": "Valid",
+      "voided": "Void"
+    },
+    "col": {
+      "student": "Student",
+      "section": "Section",
+      "due": "Due",
+      "amount": "Amount",
+      "balance": "Balance",
+      "status": "Status"
+    },
+    "row": {
+      "actions": "Actions for challan {number}",
+      "view": "View challan",
+      "collect": "Collect payment",
+      "adjust": "Discount or fine",
+      "cancel": "Cancel challan",
+      "print": "Print challan",
+      "select": "Select {student}",
+      "selectPage": "Select all on this page",
+      "daysLate": "{count} days late"
+    },
+    "bulk": {
+      "selected": "{count} selected",
+      "selectAll": "Select all {count} matching",
+      "print": "Print challans",
+      "clear": "Clear selection"
+    },
+    "paging": {
+      "range": "Showing {from} to {to} of {total}",
+      "pageSize": "Rows per page",
+      "perPage": "{count} per page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page} of {pages}"
+    },
+    "methods": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "wallet": "Wallet"
+    },
+    "sheet": {
+      "title": "Challan {number}",
+      "subtitle": "{student} · {section} · {month}",
+      "missingTitle": "Challan not found",
+      "missingBody": "It may have been cancelled.",
+      "due": "Due {date}",
+      "amount": "Amount",
+      "paid": "Paid",
+      "balance": "Balance",
+      "collect": "Collect payment",
+      "adjust": "Discount or fine",
+      "cancel": "Cancel challan",
+      "print": "Print challan",
+      "lines": "What it is made of",
+      "payments": "Payments",
+      "noPayments": "Nothing paid yet.",
+      "receipt": "Receipt",
+      "when": "When",
+      "method": "Method",
+      "siblings": "Brothers and sisters",
+      "history": "History",
+      "event": {
+        "collect": "Payment taken",
+        "void": "Receipt voided",
+        "adjust": "Adjusted",
+        "cancel": "Cancelled",
+        "generate": "Generated"
+      }
+    },
+    "collect": {
+      "title": "Collect payment",
+      "description": "Find the student, choose what is being paid and take the money.",
+      "search": "Search student, roll number or guardian phone",
+      "searchHint": "Type at least two letters or digits.",
+      "results": "Matching students",
+      "noMatch": "No student matches.",
+      "owes": "Owes {amount}",
+      "clear": "Nothing owed",
+      "change": "Change student",
+      "studentLine": "{section} · Roll {roll} · {phone}",
+      "challans": "Challans to pay, oldest first",
+      "nothingOwed": "This student owes nothing.",
+      "amount": "Amount received (Rs)",
+      "amountInvalid": "Enter a whole number of rupees above zero.",
+      "amountTooMuch": "More than the {max} owed on the chosen challans.",
+      "method": "Method",
+      "reference": "Bank or wallet reference",
+      "referenceRequired": "A bank or wallet payment needs its reference.",
+      "preview": "This payment will",
+      "settles": "settle {amount}",
+      "leaves": "pay {amount}, leaving {balance}",
+      "pickOne": "Choose at least one challan.",
+      "collecting": "Collecting",
+      "collect": "Collect {amount}",
+      "cancel": "Cancel",
+      "received": "{amount} received",
+      "receiptLine": "Receipt {number} · {method} · {time}",
+      "announced": "Receipt {number} recorded.",
+      "printReceipt": "Print receipt",
+      "another": "Collect another",
+      "done": "Done"
+    },
+    "dialog": {
+      "cancel": "Keep it",
+      "close": "Close",
+      "saving": "Saving",
+      "reason": "Reason",
+      "reasonShort": "Give a reason of at least {min} characters.",
+      "void": {
+        "title": "Void receipt {number}?",
+        "body": "The payment is taken back and the balances return. The receipt number stays on record and is never reused.",
+        "confirm": "Void receipt",
+        "done": "Receipt {number} voided."
+      },
+      "cancelChallan": {
+        "title": "Cancel challan {number}?",
+        "body": "The challan for {student} is removed. This only works while nothing has been paid on it.",
+        "confirm": "Cancel challan",
+        "done": "Challan {number} cancelled."
+      },
+      "adjust": {
+        "title": "Discount or fine for {number}",
+        "body": "{student} owes {balance} on this challan.",
+        "kind": "Type",
+        "discount": "Discount",
+        "fine": "Fine",
+        "amount": "Amount (Rs)",
+        "amountInvalid": "Enter a whole number of rupees above zero.",
+        "confirm": "Apply",
+        "done": "Challan {number} adjusted."
+      },
+      "generate": {
+        "title": "Generate challans",
+        "body": "Creates this month's challans for every section that has none. Sections that already have them are left alone.",
+        "confirm": "Generate",
+        "nothing": "Nothing to create: every section already has its challans.",
+        "section": "{name}: {count} challans",
+        "done": "{count} challans created in {sections} sections."
+      }
+    },
+    "print": {
+      "failed": "The documents could not be prepared. Try again.",
+      "confirmTitle": "Print many documents?",
+      "confirmBody": "{count} documents will be sent to the printer.",
+      "confirm": "Print",
+      "challanTitle": "Fee challan",
+      "receiptTitle": "Fee receipt",
+      "reportTitle": "Daily collection report, {date}",
+      "number": "Number",
+      "month": "Month",
+      "dueOn": "Due",
+      "student": "Student",
+      "section": "Section",
+      "item": "Item",
+      "amount": "Amount",
+      "total": "Total",
+      "paid": "Paid",
+      "balance": "Balance",
+      "stamp": "Bank stamp and signature",
+      "voided": "VOID",
+      "date": "Date",
+      "method": "Method",
+      "receivedBy": "Received by",
+      "challan": "Challan",
+      "time": "Time",
+      "preparedBy": "Prepared by",
+      "checkedBy": "Checked by",
+      "approvedBy": "Approved by",
+      "copy": {
+        "bank": "Bank copy",
+        "school": "School copy",
+        "family": "Family copy"
+      },
+      "line": {
+        "tuition": "Tuition",
+        "activities": "Activities",
+        "library": "Library",
+        "development": "Development",
+        "concession": "Concession",
+        "discount": "Discount",
+        "fine": "Fine"
+      }
+    },
+    "errors": {
+      "FEES_FORBIDDEN": "Your role cannot do this.",
+      "FEES_NOT_FOUND": "That record no longer exists.",
+      "FEES_BALANCE_CHANGED": "The balance changed since you opened this. It has been reloaded; check the amounts and try again.",
+      "FEES_OVERPAYMENT": "The payment is more than what is owed.",
+      "FEES_REFERENCE_REQUIRED": "A bank or wallet payment needs its reference.",
+      "FEES_AMOUNT_INVALID": "Enter a whole number of rupees above zero.",
+      "FEES_ALREADY_VOIDED": "That receipt is already void.",
+      "FEES_HAS_PAYMENTS": "A challan with payments cannot be cancelled. Void the receipts first.",
+      "FEES_REASON_REQUIRED": "A reason of at least 5 characters is required.",
+      "FEES_ADJUST_BELOW_PAID": "A discount cannot take the challan below what is already paid.",
+      "FEES_KEY_REUSED": "That request was already used for a different payment. Close this and start again."
+    }
+  },
+  "Receipts": {
+    "title": "Receipts",
+    "description": "Every payment taken, by day, method and who took it.",
+    "money": "Rs {amount}",
+    "summary": {
+      "title": "Collected today",
+      "total": "Total",
+      "count": "Receipts",
+      "byStaff": "{name}: {count} receipts · {amount}"
+    },
+    "empty": {
+      "todayTitle": "No receipts today",
+      "todayBody": "Payments taken today appear here. Choose another range to see earlier ones.",
+      "noMatchTitle": "No receipts match",
+      "noMatchBody": "Change or clear the filters to see more."
+    },
+    "toolbar": {
+      "search": "Search receipt, student or reference",
+      "range": "Dates",
+      "from": "From",
+      "to": "To",
+      "method": "Method",
+      "allMethods": "All methods",
+      "by": "Taken by",
+      "allStaff": "Everyone",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "clear": "Clear filters",
+      "sort": "Sort by"
+    },
+    "range": {
+      "today": "Today",
+      "week": "Last 7 days",
+      "month": "This month",
+      "year": "This year",
+      "custom": "Choose dates"
+    },
+    "status": {
+      "valid": "Valid",
+      "voided": "Void"
+    },
+    "col": {
+      "number": "Receipt",
+      "when": "When",
+      "student": "Student",
+      "method": "Method",
+      "by": "Taken by",
+      "amount": "Amount",
+      "status": "Status"
+    },
+    "row": {
+      "actions": "Actions for receipt {number}",
+      "view": "View receipt",
+      "print": "Print receipt",
+      "void": "Void receipt",
+      "select": "Select {number}",
+      "selectPage": "Select all on this page",
+      "andMore": "{name} and {count} more"
+    },
+    "bulk": {
+      "selected": "{count} selected",
+      "selectAll": "Select all {count} matching",
+      "print": "Print receipts",
+      "clear": "Clear selection"
+    },
+    "total": "{count} receipts · {amount} valid",
+    "sheet": {
+      "title": "Receipt {number}",
+      "missingTitle": "Receipt not found",
+      "missingBody": "Check the number and the dates chosen.",
+      "method": "Method",
+      "by": "Taken by",
+      "reference": "Reference",
+      "voidedLine": "Voided by {by}, {when}",
+      "print": "Print receipt",
+      "void": "Void receipt",
+      "allocations": "What it paid",
+      "student": "Student",
+      "challan": "Challan",
+      "amount": "Amount"
+    }
+  },
+  "Exams": {
+    "title": "Exams and results",
+    "description": "Schedule exams, enter marks and publish results.",
+    "myTitle": "My exams",
+    "myDescription": "Exams where you enter marks or are a class teacher.",
+    "ownTitle": "Results",
+    "ownDescription": "Published exam results.",
+    "ownEmptyTitle": "No results yet",
+    "ownEmptyDescription": "Results appear here when the school publishes them.",
+    "position": "Position {position} in section",
+    "denied": {
+      "title": "You cannot open exams",
+      "description": "Ask the school owner to give your role access to exams."
+    },
+    "notFound": {
+      "title": "Exam not found",
+      "description": "This exam does not exist, or you cannot open it.",
+      "back": "Back to exams"
+    },
+    "classes": {
+      "one": "Class {grade}",
+      "range": "Classes {from} to {to}",
+      "join": ", "
+    },
+    "status": {
+      "draft": "Draft",
+      "ready": "Ready to publish",
+      "published": "Published"
+    },
+    "types": {
+      "monthly": "Monthly test",
+      "term": "Term exam",
+      "practical": "Practical",
+      "dictation": "Dictation",
+      "quiz": "Quiz"
+    },
+    "result": {
+      "pass": "Pass",
+      "fail": "Fail",
+      "didNotAppear": "Did not appear",
+      "pending": "Pending"
+    },
+    "wings": {
+      "all": "All wings",
+      "primary": "Primary",
+      "middle": "Middle",
+      "secondary": "Secondary"
+    },
+    "paging": {
+      "range": "{from} to {to} of {total}",
+      "pageSize": "Rows per page",
+      "perPage": "{count} per page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page} of {pages}"
+    },
+    "errors": {
+      "EXAMS_FORBIDDEN": "Your role cannot do this.",
+      "EXAMS_NOT_FOUND": "This record no longer exists.",
+      "EXAMS_INVALID": "Some details are not valid. Check them and try again.",
+      "EXAMS_NAME_TAKEN": "An exam with this name already exists in this term.",
+      "EXAMS_DATE_NOT_SCHOOL_DAY": "That date is not a school day.",
+      "EXAMS_DATE_ORDER": "The end date cannot be before the start date.",
+      "EXAMS_PAPER_CLASH": "This class already has a paper at that time.",
+      "EXAMS_MARKS_RANGE": "A mark is outside the paper's total.",
+      "EXAMS_LOCKED": "Marks are locked. Only the owner or principal can correct them now.",
+      "EXAMS_REASON_REQUIRED": "Give a reason for this change.",
+      "EXAMS_NOT_YOURS": "You can enter marks only for your own subjects and sections.",
+      "EXAMS_INCOMPLETE": "{count, plural, one {# student still has no mark.} other {# students still have no mark.}}",
+      "EXAMS_HAS_MARKS": "This exam has marks, so it cannot be deleted.",
+      "EXAMS_NOT_PUBLISHED": "This exam is not published yet.",
+      "EXAMS_BAD_STATE": "The exam changed while you were working. Reload and try again.",
+      "nameRequired": "Enter a name.",
+      "nameLong": "The name is too long.",
+      "gradesRequired": "Choose at least one class.",
+      "dateInvalid": "Choose a date.",
+      "dateOrder": "The end date cannot be before the start date.",
+      "timeInvalid": "Use the time as HH:MM, for example 09:00.",
+      "subjectRequired": "Choose a subject.",
+      "numberInvalid": "Enter a whole number.",
+      "durationInvalid": "Duration must be 10 to 360 minutes.",
+      "totalInvalid": "Total marks must be 1 to 200.",
+      "passInvalid": "Pass marks cannot be more than the total.",
+      "reasonRequired": "Give a reason of at least 5 characters.",
+      "remarkLong": "The remark is too long."
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "saving": "Saving",
+      "reason": "Reason",
+      "reasonShort": "Give a reason of at least {min} characters."
+    },
+    "publish": {
+      "title": "Publish {name}?",
+      "body": "Students and parents will see their results. Nothing is sent to anyone.",
+      "checklist": "Before publishing",
+      "checking": "Checking",
+      "pass": "Done",
+      "fail": "Not done",
+      "marksOk": "Every mark is entered.",
+      "marksMissing": "{count, plural, one {# mark is still missing.} other {# marks are still missing.}}",
+      "validOk": "No mark is above its paper total.",
+      "validBad": "{count, plural, one {# mark is not valid.} other {# marks are not valid.}}",
+      "gradingOk": "Grading settings are in place.",
+      "gradingMissing": "Grading settings are missing.",
+      "cancel": "Cancel",
+      "confirm": "Publish",
+      "publishing": "Publishing",
+      "done": "{name} is published."
+    },
+    "unpublish": {
+      "title": "Unpublish {name}?",
+      "body": "Students and parents will no longer see these results. The reason is kept in the audit trail.",
+      "cancel": "Cancel",
+      "confirm": "Unpublish",
+      "done": "{name} is unpublished."
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "body": "The exam and its schedule are removed. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting",
+      "done": "{name} is deleted."
+    },
+    "remark": {
+      "title": "Remark for {name}",
+      "body": "The remark is printed on the report card.",
+      "label": "Remark",
+      "cancel": "Cancel",
+      "save": "Save remark",
+      "done": "Remark saved for {name}."
+    },
+    "paper": {
+      "subject": "Subject",
+      "date": "Date",
+      "start": "Start time",
+      "duration": "Minutes",
+      "total": "Total marks",
+      "pass": "Pass marks",
+      "addTitle": "Add a paper for Class {grade}",
+      "editTitle": "{subject}, Class {grade}",
+      "remove": "Remove paper",
+      "cancel": "Cancel",
+      "save": "Save paper",
+      "saved": "{subject} paper saved.",
+      "removed": "{subject} paper removed."
+    },
+    "form": {
+      "createTitle": "Create exam",
+      "editTitle": "Edit exam",
+      "description": "Choose the classes and dates. The schedule can be filled in automatically.",
+      "name": "Exam name",
+      "type": "Type",
+      "term": "Term",
+      "termOption": "Term {term}",
+      "classes": "Classes",
+      "classOption": "Class {grade}",
+      "start": "First day",
+      "end": "Last day",
+      "autoFill": "Fill the schedule automatically",
+      "autoFillHelp": "One paper for each subject, on school days in the date range.",
+      "create": "Create exam",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "created": "{name} is created.",
+      "updated": "{name} is updated."
+    },
+    "actions": {
+      "term": "Term",
+      "allTerms": "All terms",
+      "termOption": "Term {term}",
+      "printDateSheet": "Print date sheet",
+      "export": "Export CSV",
+      "exportFailed": "The export failed. Try again.",
+      "exported": "The exams file is downloaded.",
+      "create": "Create exam"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "description": "Exams that need someone to act.",
+      "empty": "Nothing needs attention.",
+      "ready": "is ready to publish.",
+      "review": "Review results",
+      "schedule": "starts on {date}, and {count, plural, one {# class has} other {# classes have}} an incomplete schedule.",
+      "fixSchedule": "Complete schedule",
+      "overdue": "has marks overdue.",
+      "teacherPending": "{name}: {count, plural, one {# subject-section} other {# subject-sections}} to enter",
+      "copy": "Copy reminder",
+      "reminderText": "Assalam o Alaikum {teacher}. Marks for {exam} are still pending for {count, plural, one {# subject-section} other {# subject-sections}}. Please enter them today. Thank you.",
+      "copied": "Reminder for {teacher} is copied. Nothing was sent.",
+      "copyFailed": "The reminder could not be copied."
+    },
+    "trend": {
+      "title": "Performance",
+      "description": "Pass rate and average for each exam, oldest first.",
+      "wing": "Wing",
+      "passRate": "Pass rate",
+      "average": "Average",
+      "empty": "No results to show yet.",
+      "label": "Line chart of pass rate and average for each exam",
+      "change": "Since the previous exam: pass rate {passRate} points, average {average} points.",
+      "point": "{name}, {date}: pass rate {passRate}%, average {average}%."
+    },
+    "table": {
+      "noResult": "No result yet",
+      "provisional": "provisional",
+      "actions": "Actions for {name}",
+      "open": "Open",
+      "edit": "Edit",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "delete": "Delete",
+      "name": "Exam",
+      "classes": "Classes",
+      "dates": "Dates",
+      "status": "Status",
+      "progress": "Marks entered",
+      "mine": "Your marks",
+      "result": "Pass rate",
+      "actionsHeader": "Actions",
+      "term": "Term {term}",
+      "scheduleIncomplete": "Schedule incomplete",
+      "list": "Exams",
+      "noMatchTitle": "No exams match",
+      "noMatchDescription": "Change or clear the filters.",
+      "emptyTitle": "No exams yet",
+      "emptyDescription": "Create the first exam to schedule papers and enter marks.",
+      "createFirst": "Create exam",
+      "mineDone": "All entered",
+      "mineLeft": "{count, plural, one {# to enter} other {# to enter}}",
+      "progressLabel": "Marks entered for {name}",
+      "progressText": "{done} of {total} subject-sections",
+      "overdue": "overdue"
+    },
+    "filters": {
+      "search": "Search exams",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "type": "Type",
+      "allTypes": "All types",
+      "class": "Class",
+      "allClasses": "All classes",
+      "classOption": "Class {grade}",
+      "clear": "Clear filters"
+    },
+    "summary": {
+      "ready": "Ready to publish",
+      "readyNote": "Open the list",
+      "pending": "Marks entry pending",
+      "pendingNote": "{teachers, plural, one {# teacher} other {# teachers}} to finish",
+      "upcoming": "Upcoming in {days} days",
+      "upcomingNext": "Next: {name} on {date}",
+      "upcomingNone": "No exam is coming up.",
+      "latest": "Latest published pass rate",
+      "latestNote": "{name}: {passed} of {appeared} passed",
+      "latestNone": "No exam is published yet."
+    },
+    "print": {
+      "failed": "Printing could not start. Try again.",
+      "confirmTitle": "Print many pages?",
+      "confirmBody": "This prints {count} pages. Continue?",
+      "confirm": "Print"
+    },
+    "workspace": {
+      "edit": "Edit",
+      "enterMarks": "Enter marks",
+      "nothingToEnter": "No marks to enter",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "print": "Print",
+      "printDateSheet": "Date sheet",
+      "printCards": "Report cards and gazette",
+      "delete": "Delete"
+    },
+    "tabs": {
+      "label": "Exam sections",
+      "schedule": "Schedule",
+      "marks": "Marks",
+      "results": "Results",
+      "analysis": "Analysis"
+    },
+    "schedule": {
+      "filled": "{count, plural, one {# paper added.} other {# papers added.}}",
+      "emptyTitle": "No classes in this exam",
+      "emptyDescription": "Edit the exam to choose its classes.",
+      "complete": "{done} of {total} classes have a full schedule.",
+      "autoFill": "Fill automatically",
+      "locked": "The schedule is locked once marks entry starts.",
+      "class": "Class {grade}",
+      "allSet": "Every subject has a paper.",
+      "missing": "No paper yet for: {subjects}",
+      "addPaper": "Add paper",
+      "noPapers": "No papers yet.",
+      "date": "Date",
+      "subject": "Subject",
+      "time": "Time",
+      "marks": "Total",
+      "passMarks": "Pass",
+      "actions": "Actions",
+      "minutes": "{count} min",
+      "edit": "Edit"
+    },
+    "marks": {
+      "emptyTitle": "No marks to enter",
+      "emptyDescription": "Add papers to the schedule first.",
+      "progress": "{done} of {total} subject-sections complete",
+      "pendingOnly": "Pending only",
+      "nonePending": "Every subject-section is complete.",
+      "section": "Section",
+      "cellDetail": "{teacher}. {entered} of {total} entered. Updated: {updated}",
+      "openEntry": "Enter marks for {subject}, {section}. {state}",
+      "cellLabel": "{subject}, {section}: {state}. Teacher {teacher}",
+      "teachersTitle": "Pending by teacher",
+      "teachersDescription": "Teachers who still have marks to enter.",
+      "teacherPending": "{count, plural, one {# subject-section} other {# subject-sections}} pending"
+    },
+    "cell": {
+      "none": "No paper",
+      "notStarted": "Not started",
+      "inProgress": "In progress",
+      "complete": "Complete",
+      "never": "never"
+    },
+    "results": {
+      "noSectionsTitle": "No sections to show",
+      "noSectionsDescription": "You can see results for the sections where you are class teacher.",
+      "section": "Section",
+      "printGazette": "Print gazette",
+      "printCards": "Print {count} report cards",
+      "published": "These results are published.",
+      "provisional": "Provisional: {count, plural, one {# mark is} other {# marks are}} still missing, or the exam is not published.",
+      "student": "Student",
+      "outOf": "out of {total}",
+      "total": "Total",
+      "percent": "Percent",
+      "grade": "Grade",
+      "position": "Position",
+      "result": "Result",
+      "actions": "Actions",
+      "pending": "Pending",
+      "absent": "Absent",
+      "failMark": "(fail)",
+      "card": "Report card",
+      "editRemark": "Edit remark",
+      "addRemark": "Add remark"
+    },
+    "entry": {
+      "marksFor": "Marks for {name}, out of {total}",
+      "absentFor": "Mark {name} absent",
+      "absent": "Absent",
+      "invalid": "Enter a mark from 0 to {total}, with at most one decimal.",
+      "title": "{subject} marks",
+      "loading": "Loading",
+      "failed": "The marks could not be loaded.",
+      "retry": "Try again",
+      "close": "Close",
+      "meta": "{exam}. Out of {total}, pass at {pass}.",
+      "progress": "{done} of {total} students filled",
+      "stats": "Average {average}, highest {highest}, lowest {lowest}, failing {failing}, absent {absent}.",
+      "alreadyComplete": "This subject-section is marked complete.",
+      "readOnly": "You can view these marks but not change them.",
+      "help": "Press Enter or the arrow keys to move between students. Paste a column of marks to fill down.",
+      "list": "Students",
+      "reason": "Reason for the correction",
+      "reasonShort": "Give a reason of at least {min} characters.",
+      "save": "Save",
+      "complete": "Mark complete",
+      "completeNeeds": "Every student needs a mark or Absent first.",
+      "discardTitle": "Discard unsaved marks?",
+      "discardBody": "Marks you typed since the last save will be lost.",
+      "keepEditing": "Keep editing",
+      "discard": "Discard",
+      "fixInvalid": "Fix the marks marked invalid first.",
+      "completed": "{subject} for {section} is marked complete.",
+      "saved": "{count, plural, one {# mark saved.} other {# marks saved.}}"
+    },
+    "card": {
+      "label": "Report card for {name}",
+      "term": "Term {term}",
+      "provisional": "Provisional",
+      "student": "Student",
+      "guardian": "Guardian",
+      "section": "Class and section",
+      "roll": "Roll number",
+      "subject": "Subject",
+      "obtained": "Marks",
+      "outOf": "Out of",
+      "classAverage": "Class average",
+      "grade": "Grade",
+      "absent": "Absent",
+      "pending": "Pending",
+      "failMark": "(fail)",
+      "none": "None",
+      "total": "Total",
+      "positionSection": "Position in section",
+      "positionOf": "{position} of {total}",
+      "result": "Result",
+      "attendance": "Attendance, {from} to {to}",
+      "attendanceSummary": "Present {present}, late {late}, absent {absent}, leave {leave}, of {days} school days",
+      "remark": "Remark",
+      "classTeacher": "Class teacher",
+      "principal": "Principal",
+      "guardianSign": "Guardian",
+      "title": "Report card",
+      "loading": "Loading",
+      "failed": "The report card could not be loaded.",
+      "retry": "Try again",
+      "print": "Print report card",
+      "children": "Children"
+    },
+    "gazette": {
+      "title": "{exam}: result gazette, {section}",
+      "provisional": "Provisional",
+      "roll": "Roll",
+      "student": "Student",
+      "total": "Total",
+      "percent": "Percent",
+      "grade": "Grade",
+      "position": "Position",
+      "result": "Result",
+      "absent": "Absent"
+    },
+    "dateSheet": {
+      "title": "Date sheet: {exam}",
+      "class": "Class {grade}",
+      "date": "Date",
+      "day": "Day",
+      "subject": "Subject",
+      "time": "Time",
+      "marks": "Marks"
+    },
+    "analysis": {
+      "provisional": "Provisional: {count, plural, one {# mark is} other {# marks are}} still missing.",
+      "passRate": "Pass rate",
+      "average": "Average",
+      "passedFailed": "Passed / failed",
+      "appeared": "Appeared",
+      "absentNote": "{count} did not appear",
+      "vsPrevious": "{change} points against {name}",
+      "gradesTitle": "Grades",
+      "gradeCount": "Grade {grade}: {count} students",
+      "subjectsTitle": "Subjects",
+      "subjectsDescription": "Weak subjects are marked.",
+      "subject": "Subject",
+      "highLow": "High / low",
+      "weak": "Weak",
+      "sectionsTitle": "Sections",
+      "sectionsDescription": "A section well below the exam's pass rate is marked.",
+      "section": "Section",
+      "passed": "Passed",
+      "low": "Low",
+      "topTitle": "Top {count} in each class",
+      "topClass": "Class {grade}",
+      "attentionTitle": "Students who need attention",
+      "attentionDescription": "Students who failed several subjects.",
+      "attentionNone": "No student needs attention.",
+      "failedIn": "Failed: {subjects}"
+    }
+  },
+  "Staff": {
+    "title": "Staff",
+    "description": "Everyone who works at the school: their roles, attendance, leave and classes.",
+    "noAccessTitle": "You cannot see staff",
+    "noAccessDescription": "Ask the owner for access to the staff pages.",
+    "views": {
+      "directory": "Directory",
+      "attendance": "Attendance",
+      "leave": "Leave"
+    },
+    "actions": {
+      "add": "Add staff",
+      "mark": "Mark attendance",
+      "record": "Record leave"
+    },
+    "summary": {
+      "label": "Staff summary",
+      "active": "Active staff",
+      "activeDetail": "{teachers} teachers and {others} others. {ratio} students for each teacher.",
+      "inToday": "In today",
+      "inTodayDetail": "{leave} on leave, {absent} absent",
+      "incomplete": "Incomplete records",
+      "incompleteDetail": "Missing a CNIC or an emergency contact",
+      "contracts": "Contracts ending soon",
+      "contractsDetail": "Ending within 30 days"
+    },
+    "status": {
+      "present": "Present",
+      "late": "Late",
+      "absent": "Absent",
+      "leave": "On leave",
+      "notMarked": "Not marked"
+    },
+    "toolbar": {
+      "search": "Search by name, role or phone",
+      "category": "Category",
+      "designation": "Designation",
+      "department": "Department",
+      "type": "Employment type",
+      "status": "Status",
+      "today": "Today",
+      "flag": "Record",
+      "sort": "Sort by",
+      "direction": "Direction",
+      "asc": "Ascending",
+      "desc": "Descending",
+      "allDesignations": "All designations",
+      "allDepartments": "All departments",
+      "categories": {
+        "all": "All categories",
+        "teacher": "Teachers",
+        "administration": "Administration",
+        "support": "Support staff"
+      },
+      "types": {
+        "all": "All types",
+        "full_time": "Full-time",
+        "part_time": "Part-time",
+        "contract": "Contract"
+      },
+      "statuses": {
+        "active": "Active",
+        "former": "Former",
+        "all": "Active and former"
+      },
+      "todayOptions": {
+        "all": "Anyone today",
+        "in": "In today",
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "leave": "On leave",
+        "notMarked": "Not marked"
+      },
+      "flags": {
+        "all": "All records",
+        "incomplete": "Incomplete",
+        "contract": "Contract ending soon"
+      },
+      "sorts": {
+        "name": "Name",
+        "designation": "Designation",
+        "joined": "Joined",
+        "absences": "Absences"
+      }
+    },
+    "directory": {
+      "title": "Staff directory",
+      "name": "Name",
+      "role": "Role",
+      "type": "Employment",
+      "joined": "Joined",
+      "today": "Today",
+      "absences": "Last 60 days",
+      "record": "Record",
+      "types": {
+        "full_time": "Full-time",
+        "part_time": "Part-time",
+        "contract": "Contract"
+      },
+      "categories": {
+        "teacher": "Teacher",
+        "administration": "Administration",
+        "support": "Support staff"
+      },
+      "contractEnds": "Ends {date}",
+      "left": "Left {date}",
+      "absencesValue": "{absent} absent, {late} late",
+      "missing": {
+        "cnic": "No CNIC",
+        "emergency": "No emergency contact"
+      },
+      "complete": "Complete",
+      "pages": "Pages",
+      "showing": "{from} to {to} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "noResultsTitle": "No staff match",
+      "noResultsDescription": "Try a different search or clear the filters.",
+      "clearFilters": "Clear filters"
+    },
+    "attendance": {
+      "subs": {
+        "day": "Day",
+        "register": "Register"
+      },
+      "previousDay": "Previous school day",
+      "nextDay": "Next school day",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "sunday": "Sunday",
+      "statusFilter": "Status",
+      "summary": "Staff attendance for the day",
+      "in": "In",
+      "inDetail": "Present or late, of {total}",
+      "late": "Late",
+      "lateDetail": "Came in after the bell",
+      "absent": "Absent",
+      "absentDetail": "Not in, no leave",
+      "leave": "On leave",
+      "leaveDetail": "Approved leave",
+      "notMarked": "Not marked",
+      "notMarkedDetail": "Waiting to be marked",
+      "dayTitle": "Staff today",
+      "closedTitle": "No school this day",
+      "closedDescription": "{reason}. Staff attendance is not taken.",
+      "noResultsTitle": "Nobody matches",
+      "noResultsDescription": "Choose another status to see more.",
+      "person": "Name",
+      "statusColumn": "Status",
+      "classes": "Classes",
+      "markedBy": "Marked by",
+      "owner": "Owner",
+      "edited": "Edited",
+      "coveredBy": "Covered by {name}",
+      "uncovered": "{uncovered} of {periods} periods uncovered",
+      "periodsCovered": "{periods} periods, covered",
+      "frequentTitle": "Often absent or late",
+      "frequentDescription": "{absences} or more absences, or {lates} or more late arrivals, in the last {days} school days.",
+      "frequentNone": "Nobody is often absent or late.",
+      "frequentCounts": "{absent} absent, {late} late",
+      "registerTitle": "Staff register",
+      "registerFor": "Register for {month}",
+      "legend": {
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "leave": "On leave",
+        "notMarked": "Not marked"
+      },
+      "absentShort": "Abs.",
+      "lateShort": "Late",
+      "leaveShort": "Leave"
+    },
+    "leave": {
+      "summary": "Leave summary",
+      "waiting": "Waiting for a decision",
+      "waitingDetail": "Leave requests to approve or reject",
+      "costTitle": "Periods left uncovered",
+      "costDetail": "If every waiting request were approved",
+      "onLeaveToday": "On leave today",
+      "onLeaveTodayDetail": "With approved leave",
+      "title": "Leave requests",
+      "person": "Name",
+      "type": "Type",
+      "dates": "Dates",
+      "reason": "Reason",
+      "statusColumn": "Status",
+      "cost": "If approved",
+      "actions": "Actions",
+      "types": {
+        "casual": "Casual",
+        "sick": "Sick",
+        "annual": "Annual",
+        "unpaid": "Unpaid"
+      },
+      "statuses": {
+        "pending": "Waiting",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "days": "{count, plural, one {# school day} other {# school days}}",
+      "uncovered": "{count, plural, one {# period uncovered} other {# periods uncovered}}",
+      "noCost": "No classes affected",
+      "review": "Review",
+      "viewRequest": "View",
+      "emptyTitle": "No leave requests",
+      "emptyDescription": "Nothing matches these filters.",
+      "statusFilter": "Status",
+      "typeFilter": "Leave type",
+      "monthFilter": "Month",
+      "allMonths": "Any month",
+      "statusOptions": {
+        "all": "All statuses",
+        "pending": "Waiting",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "typeOptions": {
+        "all": "All types",
+        "casual": "Casual",
+        "sick": "Sick",
+        "annual": "Annual",
+        "unpaid": "Unpaid"
+      }
+    },
+    "sheet": {
+      "addTitle": "Add staff",
+      "editTitle": "Edit staff",
+      "addDescription": "Add someone who works at the school.",
+      "editDescription": "Change this person's details.",
+      "savedAdd": "{name} was added to the staff.",
+      "savedEdit": "{name} was updated.",
+      "personal": "Personal details",
+      "name": "Full name",
+      "gender": "Gender",
+      "genders": {
+        "male": "Male",
+        "female": "Female"
+      },
+      "dob": "Date of birth",
+      "phone": "Phone",
+      "email": "Email (optional)",
+      "cnic": "CNIC (optional)",
+      "address": "Address",
+      "emergency": "Emergency contact",
+      "emergencyName": "Name",
+      "emergencyPhone": "Phone",
+      "job": "Job",
+      "category": "Category",
+      "designation": "Designation",
+      "department": "Department",
+      "employmentType": "Employment type",
+      "joinedOn": "Joining date",
+      "contractEndsOn": "Contract ends",
+      "qualification": "Qualification",
+      "experienceYears": "Experience in years",
+      "salary": "Monthly salary (Rs)",
+      "subjects": "Subjects they can teach",
+      "subjectsHint": "Mathematics, Physics",
+      "save": "Save changes",
+      "add": "Add staff"
+    },
+    "mark": {
+      "title": "Mark staff attendance",
+      "description": "{date}. Staff on approved leave are not listed.",
+      "unmarked": "{count, plural, one {# not marked yet} other {# not marked yet}}",
+      "allPresent": "Mark the rest present",
+      "note": "Note for {name}",
+      "notePlaceholder": "Note (optional)",
+      "saved": "Attendance saved for {count, plural, one {# person} other {# people}}.",
+      "cancel": "Cancel",
+      "saving": "Saving",
+      "save": "Save attendance"
+    },
+    "record": {
+      "title": "Record leave",
+      "description": "Record leave a staff member has been given. It counts as approved.",
+      "person": "Staff member",
+      "choosePerson": "Choose a person",
+      "type": "Leave type",
+      "types": {
+        "casual": "Casual",
+        "sick": "Sick",
+        "annual": "Annual",
+        "unpaid": "Unpaid"
+      },
+      "balance": "{left} of {allowed} days left this year",
+      "from": "From",
+      "to": "To",
+      "days": "{count, plural, one {# school day} other {# school days}}",
+      "reason": "Reason",
+      "save": "Record leave",
+      "saved": "Leave recorded."
+    },
+    "request": {
+      "title": "Leave request",
+      "description": "What the leave is, what it leaves uncovered and the decision.",
+      "notFound": "This request no longer exists.",
+      "person": "Name",
+      "type": "Type",
+      "dates": "Dates",
+      "reason": "Reason",
+      "status": "Status",
+      "decided": "Decision",
+      "decidedBy": "{name} on {date}",
+      "owner": "The owner",
+      "balance": "{type} leave: {left} of {allowed} days left this year.",
+      "costTitle": "What approving would leave uncovered",
+      "noCost": "No classes are affected.",
+      "cost": "{count, plural, one {# period has} other {# periods have}} no cover.",
+      "costDay": "{date}: {count, plural, one {# period} other {# periods}}",
+      "clash": "Also away in the same department: {names}.",
+      "own": "You cannot decide your own leave. Someone else needs to.",
+      "comment": "Comment",
+      "commentHint": "Needed when rejecting.",
+      "reject": "Reject",
+      "approve": "Approve",
+      "approved": "Leave approved.",
+      "rejected": "Leave rejected.",
+      "cancelRequest": "Withdraw this request",
+      "cancelled": "Request withdrawn."
+    },
+    "end": {
+      "title": "End employment of {name}",
+      "description": "They move to former staff. Their record, attendance and leave stay.",
+      "impactClassTeacher": "Class teacher of {sections}. These sections will have no class teacher.",
+      "impactPeriods": "Teaches {periods} periods a week in {sections, plural, one {# section} other {# sections}}. Reassign them in the timetable.",
+      "impactLeave": "{count, plural, one {# leave request is} other {# leave requests are}} waiting and will be withdrawn.",
+      "date": "Last day",
+      "reason": "Reason",
+      "reasons": {
+        "resigned": "Resigned",
+        "retired": "Retired",
+        "terminated": "Terminated",
+        "contract_ended": "Contract ended",
+        "other": "Other"
+      },
+      "notes": "Notes",
+      "confirm": "End employment",
+      "saved": "{name} is now former staff.",
+      "impactLogin": "Login will be deactivated."
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "saving": "Saving"
+    },
+    "errors": {
+      "notFound": "This record no longer exists.",
+      "invalid": "Check the details and try again.",
+      "ownLeave": "Nobody can decide or record their own leave.",
+      "notPending": "This request has already been decided.",
+      "overBalance": "That is more than the leave left this year ({detail} days).",
+      "overlap": "This overlaps other leave for the same person.",
+      "noSchoolDays": "Those dates have no school days.",
+      "futureDate": "That date is in the future.",
+      "notSchoolDay": "That date is not a school day.",
+      "ownEmployment": "You cannot end your own employment.",
+      "alreadyFormer": "This person is already former staff.",
+      "forbidden": "You do not have permission to do this.",
+      "required": "This is required.",
+      "tooLong": "This is too long.",
+      "phone": "Use the form 0300-1234567.",
+      "email": "Enter a valid email.",
+      "cnic": "Use the form 35202-1234567-1.",
+      "number": "Enter a valid number.",
+      "cnicTaken": "Another staff member already has this CNIC."
+    },
+    "profile": {
+      "tabs": {
+        "overview": "Overview",
+        "employment": "Employment",
+        "teaching": "Teaching",
+        "attendance": "Attendance",
+        "leave": "Leave"
+      },
+      "actions": {
+        "recordLeave": "Record leave",
+        "edit": "Edit",
+        "end": "End employment"
+      },
+      "formerBanner": "Left on {date}. Reason: {reason}.",
+      "incomplete": "Incomplete record",
+      "notFoundTitle": "Staff member not found",
+      "notFoundDescription": "This person does not exist or was removed.",
+      "backToStaff": "Back to staff",
+      "overview": {
+        "missing": "This record is missing: {fields}.",
+        "fields": {
+          "cnic": "CNIC",
+          "emergency": "emergency contact"
+        },
+        "contact": "Contact",
+        "phone": "Phone",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "address": "Address",
+        "cnic": "CNIC",
+        "notRecorded": "Not recorded",
+        "emergency": "Emergency contact",
+        "dob": "Date of birth",
+        "gender": "Gender",
+        "genders": {
+          "male": "Male",
+          "female": "Female"
+        },
+        "yearTitle": "This school year",
+        "today": "Today",
+        "coveredBy": "Classes covered by {name}",
+        "rate": "Attendance rate",
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "leave": "On leave",
+        "schoolDays": "School days",
+        "login": "App login",
+        "manageLogin": "Manage",
+        "inviteToApp": "Invite to app",
+        "loginStatuses": {
+          "active": "Active",
+          "invited": "Invited",
+          "deactivated": "Deactivated",
+          "none": "No login"
+        }
+      },
+      "employment": {
+        "title": "Employment",
+        "designation": "Designation",
+        "department": "Department",
+        "category": "Category",
+        "type": "Employment type",
+        "joined": "Joined",
+        "service": "Service",
+        "years": "{count, plural, one {# year} other {# years}}",
+        "contractEnds": "Contract ends",
+        "qualification": "Qualification",
+        "experience": "Experience",
+        "salary": "Monthly salary",
+        "money": "Rs {amount}",
+        "ended": "Left on",
+        "endReason": "Reason",
+        "endNotes": "Notes",
+        "history": "History",
+        "noHistory": "Nothing has changed on this record yet.",
+        "owner": "The owner",
+        "by": "{name}, {when}",
+        "audit": {
+          "attendance_marked": "Attendance marked for {date}",
+          "attendance_corrected": "Attendance on {date} changed from {from} to {to}",
+          "leave_approved": "Leave approved, {from} to {to}",
+          "leave_rejected": "Leave rejected, {from} to {to}",
+          "leave_cancelled": "Leave withdrawn, {from} to {to}",
+          "leave_recorded": "Leave recorded, {from} to {to}",
+          "staff_added": "Added to the staff",
+          "staff_updated": "Details updated",
+          "employment_ended": "Employment ended on {date}. Reason: {reason}"
+        }
+      },
+      "teaching": {
+        "workload": "Workload",
+        "perWeek": "periods a week",
+        "status": {
+          "under": "Under the minimum of {min}",
+          "ok": "Within {min} to {max}",
+          "over": "Over the maximum of {max}",
+          "none": "No periods"
+        },
+        "days": {
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri",
+          "sat": "Sat"
+        },
+        "classTeacher": "Class teacher of",
+        "none": "None",
+        "canTeach": "Can teach",
+        "openTimetable": "Open the timetable",
+        "lessons": "Lessons",
+        "noLessons": "No lessons in the timetable.",
+        "section": "Section",
+        "subject": "Subject",
+        "periods": "Periods"
+      },
+      "attendance": {
+        "previous": "Previous month",
+        "next": "Next month",
+        "none": "No school days in this month.",
+        "date": "Date",
+        "status": "Status",
+        "note": "Note",
+        "edited": "Edited"
+      },
+      "leave": {
+        "balances": "Leave this year",
+        "type": "Type",
+        "allowed": "Allowed",
+        "used": "Used",
+        "waiting": "Waiting",
+        "left": "Left",
+        "unlimited": "No limit",
+        "requests": "Requests",
+        "none": "No leave requests."
+      }
+    }
+  },
+  "Roles": {
+    "title": "Roles and access",
+    "description": "Decide who can do what, and who has an account.",
+    "views": {
+      "roles": "Roles",
+      "matrix": "Permission matrix",
+      "people": "People with access",
+      "activity": "Activity"
+    },
+    "actions": {
+      "createRole": "Create role",
+      "invite": "Invite user"
+    },
+    "summary": {
+      "label": "Access summary",
+      "roles": "Roles",
+      "rolesDetail": "{system} built in, {custom} custom",
+      "people": "People with access",
+      "peopleDetail": "Accounts that can sign in",
+      "invitations": "Pending invitations",
+      "invitationsNone": "Nobody is waiting",
+      "invitationsDetail": "Invited, not yet signed in",
+      "owners": "Owners",
+      "ownersWarning": "Only one owner. Add a second so access is never lost.",
+      "ownersDetail": "People with full access"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "none": "Nothing needs attention.",
+      "singleOwner": "The school has only one owner.",
+      "stale": "{count, plural, one {# account has} other {# accounts have}} not been used for over 60 days.",
+      "expiredInvitations": "{count, plural, one {# invitation has} other {# invitations have}} waited over 7 days.",
+      "formerWithAccess": "{count, plural, one {# former staff member still has} other {# former staff members still have}} an active account."
+    },
+    "roles": {
+      "customTitle": "Custom roles",
+      "noCustomTitle": "No custom roles yet",
+      "noCustomDescription": "Create a role for people who need less than a principal, such as a front desk clerk.",
+      "systemNames": {
+        "owner": "Owner",
+        "principal": "Principal",
+        "teacher": "Teacher",
+        "accountant": "Accountant",
+        "student": "Student",
+        "parent": "Parent"
+      },
+      "systemDescriptions": {
+        "owner": "Full access to everything, including roles and users.",
+        "principal": "Runs the school day to day. Cannot see salaries or manage access.",
+        "teacher": "Marks attendance and enters marks for own sections.",
+        "accountant": "Handles fees, challans and receipts.",
+        "student": "Sees own attendance, result and fees.",
+        "parent": "Sees the same for each of their children."
+      },
+      "system": "Built in",
+      "custom": "Custom",
+      "modified": "Changed from default",
+      "people": "{count, plural, =0 {Nobody has this role} one {# person} other {# people}}",
+      "permissions": "{granted} of {total} permissions",
+      "scope": {
+        "all": "Sees data of the whole school",
+        "sections": "Sees data of own sections",
+        "children": "Sees data of own children",
+        "self": "Sees own data only"
+      },
+      "view": "View",
+      "edit": "Edit permissions",
+      "duplicate": "Duplicate",
+      "duplicated": "Role duplicated.",
+      "delete": "Delete",
+      "deleteBlocked": "{count, plural, one {# person has} other {# people have}} this role. Move them to another role first."
+    },
+    "matrix": {
+      "title": "Permission matrix",
+      "permission": "Permission",
+      "key": "Key",
+      "yes": "Yes",
+      "no": "No",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "dataScope": "Data scope",
+      "allModules": "All modules",
+      "search": "Search permissions",
+      "module": "Module",
+      "sensitiveOnly": "Sensitive only",
+      "differOnly": "Where roles differ",
+      "export": "Export CSV",
+      "whoCan": "Who can do this?",
+      "whoCanHint": "Pick a permission to see which roles have it.",
+      "whoCanNone": "No role has this permission.",
+      "whoCanRole": "{role} ({count, plural, one {# person} other {# people}})",
+      "noResultsTitle": "No permissions match",
+      "noResultsDescription": "Change the filters to see more.",
+      "cellYes": "{role} can: {permission}. Open role.",
+      "cellNo": "{role} cannot: {permission}. Open role."
+    },
+    "people": {
+      "title": "People with access",
+      "person": "Person",
+      "role": "Role",
+      "status": "Status",
+      "lastActive": "Last active",
+      "actions": "Actions",
+      "you": "you",
+      "linkedStaff": "Staff member",
+      "notStaff": "Not on the staff list",
+      "statuses": {
+        "invited": "Invited",
+        "active": "Active",
+        "deactivated": "Deactivated"
+      },
+      "expired": "Invitation expired",
+      "stale": "Not used for over 60 days",
+      "never": "Never",
+      "noResultsTitle": "Nobody matches",
+      "noResultsDescription": "Change or clear the filters.",
+      "clearFilters": "Clear filters",
+      "pages": "Pages",
+      "showing": "Showing {from} to {to} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "changeRole": "Change role",
+      "resend": "Renew invitation",
+      "reactivate": "Reactivate",
+      "deactivate": "Deactivate",
+      "staffRecord": "Staff record",
+      "search": "Search people",
+      "allRoles": "All roles",
+      "allStatuses": "All statuses",
+      "anyActivity": "Any activity",
+      "flagStale": "Not used for 60 days",
+      "flagExpired": "Invitation expired",
+      "export": "Export CSV",
+      "email": "Email",
+      "activity": "Activity"
+    },
+    "activity": {
+      "title": "Activity",
+      "noResultsTitle": "No activity found",
+      "noResultsDescription": "Change or clear the filters.",
+      "events": {
+        "role_created": "created the role {target}.",
+        "role_renamed": "renamed a role to {target}.",
+        "role_duplicated": "duplicated {from} as {target}.",
+        "role_deleted": "deleted the role {target}.",
+        "role_permissions_changed": "changed the permissions of {target}.",
+        "role_reset": "reset {target} to its default permissions.",
+        "user_invited": "invited {target} as {to}.",
+        "invitation_renewed": "renewed the invitation of {target}.",
+        "user_role_changed": "changed the role of {target} from {from} to {to}.",
+        "user_deactivated": "deactivated {target}.",
+        "user_reactivated": "reactivated {target}.",
+        "school_updated": "updated {target}.",
+        "school_setup": "set up {target}."
+      },
+      "types": {
+        "role_created": "Role created",
+        "role_renamed": "Role renamed",
+        "role_duplicated": "Role duplicated",
+        "role_deleted": "Role deleted",
+        "role_permissions_changed": "Permissions changed",
+        "role_reset": "Role reset",
+        "user_invited": "User invited",
+        "invitation_renewed": "Invitation renewed",
+        "user_role_changed": "Role changed",
+        "user_deactivated": "User deactivated",
+        "user_reactivated": "User reactivated",
+        "school_updated": "School profile updated",
+        "school_setup": "School set up"
+      },
+      "added": "Added",
+      "removed": "Removed",
+      "pages": "Pages",
+      "total": "{total} events",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "allTypes": "All events",
+      "allActors": "Everyone",
+      "type": "Event",
+      "actor": "Done by",
+      "from": "From",
+      "to": "To",
+      "export": "Export CSV",
+      "when": "When",
+      "actorColumn": "Done by",
+      "action": "Event",
+      "target": "About"
+    },
+    "permissions": {
+      "sensitive": "Sensitive",
+      "modules": {
+        "classes": "Classes and sections",
+        "timetable": "Timetable",
+        "students": "Students",
+        "attendance": "Attendance",
+        "fees": "Fees",
+        "exams": "Exams and results",
+        "staff": "Staff",
+        "notices": "Notices",
+        "access": "Roles and access",
+        "school": "School profile"
+      },
+      "classes_view": {
+        "label": "View classes",
+        "description": "See classes and sections."
+      },
+      "classes_manage": {
+        "label": "Manage classes",
+        "description": "Add, rename and remove classes."
+      },
+      "sections_manage": {
+        "label": "Manage sections",
+        "description": "Add and change sections and their capacity."
+      },
+      "sections_assign_teacher": {
+        "label": "Assign class teachers",
+        "description": "Choose the class teacher of a section."
+      },
+      "timetable_view": {
+        "label": "View timetable",
+        "description": "See timetables of classes and teachers."
+      },
+      "timetable_edit_slots": {
+        "label": "Edit timetable slots",
+        "description": "Change which subject and teacher sit in each period."
+      },
+      "timetable_assign_substitute": {
+        "label": "Assign substitutes",
+        "description": "Cover an absent teacher's period."
+      },
+      "timetable_manage_timings": {
+        "label": "Manage period timings",
+        "description": "Change the start and end of periods."
+      },
+      "students_view": {
+        "label": "View students",
+        "description": "See the student list and profiles."
+      },
+      "students_create": {
+        "label": "Admit students",
+        "description": "Add new students."
+      },
+      "students_update": {
+        "label": "Edit students",
+        "description": "Change a student's details."
+      },
+      "students_change_section": {
+        "label": "Change section",
+        "description": "Move a student to another section."
+      },
+      "students_withdraw": {
+        "label": "Withdraw students",
+        "description": "Remove a student from the school roll."
+      },
+      "students_view_fees": {
+        "label": "View student fees",
+        "description": "See a student's fee status."
+      },
+      "students_view_guardian_contact": {
+        "label": "View guardian contact",
+        "description": "See guardian phone numbers."
+      },
+      "students_view_sensitive": {
+        "label": "View sensitive student details",
+        "description": "See identity numbers and health notes."
+      },
+      "attendance_view": {
+        "label": "View attendance",
+        "description": "See attendance of classes."
+      },
+      "attendance_mark": {
+        "label": "Mark attendance",
+        "description": "Mark today's attendance."
+      },
+      "attendance_view_all": {
+        "label": "View all classes",
+        "description": "See attendance of every class, not only one's own."
+      },
+      "attendance_edit_past": {
+        "label": "Correct past attendance",
+        "description": "Change attendance of earlier days."
+      },
+      "attendance_export": {
+        "label": "Export attendance",
+        "description": "Download attendance reports."
+      },
+      "fees_view": {
+        "label": "View fees",
+        "description": "See challans, receipts and dues."
+      },
+      "fees_collect": {
+        "label": "Collect fees",
+        "description": "Record a payment and issue a receipt."
+      },
+      "fees_remind": {
+        "label": "Send fee reminders",
+        "description": "Remind guardians of dues."
+      },
+      "fees_generate_challans": {
+        "label": "Generate challans",
+        "description": "Create challans for a month."
+      },
+      "fees_adjust": {
+        "label": "Adjust fees",
+        "description": "Give discounts, concessions and waivers."
+      },
+      "fees_cancel_challan": {
+        "label": "Cancel challans",
+        "description": "Cancel an issued challan."
+      },
+      "fees_void_receipt": {
+        "label": "Void receipts",
+        "description": "Cancel a receipt after payment."
+      },
+      "fees_view_staff_breakdown": {
+        "label": "View collection by staff",
+        "description": "See who collected how much."
+      },
+      "fees_export": {
+        "label": "Export fees",
+        "description": "Download fee reports."
+      },
+      "exams_view": {
+        "label": "View exams",
+        "description": "See exams and their schedule."
+      },
+      "exams_create": {
+        "label": "Create exams",
+        "description": "Set up a new exam."
+      },
+      "exams_update": {
+        "label": "Edit exams",
+        "description": "Change an exam's details."
+      },
+      "exams_delete": {
+        "label": "Delete exams",
+        "description": "Remove an exam."
+      },
+      "exams_schedule": {
+        "label": "Schedule papers",
+        "description": "Set dates and rooms for papers."
+      },
+      "exams_enter_marks": {
+        "label": "Enter marks",
+        "description": "Record marks for students."
+      },
+      "exams_correct_marks": {
+        "label": "Correct marks",
+        "description": "Change marks after they were entered."
+      },
+      "exams_publish": {
+        "label": "Publish results",
+        "description": "Make results visible to students and guardians."
+      },
+      "exams_unpublish": {
+        "label": "Withdraw results",
+        "description": "Take published results back."
+      },
+      "exams_view_analysis": {
+        "label": "View result analysis",
+        "description": "See rankings and subject analysis."
+      },
+      "exams_print_report_cards": {
+        "label": "Print report cards",
+        "description": "Print student report cards."
+      },
+      "exams_edit_remarks": {
+        "label": "Write remarks",
+        "description": "Write remarks on report cards."
+      },
+      "exams_view_own_result": {
+        "label": "View own result",
+        "description": "A student or guardian sees their own result."
+      },
+      "staff_view": {
+        "label": "View staff",
+        "description": "See the staff directory and profiles."
+      },
+      "staff_leave": {
+        "label": "Handle leave",
+        "description": "Record and decide leave requests."
+      },
+      "staff_manage": {
+        "label": "Manage staff",
+        "description": "Add staff, edit records and end employment."
+      },
+      "staff_mark": {
+        "label": "Mark staff attendance",
+        "description": "Mark attendance of staff."
+      },
+      "staff_view_salary": {
+        "label": "View salaries",
+        "description": "See salary and pay details of staff."
+      },
+      "notices_view": {
+        "label": "View notices",
+        "description": "Read notices."
+      },
+      "notices_send": {
+        "label": "Send notices",
+        "description": "Write and send notices."
+      },
+      "roles_view": {
+        "label": "View roles",
+        "description": "See roles and the permission matrix."
+      },
+      "roles_manage": {
+        "label": "Manage roles",
+        "description": "Create roles and change their permissions."
+      },
+      "users_view": {
+        "label": "View people with access",
+        "description": "See who has an account."
+      },
+      "users_manage": {
+        "label": "Manage people with access",
+        "description": "Invite people, change roles and deactivate accounts."
+      },
+      "audit_view": {
+        "label": "View activity log",
+        "description": "See who changed access and when."
+      },
+      "notices_create": {
+        "label": "Create notices",
+        "description": "Write notices and save drafts."
+      },
+      "notices_update": {
+        "label": "Edit notices",
+        "description": "Edit drafts and correct the text of published notices."
+      },
+      "notices_publish": {
+        "label": "Publish notices",
+        "description": "Publish, schedule and unpublish notices."
+      },
+      "notices_delete": {
+        "label": "Delete notices",
+        "description": "Delete drafts."
+      },
+      "notices_target_by_dues": {
+        "label": "Target parents by dues",
+        "description": "Send a notice to parents with fees overdue."
+      },
+      "notices_view_read_status": {
+        "label": "See who has read",
+        "description": "See read rates and who has not read a notice."
+      },
+      "notices_export_recipients": {
+        "label": "Export recipient lists",
+        "description": "Download names, phone numbers and classes of people who have not read."
+      },
+      "school_view": {
+        "label": "View the school profile",
+        "description": "See the school's identity, contact, leadership and academic setup."
+      },
+      "school_update": {
+        "label": "Edit the school profile",
+        "description": "Change identity, contact, leadership and academic setup."
+      },
+      "school_view_registration": {
+        "label": "View registration details",
+        "description": "See the registration number, board and NTN."
+      },
+      "school_update_registration": {
+        "label": "Edit registration details",
+        "description": "Change the registration number, board and NTN."
+      },
+      "school_view_bank": {
+        "label": "View bank details",
+        "description": "See the account that fee challans print."
+      },
+      "school_update_bank": {
+        "label": "Edit bank details",
+        "description": "Change the account printed on fee challans."
+      },
+      "school_setup": {
+        "label": "Set up the school",
+        "description": "Only the owner sets up a new school."
+      }
+    },
+    "sheet": {
+      "alsoAllows": "Also allowed, because it needs them: {names}.",
+      "alsoRemoves": "Also removed, because they need it: {names}.",
+      "reserved": "Only the owner has this. It cannot be given to another role.",
+      "ownerLocked": "The owner role always has full access and cannot be changed.",
+      "scopeLocked": "This role is fixed by its data scope and cannot be changed.",
+      "viewOnly": "You can view this role but not change it.",
+      "customScope": "A custom role sees data of the whole school.",
+      "rename": "Rename",
+      "reset": "Reset to default",
+      "name": "Name",
+      "descriptionLabel": "Description",
+      "saveName": "Save",
+      "cancel": "Cancel",
+      "renamed": "Role updated.",
+      "saved": "Permissions of {name} saved.",
+      "effectiveTitle": "What this role can open",
+      "canOpen": "can open",
+      "cannotOpen": "cannot open",
+      "granted": "{granted} of {total} permissions allowed.",
+      "search": "Search permissions",
+      "enabledOnly": "Allowed only",
+      "sensitiveOnly": "Sensitive only",
+      "grantAll": "Allow all",
+      "clear": "Clear",
+      "moduleCount": "{on} of {total}",
+      "noMatches": "No permissions match.",
+      "pendingTitle": "Unsaved changes",
+      "pending": "{added} to allow, {removed} to remove",
+      "sensitiveNote": "Includes sensitive permissions",
+      "undo": "Undo",
+      "discard": "Discard",
+      "review": "Review",
+      "save": "Save changes",
+      "unsavedTitle": "Discard your changes?",
+      "unsavedDescription": "{count, plural, one {# change has} other {# changes have}} not been saved.",
+      "keepEditing": "Keep editing",
+      "discardClose": "Discard and close",
+      "loadingTitle": "Role",
+      "loading": "Loading permissions.",
+      "notFound": "This role no longer exists."
+    },
+    "review": {
+      "title": "Review changes",
+      "description": "Check what will change before it is saved.",
+      "granted": "Allowed",
+      "removed": "Removed",
+      "addedTitle": "{count, plural, one {# permission to allow} other {# permissions to allow}}",
+      "removedTitle": "{count, plural, one {# permission to remove} other {# permissions to remove}}",
+      "ack": "{count, plural, one {I understand this gives access to sensitive information or actions.} other {I understand these give access to sensitive information or actions.}}",
+      "back": "Back",
+      "saving": "Saving",
+      "save": "Save changes"
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "saving": "Saving"
+    },
+    "create": {
+      "title": "Create role",
+      "description": "Name the role, then choose what it can do.",
+      "name": "Name",
+      "descriptionLabel": "Description (optional)",
+      "startFrom": "Start from",
+      "blank": "No permissions",
+      "copyOf": "Copy of {name}",
+      "scopeNote": "A custom role sees data of the whole school.",
+      "saved": "Role {name} created.",
+      "submit": "Create role"
+    },
+    "invite": {
+      "messageText": "Assalam o Alaikum {name}, you have been invited to sign in to the school's app. Open this link to set up your account: {link}\nThe link works until {expires}.",
+      "notSent": "Nothing has been sent yet. Copy this message or open it in WhatsApp to send it yourself.",
+      "messageLabel": "Invitation message",
+      "copy": "Copy message",
+      "copied": "Copied",
+      "whatsapp": "Open WhatsApp",
+      "done": "Done",
+      "renewedTitle": "New link for {name}",
+      "renewedDescription": "The old link no longer works.",
+      "createdTitle": "Invitation ready for {name}",
+      "createdDescription": "Share the message below with them.",
+      "title": "Invite user",
+      "description": "Give someone an account and a role.",
+      "person": "Person",
+      "notStaff": "Someone not on the staff list",
+      "name": "Full name",
+      "email": "Email",
+      "role": "Role",
+      "ownerAck": "I understand this person will have full access, including roles and salaries.",
+      "notSentYet": "This creates the invitation. You then send the message yourself.",
+      "submit": "Create invitation"
+    },
+    "change": {
+      "title": "Change role of {name}",
+      "description": "The new role applies the next time they open the app.",
+      "role": "New role",
+      "ownerAck": "I understand this person will have full access, including roles and salaries.",
+      "same": "This is already their role.",
+      "loses": "Loses:",
+      "gains": "Gains:",
+      "nothing": "nothing",
+      "saved": "Role of {name} changed.",
+      "submit": "Change role"
+    },
+    "deactivate": {
+      "title": "Deactivate {name}?",
+      "description": "They can no longer sign in. Their record and history stay, and you can reactivate them later.",
+      "confirm": "Deactivate",
+      "saved": "{name} deactivated."
+    },
+    "reactivate": {
+      "title": "Reactivate {name}?",
+      "description": "They can sign in again with their current role.",
+      "confirm": "Reactivate",
+      "saved": "{name} reactivated."
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "The role is removed for good. Nobody has it now.",
+      "confirm": "Delete role",
+      "saved": "Role {name} deleted."
+    },
+    "reset": {
+      "title": "Reset {name}?",
+      "description": "Its permissions go back to the default. Everyone with this role is affected.",
+      "confirm": "Reset",
+      "saved": "{name} reset to default."
+    },
+    "errors": {
+      "notFound": "This no longer exists. Refresh and try again.",
+      "invalid": "Something is not right. Check the details and try again.",
+      "nameTaken": "A role with this name already exists.",
+      "systemRole": "A built-in role cannot be changed this way.",
+      "customRole": "Only a custom role can be changed this way.",
+      "ownerLocked": "The owner role cannot be changed.",
+      "lockedRole": "This role is fixed and cannot be changed.",
+      "reserved": "Only the owner can have this permission.",
+      "needsView": "Allow viewing in that module first.",
+      "dependency": "Another permission depends on this one.",
+      "needsConfirm": "Confirm the sensitive permissions first.",
+      "needsAck": "Confirm that you understand before continuing.",
+      "roleInUse": "People still have this role. Move them first.",
+      "emailTaken": "This email already has an account.",
+      "alreadyHasAccount": "This person already has an account.",
+      "staffNotActive": "This staff member has left. Reinstate them first.",
+      "notInvited": "This person has not been invited.",
+      "deactivated": "This account is deactivated.",
+      "sameRole": "This is already their role.",
+      "lastOwner": "The school must keep at least one active owner.",
+      "alreadyDeactivated": "This account is already deactivated.",
+      "notDeactivated": "This account is not deactivated.",
+      "staffEnded": "This staff member has left.",
+      "forbidden": "You do not have permission to do this.",
+      "required": "This is required.",
+      "tooLong": "This is too long.",
+      "email": "Enter a valid email."
+    },
+    "home": {
+      "title": "Welcome, {role}",
+      "description": "These are the pages your role can open.",
+      "links": "Your pages",
+      "none": "Your role has no pages yet. Ask the owner."
+    }
+  },
+  "Forbidden": {
+    "title": "You do not have access to this page",
+    "description": "Your role does not include it. Ask the owner if you need it.",
+    "home": "Back to home"
+  },
+  "Notices": {
+    "title": "Notices",
+    "description": "Create notices for the notice board, see who has read them, and print a circular.",
+    "readerDescription": "Notices from the school.",
+    "header": {
+      "create": "Create notice",
+      "export": "Export CSV"
+    },
+    "summary": {
+      "published": "Published this month",
+      "publishedDetail": "On the notice board",
+      "scheduled": "Scheduled",
+      "scheduledDetail": "Will go on the board later",
+      "drafts": "Drafts",
+      "draftsDetail": "Not yet published",
+      "readRate": "Average read rate",
+      "readRateDetail": "Last 30 days, all readers"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "empty": "Nothing needs attention.",
+      "underRead": "{ref} is only {rate} read after two days",
+      "soon": "{ref} goes on the notice board on {time}",
+      "staleDraft": "A draft has been waiting {days, plural, one {# day} other {# days}}",
+      "open": "Open",
+      "reviewDraft": "Review draft"
+    },
+    "engagement": {
+      "title": "Parent engagement by section",
+      "description": "Share of parents who read notices from the last 30 days. The line marks {rate}; {count, plural, =0 {no section is} one {# section is} other {# sections are}} below it.",
+      "hide": "Hide insights",
+      "show": "Show insights",
+      "low": "Low",
+      "empty": "No notices to measure yet."
+    },
+    "table": {
+      "title": "All notices",
+      "search": "Search notices",
+      "status": "Status",
+      "category": "Category",
+      "audience": "Audience",
+      "priority": "Priority",
+      "creator": "Created by",
+      "allStatuses": "All statuses",
+      "allCategories": "All categories",
+      "allAudiences": "All audiences",
+      "allPriorities": "Any priority",
+      "allCreators": "Anyone",
+      "from": "From",
+      "to": "To",
+      "ref": "Ref",
+      "titleCol": "Title",
+      "marks": "Flags",
+      "date": "Date",
+      "reach": "Reach",
+      "readRate": "Read rate",
+      "actions": "Actions",
+      "low": "Low",
+      "edited": "Edited",
+      "selectRow": "Select {title}",
+      "selectAll": "Select all on this page",
+      "selected": "{count} selected",
+      "bulk": "Bulk actions",
+      "bulkUnpublish": "Unpublish",
+      "bulkExport": "Export selected",
+      "clear": "Clear",
+      "reachLine": "{count, plural, one {# person} other {# people}}",
+      "showing": "Showing {from}–{to} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "pagination": "Pagination",
+      "emptyTitle": "No notices yet",
+      "emptyDescription": "Create a notice to put it on the notice board.",
+      "noResultsTitle": "No notices match",
+      "noResultsDescription": "Try a different search or clear the filters.",
+      "clearFilters": "Clear filters"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published",
+      "expired": "Expired",
+      "archived": "Archived"
+    },
+    "categories": {
+      "general": "General",
+      "holiday": "Holiday",
+      "exam": "Exam",
+      "fees": "Fees",
+      "event": "Event",
+      "meeting": "Meeting"
+    },
+    "priorities": {
+      "normal": "Normal",
+      "important": "Important"
+    },
+    "marks": {
+      "important": "Important",
+      "pinned": "Pinned"
+    },
+    "audience": {
+      "everyone": "Parents, students and staff",
+      "groups": {
+        "parents": "Parents",
+        "students": "Students",
+        "teachers": "Teachers",
+        "staff": "Other staff"
+      },
+      "class": "Class {label}",
+      "classesRange": "Classes {from} to {to}",
+      "sections": "Sections {labels}",
+      "dues": "{days, plural, =0 {With any dues} other {Overdue {days} days or more}}"
+    },
+    "actions": {
+      "menu": "Actions for {title}",
+      "view": "View",
+      "edit": "Edit",
+      "publishNow": "Publish now",
+      "duplicate": "Duplicate",
+      "duplicated": "Copy saved as a draft",
+      "print": "Print circular",
+      "printEn": "English",
+      "printUr": "Urdu",
+      "printBoth": "English and Urdu",
+      "share": "Share",
+      "copyText": "Copy text",
+      "copied": "Text copied",
+      "whatsapp": "Open WhatsApp",
+      "unpublish": "Unpublish",
+      "delete": "Delete draft"
+    },
+    "confirm": {
+      "cancel": "Cancel",
+      "working": "Working…",
+      "publish": {
+        "title": "Publish “{title}” now?",
+        "description": "It becomes visible on the notice board straight away. Nobody is notified.",
+        "confirm": "Publish",
+        "done": "Published on the notice board"
+      },
+      "unpublish": {
+        "title": "Unpublish “{title}”?",
+        "description": "It leaves the notice board. It stays in this list and can be duplicated.",
+        "confirm": "Unpublish",
+        "done": "Unpublished"
+      },
+      "delete": {
+        "title": "Delete “{title}”?",
+        "description": "Only drafts can be deleted. This cannot be undone.",
+        "confirm": "Delete",
+        "done": "Draft deleted"
+      },
+      "bulkUnpublish": {
+        "title": "{count, plural, one {Unpublish # notice?} other {Unpublish # notices?}}",
+        "description": "They leave the notice board. They stay in the list.",
+        "confirm": "Unpublish",
+        "done": "Unpublished"
+      }
+    },
+    "errors": {
+      "notFound": "This notice no longer exists.",
+      "invalid": "Check the notice and try again.",
+      "noLanguage": "Write a title and text in English or Urdu.",
+      "tooLong": "The title can be 120 characters and the text 2,000.",
+      "incomplete": "Add both a title and text, or leave that language empty.",
+      "noAudience": "Choose who this notice is for.",
+      "noSections": "Choose at least one class or section.",
+      "duesNeedsParents": "The dues filter applies to parents only.",
+      "noReach": "No one is in this audience, so it cannot be published.",
+      "pastSchedule": "Choose a date and time in the future.",
+      "badExpiry": "The expiry date must be after the publish date.",
+      "pinNeedsExpiry": "Choose an expiry date to pin this notice.",
+      "locked": "This notice can no longer be changed.",
+      "cannotUnschedule": "A scheduled notice cannot go back to a draft.",
+      "notPublished": "This notice is not published.",
+      "notDraft": "Only drafts can be deleted.",
+      "forbidden": "You do not have permission to do this."
+    },
+    "print": {
+      "notice": "Notice",
+      "circular": "Circular",
+      "ref": "Ref",
+      "date": "Date",
+      "to": "To",
+      "subject": "Subject",
+      "principal": "Principal"
+    },
+    "board": {
+      "search": "Search notices",
+      "category": "Category",
+      "allCategories": "All categories",
+      "unreadOnly": "Unread only",
+      "archived": "Archived",
+      "markAll": "Mark all as read ({count})",
+      "allRead": "All notices marked as read",
+      "new": "New",
+      "pinned": "Pinned",
+      "forClasses": "For {classes}",
+      "emptyTitle": "No notices",
+      "emptyDescription": "Notices from the school appear here.",
+      "emptyArchivedTitle": "No archived notices",
+      "emptyArchivedDescription": "Expired and archived notices appear here.",
+      "noResultsTitle": "No notices match",
+      "noResultsDescription": "Try a different search or clear the filters.",
+      "clearFilters": "Clear filters",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "pagination": "Pagination"
+    },
+    "detail": {
+      "loadingTitle": "Notice",
+      "loading": "Loading…",
+      "notFound": "This notice is not available.",
+      "error": "The notice could not be loaded.",
+      "retry": "Try again",
+      "edited": "Edited",
+      "editedNote": "The text was corrected after it was published.",
+      "language": "Language",
+      "lang": {
+        "en": "English",
+        "ur": "اردو"
+      },
+      "previewAs": "Preview as",
+      "as": {
+        "parents": "Parent",
+        "students": "Student",
+        "staff": "Staff"
+      },
+      "visibleTo": "Visible on the notice board for: {who}.",
+      "notVisibleTo": "Not visible for: {who}. They are not in the audience.",
+      "audience": "Audience",
+      "published": "Published",
+      "scheduledFor": "Scheduled for",
+      "expires": "Expires",
+      "createdBy": "Created by",
+      "tabs": {
+        "notice": "Notice",
+        "readers": "Readers",
+        "history": "History"
+      }
+    },
+    "readers": {
+      "error": "Read status could not be loaded.",
+      "retry": "Try again",
+      "readOf": "{read} of {reach} read",
+      "byGroup": "By group",
+      "bySection": "Parents by section",
+      "notYetRead": "Not yet read",
+      "copyFollowUp": "Copy follow-up message",
+      "copied": "Follow-up message copied",
+      "copiedShort": "Copied",
+      "export": "Export CSV",
+      "name": "Name",
+      "phone": "Phone",
+      "class": "Class",
+      "everyoneRead": "Everyone has read this.",
+      "call": "Call {name}",
+      "callShort": "Call",
+      "whatsapp": "Send a WhatsApp message to {name}",
+      "whatsappShort": "WhatsApp",
+      "followUp": "Please read the notice “{title}” on the school notice board.",
+      "pagination": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}"
+    },
+    "history": {
+      "empty": "No history yet.",
+      "actions": {
+        "created": "Created",
+        "scheduled": "Scheduled",
+        "published": "Published",
+        "edited": "Text corrected",
+        "unpublished": "Unpublished",
+        "duplicated": "Created as a copy"
+      },
+      "by": "{name} · {when}"
+    },
+    "compose": {
+      "createTitle": "Create notice",
+      "editTitle": "Edit notice",
+      "description": "A notice becomes visible on the notice board. Nobody is notified.",
+      "loading": "Loading…",
+      "notFound": "This notice is not available.",
+      "lockedNote": "This notice is on the notice board. You can correct its text. Its audience and schedule are locked.",
+      "content": "Content",
+      "template": "Template",
+      "noTemplate": "Start from a template",
+      "templates": {
+        "holiday": "Holiday",
+        "datesheet": "Date sheet",
+        "fees": "Fee challans",
+        "ptm": "Parent-teacher meeting",
+        "staffMeeting": "Staff meeting"
+      },
+      "english": "English",
+      "urdu": "اردو",
+      "titleLabel": "Title",
+      "bodyLabel": "Notice text",
+      "languageHint": "Write in one language or both. Readers see their own language when it is available.",
+      "details": "Details",
+      "category": "Category",
+      "priority": "Priority",
+      "pin": "Pin until it expires",
+      "audience": "Audience",
+      "scope": "Scope",
+      "scopes": {
+        "school": "Whole school",
+        "sections": "Selected classes"
+      },
+      "wings": {
+        "primary": "Primary",
+        "middle": "Middle",
+        "secondary": "Secondary"
+      },
+      "clearSections": "Clear",
+      "dues": "Parents with dues",
+      "duesAny": "All parents",
+      "duesDays": "{days, plural, =0 {With any dues} other {Overdue {days} days or more}}",
+      "reach": "{count, plural, one {# person} other {# people}} will see this on the notice board",
+      "reachNone": "Choose who this notice is for",
+      "reachLoading": "Counting…",
+      "schedule": "Schedule",
+      "when": {
+        "label": "When",
+        "draft": "Save as draft",
+        "now": "Publish now",
+        "later": "Schedule for later"
+      },
+      "date": "Date",
+      "time": "Time",
+      "expires": "Expires on (optional)",
+      "expiresHint": "After this date the notice moves to Archived.",
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "saveDraft": "Save draft",
+      "saveChanges": "Save changes",
+      "publish": "Publish",
+      "savedDraft": "Saved",
+      "publishedDone": "Published on the notice board",
+      "scheduledDone": "Scheduled",
+      "confirmPublishTitle": "Publish this notice?",
+      "confirmPublishBody": "It becomes visible on the notice board for {count, plural, one {# person} other {# people}}. Nobody is notified.",
+      "confirmScheduleTitle": "Schedule this notice?",
+      "confirmScheduleBody": "It becomes visible on the notice board at the chosen time, for {count, plural, one {# person} other {# people}}. Nobody is notified.",
+      "discardTitle": "Discard changes?",
+      "discardBody": "Your changes have not been saved.",
+      "keepEditing": "Keep editing",
+      "discard": "Discard"
+    }
+  },
+  "School": {
+    "title": "School profile",
+    "description": "Your school's identity, as it appears on documents.",
+    "documentsPreview": "Documents preview",
+    "sections": {
+      "identity": "Identity",
+      "contact": "Contact and location",
+      "leadership": "Leadership and signatory",
+      "academic": "Academic setup",
+      "registration": "Registration and affiliation",
+      "bank": "Bank details"
+    },
+    "fields": {
+      "nameEn": "School name",
+      "nameUr": "School name in Urdu",
+      "shortName": "Short name",
+      "tagline": "Tagline",
+      "logo": "Logo",
+      "establishedYear": "Year established",
+      "type": "School type",
+      "genderMix": "Boys, girls or co-education",
+      "medium": "Medium of instruction",
+      "addressEn": "Address (English)",
+      "addressUr": "Address (Urdu)",
+      "area": "Area",
+      "city": "City",
+      "province": "Province",
+      "postalCode": "Postal code",
+      "phone": "Phone",
+      "phone2": "Second phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "website": "Website",
+      "officeHours": "Office hours",
+      "owner": "Owner",
+      "principal": "Principal",
+      "principalTitle": "Principal's title",
+      "signatoryName": "Signatory name",
+      "signatoryTitle": "Signatory title",
+      "vicePrincipal": "Vice principal",
+      "levels": "Levels",
+      "classesFrom": "Lowest class",
+      "classesTo": "Highest class",
+      "startMonth": "Academic year starts in",
+      "terms": "Terms",
+      "offDays": "Weekly off days",
+      "registrationNo": "Registration number",
+      "authority": "Registering authority",
+      "board": "Board",
+      "boardCode": "Board code",
+      "ntn": "NTN",
+      "bankName": "Bank",
+      "branch": "Branch",
+      "accountTitle": "Account title",
+      "accountNo": "Account number or IBAN",
+      "instruction": "Deposit instruction"
+    },
+    "titles": {
+      "principal": "Principal",
+      "headmaster": "Headmaster",
+      "headmistress": "Headmistress",
+      "vicePrincipal": "Vice principal",
+      "chairperson": "Chairperson",
+      "owner": "Owner"
+    },
+    "bank": {
+      "bankName": "Bank",
+      "accountTitle": "Account title",
+      "accountNo": "Account number"
+    },
+    "types": {
+      "private": "Private",
+      "trust": "Trust",
+      "society": "Society"
+    },
+    "gender": {
+      "boys": "Boys",
+      "girls": "Girls",
+      "co": "Co-education"
+    },
+    "media": {
+      "english": "English",
+      "urdu": "Urdu",
+      "both": "English and Urdu"
+    },
+    "levels": {
+      "preschool": "Pre-school",
+      "primary": "Primary",
+      "middle": "Middle",
+      "secondary": "Secondary"
+    },
+    "provinces": {
+      "punjab": "Punjab",
+      "sindh": "Sindh",
+      "kp": "Khyber Pakhtunkhwa",
+      "balochistan": "Balochistan",
+      "islamabad": "Islamabad",
+      "gb": "Gilgit-Baltistan",
+      "ajk": "Azad Kashmir"
+    },
+    "boards": {
+      "none": "Not affiliated",
+      "lahore": "BISE Lahore",
+      "gujranwala": "BISE Gujranwala",
+      "rawalpindi": "BISE Rawalpindi",
+      "faisalabad": "BISE Faisalabad",
+      "multan": "BISE Multan",
+      "fbise": "Federal Board"
+    },
+    "months": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    },
+    "days": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "edit": "Edit",
+    "editSection": "Edit {section}",
+    "reveal": "Reveal",
+    "hide": "Hide",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving",
+    "saved": "Saved {section}.",
+    "notSet": "Not set",
+    "logoSet": "Uploaded",
+    "classes": "Classes",
+    "classesRange": "Class {from} to {to}",
+    "noTerms": "No terms are set.",
+    "termHeading": "Term",
+    "termStart": "Starts",
+    "termEnd": "Ends",
+    "termName": "Term {n} name",
+    "addTerm": "Add a term",
+    "termUp": "Move term {n} up",
+    "termDown": "Move term {n} down",
+    "termRemove": "Remove term {n}",
+    "termPages": "Term dates are read by Timetable, Attendance and Exams. Changing them changes those pages.",
+    "sameAsPrincipal": "Same as principal",
+    "signatoryNote": "The signatory appears on circulars, receipts and report cards.",
+    "bankNote": "These details print on every fee challan. A change applies to challans of the current month and later; earlier months keep the old details.",
+    "confirm_registration": "I confirm these registration details are correct. They appear on official documents.",
+    "confirm_bank": "I confirm these bank details are correct. Parents will pay into this account.",
+    "lockupPreview": "How the header looks on documents",
+    "logoHint": "PNG, JPEG or WebP, up to 1 MB. SVG is not accepted.",
+    "removeLogo": "Remove logo",
+    "unsaved": {
+      "title": "Discard your changes?",
+      "body": "What you changed has not been saved.",
+      "keep": "Keep editing",
+      "discard": "Discard"
+    },
+    "completeness": {
+      "title": "Profile completeness",
+      "percent": "{percent}% complete",
+      "done": "Everything is filled in.",
+      "missing": "Still missing",
+      "items": {
+        "logo": "Logo",
+        "urduName": "Urdu name",
+        "established": "Year established",
+        "registration": "Registration number",
+        "board": "Board affiliation",
+        "bank": "Bank details",
+        "signatory": "Signatory",
+        "contact": "Phone and email",
+        "terms": "Terms"
+      }
+    },
+    "glance": {
+      "sections": "Sections",
+      "students": "Students",
+      "teachers": "Teachers",
+      "staff": "Other staff"
+    },
+    "history": {
+      "title": "Change history",
+      "empty": "Nothing has changed yet.",
+      "viewAll": "Open the full activity log"
+    },
+    "docs": {
+      "title": "Documents preview",
+      "circular": "Circular",
+      "challan": "Fee challan",
+      "receipt": "Receipt",
+      "card": "Report card header",
+      "lang": "Circular language",
+      "en": "English",
+      "ur": "Urdu",
+      "both": "Both",
+      "to": "All parents"
+    },
+    "errors": {
+      "required": "This is required.",
+      "tooLong": "This is too long.",
+      "year": "Enter a year from 1900 to this year.",
+      "phone": "Enter a valid phone number, like 0300-1234567 or 042-35761234.",
+      "whatsapp": "Enter a mobile number, like 0300-1234567.",
+      "email": "Enter a valid email address.",
+      "website": "Enter a website starting with https://.",
+      "logoType": "Use a PNG, JPEG or WebP image. SVG is not accepted.",
+      "logoSize": "The logo must be 1 MB or smaller.",
+      "termOrder": "The end date is before the start date.",
+      "termOutside": "Terms must stay inside one academic year.",
+      "termOverlap": "This term overlaps an earlier one.",
+      "levels": "Choose at least one level.",
+      "classesRange": "Choose classes from 1 to 12, lowest first.",
+      "invalid": "Check the highlighted fields.",
+      "ntn": "Enter a valid NTN.",
+      "account": "Enter a valid account number or IBAN.",
+      "tooMany": "Too many terms.",
+      "forbidden": "You do not have permission to do this.",
+      "confirmNeeded": "Tick the confirmation before saving."
+    },
+    "edit_identity": {
+      "title": "Edit identity",
+      "description": "Changes are recorded in the activity log."
+    },
+    "edit_contact": {
+      "title": "Edit contact and location",
+      "description": "Changes are recorded in the activity log."
+    },
+    "edit_leadership": {
+      "title": "Edit leadership",
+      "description": "Changes are recorded in the activity log."
+    },
+    "edit_academic": {
+      "title": "Edit academic setup",
+      "description": "Changes are recorded in the activity log."
+    },
+    "edit_registration": {
+      "title": "Edit registration",
+      "description": "Changes are recorded in the activity log."
+    },
+    "edit_bank": {
+      "title": "Edit bank details",
+      "description": "Changes are recorded in the activity log."
+    }
+  },
+  "Onboarding": {
+    "home": "Hazri home",
+    "saveExit": "Save and exit",
+    "progress": "Setup progress",
+    "stepOf": "Step {n} of {total}",
+    "status": {
+      "current": "Current step",
+      "completed": "Done",
+      "skipped": "Skipped",
+      "locked": "Locked"
+    },
+    "steps": {
+      "school": {
+        "name": "School",
+        "title": "Tell us about your school",
+        "reason": "Your name and details print on every circular, challan and receipt."
+      },
+      "academic": {
+        "name": "Classes",
+        "title": "How is your school organized?",
+        "reason": "We create your classes and sections from this, so the Classes page is ready."
+      },
+      "team": {
+        "name": "Team",
+        "title": "Bring your team in",
+        "reason": "Invite your principal and accountant now, or do it later. You can skip this."
+      },
+      "review": {
+        "name": "Review",
+        "title": "Everything look right?",
+        "reason": "Check your answers, then create your school."
+      }
+    },
+    "back": "Back",
+    "continue": "Continue",
+    "skip": "Set this up later",
+    "create": "Create my school",
+    "creating": "Creating your school…",
+    "tryAgain": "Try again",
+    "notice": {
+      "saveFailed": "We couldn't save your answers just now. You can keep going; we'll try again.",
+      "failed": "That didn't work. Please try again."
+    },
+    "school": {
+      "contactHeading": "Contact",
+      "previewHeading": "How your school will appear",
+      "previewEmpty": "Type your school's name to see it here.",
+      "previewNote": "This is the header on your circulars, challans and receipts."
+    },
+    "academic": {
+      "presets": "Classes your school teaches",
+      "preset": {
+        "class1to10": "Class 1 to 10",
+        "preschoolTo10": "Pre-school to Class 10",
+        "class1to8": "Class 1 to 8",
+        "custom": "Custom range"
+      },
+      "levelsError": "Choose at least one level.",
+      "sectionsEvery": "Sections in every class",
+      "perClass": "Change the sections of a single class",
+      "fewer": "Fewer sections: {name}",
+      "more": "More sections: {name}",
+      "later": "You can change classes later on the Classes page. Students are assigned to sections there.",
+      "previewHeading": "Your classes",
+      "counts": "{classes, plural, one {# class} other {# classes}}, {sections, plural, one {# section} other {# sections}}",
+      "noClasses": "No classes yet. Choose a level and a range."
+    },
+    "team": {
+      "notSent": "Nothing is sent from here. After your school is created you get a message to copy or open in WhatsApp, and you send it yourself.",
+      "role": {
+        "principal": "Principal",
+        "accountant": "Accountant"
+      },
+      "name": "Full name",
+      "email": "Email",
+      "teachersLater": "Add teachers later from Staff."
+    },
+    "review": {
+      "editStep": "Edit {name}",
+      "edit": "Edit",
+      "school": "School",
+      "academic": "Classes",
+      "team": "Team",
+      "counts": "{classes, plural, one {# class} other {# classes}}, {sections, plural, one {# section} other {# sections}}",
+      "terms": "{n, plural, one {# term} other {# terms}}",
+      "starts": "Year starts in {month}",
+      "teamSkipped": "Not invited yet",
+      "teamNone": "Not invited yet",
+      "failed": "We couldn't create your school. Nothing was saved, and your answers are kept. Try again.",
+      "note": "You can change all of this later on the School profile and Classes pages."
+    },
+    "done": {
+      "title": "Your school is ready",
+      "created": "We created {classes, plural, one {# class} other {# classes}} and {sections, plural, one {# section} other {# sections}}.",
+      "invitations": "Invitations",
+      "notSent": "Nothing has been sent. Copy each message or open it in WhatsApp, and send it yourself.",
+      "dashboard": "Go to dashboard",
+      "profile": "Open School profile"
+    },
+    "started": {
+      "title": "Get started",
+      "progress": "{done} of {total} done",
+      "dismiss": "Hide this card",
+      "done": "Done",
+      "todo": "To do",
+      "items": {
+        "profile": "Complete your school profile",
+        "teachers": "Add your teachers",
+        "students": "Add your students",
+        "principal": "Invite your principal",
+        "notice": "Send your first notice"
+      },
+      "actions": {
+        "profile": "Open profile",
+        "teachers": "Add teachers",
+        "students": "Add students",
+        "principal": "Invite",
+        "notice": "Write a notice"
+      }
+    },
+    "error": {
+      "title": "We couldn't load your setup",
+      "description": "Your answers are safe. Try again.",
+      "retry": "Try again"
     }
   }
 }
