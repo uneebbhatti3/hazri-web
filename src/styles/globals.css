@@ -79,6 +79,8 @@
   --color-accent: var(--primary-soft);
   --color-accent-foreground: var(--foreground);
   --color-destructive: var(--danger);
+  /* The mobile drawer does not receive the sidebar's className, so it needs this. */
+  --color-sidebar: #fafafa;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
